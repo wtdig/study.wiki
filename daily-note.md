@@ -9,6 +9,8 @@
 https://zhuanlan.zhihu.com/p/22112669?refer=passer
 
 http://edu.csdn.net/
+
+我也推荐一个经常去的网站 http://www.javaxxz.com 。
 <hr/> 
 <ol>
 <li>redis</li>
