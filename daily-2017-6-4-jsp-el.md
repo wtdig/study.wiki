@@ -8,3 +8,6 @@
 <p>跳转的错误页面路径</p>
 <p>&lt;location&gt;/jsp/errorpage01.jsp&lt;/location&gt;</p>
 <p>&lt;/error-page&gt;</p>
+<hr/>
+<p>2、taglib</p>
+<p>通过JSP的taglib指令把封装的Java代码的标签先进入到JSP页面:&lt;%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%&gt;</p>
