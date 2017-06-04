@@ -37,3 +37,22 @@
 <p>session：一次回话可以使用</p>
 <p>application：整个项目运行过程中可以使用</p>
 <p>常用request。</p>
+<h1>二、el</h1>
+<p>EL 全名为Expression Language。表达式语言。</p>
+<p>EL主要作用：</p>
+<p>获取数据：最常用的是从4个域对象获取数据（page,request,session,application(servletContext)）。</p>
+<p>EL表达式主要用于替换JSP页面中的脚本表达式&lt;%= %&gt;，以从各种类型的web域 中检索java对象、获取数据。(某个web域 中的对象，
+访问javabean的属性、访问list集合、访问map集合、访问数组)</p>
+<p>主要替换&lt;%= %&gt;</p>
+<p>执行运算：</p>
+<p>利用EL表达式可以在JSP页面中执行一些基本的关系运算、逻辑运算和算术运算，以在JSP页面中完成一些简单的逻辑运算。${user==null}</p>
+<p>获取web开发常用对象</p>
+<p>EL 表达式定义了一些隐式对象，利用这些隐式对象，web开发人员可以很轻松获得对web常用对象的引用，从而获得这些对象中的数据。</p>
+<p>调用Java方法</p>
+<p>EL表达式允许用户开发自定义EL函数，以在JSP页面中通过EL表达式调用Java类的方法。</p>
+<p>获取数据----重各个域对象中</p>
+<p>EL表达式主要用于替换JSP页面中的脚本表达式，以从各种类型的web域 中检索java对象、获取数据。</p>
+<p>替代掉&lt;%=  %&gt;</p>
+<p>(某个web域 中的对象，访问javabean的属性、访问list集合、访问map集合、访问数组)</p>
+<p>如果数据是null，把null输出给用户，用户不会理解null是什么意思。所以使用el表达式输出的空字符。</p>
+<p>域对象是可以省略的。省略的时候，会自动从page，request，session，application去查询数据。</p>
