@@ -28,3 +28,12 @@
 <p>PageContext pageContext  它表示的是当前jsp页面的上下文。它的主要功能之一就是可以获取到JSP页面上的其他八个内置对象。</p>
 <p>Throwable exception  主要是表示当前JSP页面上的异常信息的----必须该页面标记了是错误页面。</p>
 <p>JspWriter out  它相应于我们在Servlet中使用的response.getWrite</p>
+<p>域对象的范围</p>
+<p>page：代表当前（当前的jsp，或者servlet）数据范围，保存数据到当前页面。数据只能在当前页面使用。</p>
+<p>其他的页面或者是servlet是不能够取出page中的数据的。</p>
+<p>page  &gt;  request  &gt;  session  &gt; ServletContext(application)</p>
+<p>page:最小只是自己可以使用</p>
+<p>request：一次请求可以使用</p>
+<p>session：一次回话可以使用</p>
+<p>application：整个项目运行过程中可以使用</p>
+<p>常用request。</p>
