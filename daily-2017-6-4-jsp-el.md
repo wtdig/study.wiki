@@ -15,3 +15,16 @@
 <p>在taglib指令中的属性：</p>
 <p>uri：是当前标签对应的Java代码封装之后的名称空间，唯一</p>
 <p>prefix：它是当前在页面上可以使用的标签的前缀</p>
+<hr/>
+<p>3、jsp的9大内置对象</p>
+<p>JSP的内置对象9个：</p>
+<p>这9个内置对象，可以在JSP翻译之后的对应的Java源代码的service方法中找到：</p>
+<p>HttpServletRequest   request    请求---容器对象</p>
+<p>HttpServletResponse  response  响应</p>
+<p>HttpSession session   session  容器对象（会话内使用）</p>
+<p>ServletContext       application     表示当前项目对象（全局的）---容器对象</p>
+<p>ServletConfig config   专门获取当前这个Servlet（jsp）的配置信息</p>
+<p>Object page = this  它表示的是当前那个JSP页面对象（翻译之后就是一个Servlet程序，这个page本身就是一个Servlet，但是由于在翻译之后赋值给了Object类型，导致不能使用使用Servlet中的功能）。后期把它当作（jsp）第四个容器使用。------不建议使用</p>
+<p>PageContext pageContext  它表示的是当前jsp页面的上下文。它的主要功能之一就是可以获取到JSP页面上的其他八个内置对象。</p>
+<p>Throwable exception  主要是表示当前JSP页面上的异常信息的----必须该页面标记了是错误页面。</p>
+<p>JspWriter out  它相应于我们在Servlet中使用的response.getWrite</p>
