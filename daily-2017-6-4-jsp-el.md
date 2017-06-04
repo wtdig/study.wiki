@@ -10,4 +10,8 @@
 <p>&lt;/error-page&gt;</p>
 <hr/>
 <p>2、taglib</p>
-<p>通过JSP的taglib指令把封装的Java代码的标签先进入到JSP页面:&lt;%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%&gt;</p>
+<p>通过JSP的taglib指令把封装的Java代码的标签先进入到JSP页面:</p>
+<p>&lt;%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%&gt;</p>
+<p>在taglib指令中的属性：</p>
+<p>uri：是当前标签对应的Java代码封装之后的名称空间，唯一</p>
+<p>prefix：它是当前在页面上可以使用的标签的前缀</p>
