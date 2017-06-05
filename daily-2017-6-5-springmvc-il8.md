@@ -1,0 +1,18 @@
+<h1>一、springmvc国际化案列</h1>
+<p>详情链接：<a>http://blog.csdn.net/hj7jay/article/details/51383248</a></p>
+<hr/>
+<h4>1、jar包引入</h4>
+<p>导入几个SpringMVC必需的几个jar包</p>
+<ol>
+ <li>spring-beans-3.2.7.RELEASE.jar</li>
+ <li>spring-context-3.2.7.RELEASE.jar</li>
+ <li>spring-aop-3.2.7.RELEASE.jar</li>
+ <li>spring-core-3.2.7.RELEASE.jar</li>
+ <li>commons-logging-1.1.1.jar</li>
+ <li>spring-expression-3.2.7.RELEASE.jar</li>
+ <li>spring-webmvc-3.2.7.RELEASE.jar</li>
+ <li>spring-web-3.2.7.RELEASE.jar</li>
+</ol>
+<hr/>
+<h4>2、配置web.xml</h4>
+<p></p>
