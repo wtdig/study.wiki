@@ -3,7 +3,7 @@
 <hr/>
 <p>项目的访问路径（本地）：http://localhost:8080/springmvctest/hello.html?lang=zh_CN</p>
 <p>springmvc的配置文件默认的命名方式和读取路径，web-infox下的 [servlet-name]-servlet.xml;例如：web.xml中配置的前段控制器的servlet-name为springtest;那么springmvc的配置文件名为：springtest-servlet.xml，在WEB-INFO的文件夹下面</p>
-<p>如果要自定义springmvc配置文件的路径：需要在web.xml中添加文件监听器：org.springframework.web.context.ContextLoaderListener，并且配置参数：contextConfigLocation：classpath:自定义的文件名.xml</p>
+<p>如果要自定义springmvc配置文件的路径：需要在web.xml中添加contextConfigLocation，并且配置参数：classpath:自定义的文件名.xml</p>
 <h4>1、jar包引入</h4>
 <p>导入几个SpringMVC必需的几个jar包</p>
 <ol>
@@ -26,6 +26,10 @@
     <p>&lt;servlet&gt;</p>
        <p> &lt;servlet-name&gt;springmvc&lt;/servlet-name&gt;</p>
         <p>&lt;servlet-class&gt;org.springframework.web.servlet.DispatcherServlet&lt;/servlet-class&gt;</p>
+        <p>&lt;init-param&gt;</p>
+	  <p>&lt;param-name&gt;contextConfigLocation&lt;/param-name&gt;</p>
+	  <p>&lt;param-value&gt;classpath:springmvc.xml&lt;/param-value&gt;</p>
+	<p>&lt;/init-param&gt;</p>
        <p> &lt;load-on-startup&gt;1&lt;/load-on-startup&gt;</p>
     <p>&lt;/servlet&gt;</p>
    <p> &lt;servlet-mapping&gt;</p>
