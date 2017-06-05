@@ -1,0 +1,10 @@
+<h2>一、Tomcat目录下的各个文件夹的作用</h2>
+<ol>
+<li>bin：存放各种不同平台开启与关闭Tomcat的脚本文件。</li>
+<li>lib：存tomcat与web应用的Jar包</li>
+<li>conf：存放tomcat的配置文件</li>
+<li>webapps：web应用的发布目录</li>
+<li>work：tomcat把由各种jsp生成的servlet文件存放的地方</li>
+<li>logs：tomcat存放日志文件的地方</li>
+<li>temp：tomcat存放临时文件的地方</li>
+</ol>
