@@ -18,4 +18,31 @@
 </ol>
 <hr/>
 <h4>2、配置web.xml</h4>
+<p>&lt;web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"</p>
+         <p>xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"</p>
+         <p>xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee</p>
+      <p>http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd"</p>
+        <p> version="3.1"&gt;</p>
+    <p>&lt;servlet&gt;</p>
+       <p> &lt;servlet-name&gt;springmvc&lt;/servlet-name&gt;</p>
+        <p>&lt;servlet-class&gt;org.springframework.web.servlet.DispatcherServlet&lt;/servlet-class&gt;</p>
+       <p> &lt;load-on-startup&gt;1&lt;/load-on-startup&gt;</p>
+    <p>&lt;/servlet&gt;</p>
+   <p> &lt;servlet-mapping&gt;</p>
+        <p>&lt;servlet-name&gt;springmvc&lt;/servlet-name&gt;</p>
+        <p>&lt;url-pattern&gt;*.html&lt;/url-pattern&gt;</p>
+    <p>&lt;/servlet-mapping&gt;</p>  
+    <p>&lt;filter&gt;</p>
+        <p>&lt;filter-name&gt;characterEncodingFilter&lt;/filter-name&gt;</p>
+        <p>&lt;filter-class&gt;org.springframework.web.filter.CharacterEncodingFilter&lt;/filter-class&gt;</p>
+       <p> &lt;init-param&gt;</p>
+           <p> &lt;param-name&gt;encoding&lt;/param-name&gt;</p>
+            <p>&lt;param-value&gt;UTF-8&lt;/param-value&gt;</p>
+       <p> &lt;/init-param&gt;</p>
+    <p>&lt;/filter&gt;</p>
+    <p>&lt;filter-mapping&gt;</p>
+       <p>&lt;filter-name&gt;characterEncodingFilter&lt;/filter-name&gt;</p>
+        <p>&lt;url-pattern&gt;/*&lt;/url-pattern&gt;</p>
+    <p>&lt;/filter-mapping&gt;</p>
+<p>&lt;/web-app&gt;</p>
 <p></p>
