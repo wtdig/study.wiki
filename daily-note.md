@@ -23,3 +23,4 @@ http://edu.csdn.net/
 <ol>
 <li>dubbo</li>
 </ol>
+<p>spring技术内幕：http://note.youdao.com/noteshare?id=1a8a747f0ef7868c383acd6c69a86d5c</p>
