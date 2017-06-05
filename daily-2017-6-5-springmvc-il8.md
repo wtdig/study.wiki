@@ -1,6 +1,7 @@
 <h1>一、springmvc国际化案列</h1>
 <p>详情链接：<a>http://blog.csdn.net/hj7jay/article/details/51383248</a></p>
 <hr/>
+<p>项目的访问路径（本地）：http://localhost:8080/springmvctest/hello.html?lang=zh_CN</p>
 <h4>1、jar包引入</h4>
 <p>导入几个SpringMVC必需的几个jar包</p>
 <ol>
