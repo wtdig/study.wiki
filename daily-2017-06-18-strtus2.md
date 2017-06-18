@@ -38,3 +38,6 @@
 <hr/>
 <h4>六、注解开发</h4>
 <ol>主要使用两个注解：@Action 和@Result，分别用来配置 Action访问路径 和 结果集页面位置。</ol>
+<hr/>
+<h2>以上内容参考链接：http://note.youdao.com/noteshare?id=376e9fc9d588f536a17c26c5930972c5</h2>
+<hr/>
