@@ -33,4 +33,8 @@
 <li>dispatcher（默认值）：请求转发。（最常用） </li>
 <li>redirect作用：重定向到某个jsp页面，服务器发起了一次新的请求，不能通过request传递参数，URL改变为新的地址。</li>
 <li>redirectAction作用：重定向到另外一个Action </li>
+<li>chain（了解）作用：转发到另外一个Action中</li>
 </ol>
+<hr/>
+<h4>六、注解开发</h4>
+<ol>主要使用两个注解：@Action 和@Result，分别用来配置 Action访问路径 和 结果集页面位置。</ol>
