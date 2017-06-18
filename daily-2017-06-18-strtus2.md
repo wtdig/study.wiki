@@ -24,4 +24,13 @@
 <li>直接调用：implements ServletRequestAware实现接口，进行注入；private HttpServletRequest request;</li>
 <li>直接调用：通过ServletActionContext 类的静态方法，直接获取Servlet API </li>
 </ol>
+<hr/>
 <h4>五、result结果集的使用</h4>
+<ol>
+<li>局部结果集  在<action> 标签内部配置的<result>元素。作用范围：只对当前Action有效 </li>
+<li>全局结果集 在包的标签中的<global-results>中配置  作用范围：对package内所有Action生效</li>
+<li>结果集的属性配置：配置result 元素时， name是逻辑视图名称， type是结果集类型。</li>
+<li>dispatcher（默认值）：请求转发。（最常用） </li>
+<li>redirect作用：重定向到某个jsp页面，服务器发起了一次新的请求，不能通过request传递参数，URL改变为新的地址。</li>
+<li>redirectAction作用：重定向到另外一个Action </li>
+</ol>
