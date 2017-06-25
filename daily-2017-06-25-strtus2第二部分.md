@@ -23,3 +23,23 @@
 <p>Date 可以接收 yyyy-MM-dd格式字符串</p>
 <p>数组  可以将多个同名参数，转换到数组中</p>
 <p>集合  支持将数据保存到 List 或者 Map 集合</p>
+<p>例如：爱好：input type="checkbox" name="hobby" value="唱歌" 唱歌</p>
+	<p>input type="checkbox" name="hobby" value="游泳"游泳</p>
+	<p>input type="checkbox" name="hobby" value="跳舞"跳舞</p>
+	<p>input type="submit" value="提交"</p>
+<p>可以使用数组接受；private String[] hobby;</p>
+<h4>五、自定义的参数类型转换机制</h4>
+<p>用户需要对特殊数据进行转换，需自定义转换器，就必须实现ognl.TypeConverter接口，可以采用的编写方式：</p>
+<p>编写类 实现 TypeConverter 接口</p>
+<p>编写类 继承 DefaultTypeConverter 类</p>
+<p>编写类 继承 StrutsTypeConverter 类</p>
+<br/>
+<p>1、一般使用继承 DefaultTypeConverter 类</p>
+<p>以日期格式转换为例子：</p>
+<p>该方法有两个层面作用：</p>
+<p>实现请求数据，到服务器端属性转换 （String -  Date）</p>
+<p>Form数据回显 （需结合struts2 标签） （Date - String ）</p>
+<br/>
+<p>使用自定义转换器的步骤</p>
+<p>1、自定义转换类extend DefaultTypeConverter  com.opensymphony.xwork2.conversion.impl.DefaultTypeConverter;</p>
+<p>2、复写public Object convertValue(Object value,Class toType){return "";}方法；其中value为用户输入的内容：为一个String[]数组，toType为要转换的目标类型，使用时，要判断目标类型，在进行转换</p>
