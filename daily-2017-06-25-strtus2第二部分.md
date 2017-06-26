@@ -55,3 +55,11 @@
 <p>先走自定义，再走默认</p>
 <p>自定义转换器的调用优先级：</p>
 <p>先局部---》再全局（反过来：局部覆盖了全局）</p>
+<p>4、类型转换中的错误处理</p>
+<p>类型错误处理过程中涉及到两个拦截器来处理：conversionError和WorkFlow。这两个拦截器可查看struts-default.xml:</P>
+<p>具体的错误处理流程如下：</p>
+<p>1）在接收请求参数时， 必然要进行类型转换。如果Struts2的类型转换器执行类型转换时出现错误，那么，Struts2 内部提供了一个名为conversionError的拦截器来处理错误，该拦截器将负责将对应错误封装成表单域错误（FieldError)，并将这些错误信息放入ActionContext中的一个集合中；</p>
+<p>2）当执行到WorkFlow拦截器的时候，该拦截器会判断ActionContext的集合中是否存在错误信息，如果存在，则，自动跳转到input逻辑视图。(一般我们还配置到原来的页面，让用户更正输入的数据)。</p>
+<p>需要注意的是：</p>
+<p>1）使用类型转换中的错误处理用户定义Action必须继承ActionSupport。（原因是ActionSupport实现了ValidationAware接口）。</p>
+<p>2）在自定义类型转换器中，异常必须抛出不能捕获，否则conversionError无法捕获并处理该异常。</p>
