@@ -43,3 +43,10 @@
 <p>使用自定义转换器的步骤</p>
 <p>1、自定义转换类extend DefaultTypeConverter  com.opensymphony.xwork2.conversion.impl.DefaultTypeConverter;</p>
 <p>2、复写public Object convertValue(Object value,Class toType){return "";}方法；其中value为用户输入的内容：为一个String[]数组，toType为要转换的目标类型，使用时，要判断目标类型，在进行转换</p>
+<p>3、注册和使用自定义转换器：根据转换器有效的范围，分为局部类型转换器和全局类型转换器两种。局部转换器注册 （只对当前Action生效 ）</p>
+<p>局部转换器的配置方法：</p>
+<p>在action类所在的包下放置ActionClassName-conversion.properties,ActionClassName为action的类名，后面的-conversion.properties为固定写法。properties文件中书写：要转换的字段的属性名称=类型转换器的全类名，例如：要转换birthday这个字段，那么要转换的字段的属性名称就是birthday</p>
+<p>注意：局部转换器是针对属性名进行转换的。当你配置了局部转换期之后，再运行该action，则该属性的字段会自动使用自定义的转换器</p>
+<p>全局转换器的配置方法：</p>
+<p>在src下放置xwork-conversion.propreties文件，里面的内容为：要转换的类型=类型转换器的全类名。例如：要转换的字段为brithday,属性为Date类型，那么要转换的类型为：java.util.Date</p>
+<p>注意：全局转换器是针对类型进行转换的。</p>
