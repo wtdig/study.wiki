@@ -1,3 +1,4 @@
+<h4>详细参考:http://blog.csdn.net/liubo2012/article/details/46337063</h4>
 如今，在 Java 开发中，日志的打印输出是必不可少的，Slf4j + LogBack 的组合是最通用的方式。
 
 关于 Slf4j 的介绍，请参考本博客http://ketao1989.github.io/posts/Java-slf4j-Introduce.html
