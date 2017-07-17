@@ -25,7 +25,7 @@ http://edu.csdn.net/
 </ol>
 <p>spring技术内幕：http://note.youdao.com/noteshare?id=1a8a747f0ef7868c383acd6c69a86d5c</p>
 <p>缓存技术</p>
-
+<hr>
 <h4>编码规范-2017/07/17</h4>
 <p>1、需要使用构造函数时，首先考虑能否使用静态工厂替代</p>
 <p>2、判断语句，if里面的代码块为正常情况下的代码、else为不正常的代码</p>
