@@ -42,3 +42,6 @@ javadoc注释。尽量不要在接口里定义变量，如果一定要定义变�
 <p>编码抽象类的规范：</p>
 <p>(1)抽象类命名应以Abstract或Base开头;</p>
 <p>(2)抽象方法必须使用javadoc注释。</p>
+<br/>
+<h2>2017/7/25</h2>
+<p>maven的jar包冲突解决；duoble\mq,webservice</p>
