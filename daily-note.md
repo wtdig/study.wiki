@@ -47,3 +47,8 @@ javadoc注释。尽量不要在接口里定义变量，如果一定要定义变�
 <p>maven的jar包冲突解决；duoble\mq,webservice</p>
 <h2>前后端分离</h2>
 <p>现在一般的做法是：简单的理解;前台发送json数据，后台接收json数据（序列化），转换成java bean对象，进行逻辑处理，将java bean对象进行反序列化</p>
+
+<hr/>
+<h4>2017.8.7</h4>
+<p>1、maven的多模块管理下，配置文件的是如何读取的？</p>
+<p>2、maven多模块在tomcat上的部署方式？</p>
