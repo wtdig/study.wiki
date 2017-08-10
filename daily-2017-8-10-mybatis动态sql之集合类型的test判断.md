@@ -5,7 +5,7 @@
         from student
     where status = 'NEW' 
         and is_deleted = 'n'
-        <if test="null != jobIds and jobIds.size > 0">
+        &lt;if test="null != jobIds and jobIds.size > 0"&gt;
             and id not in
             <foreach collection="jobIds" open="(" close=")" separator="," item="ids">
                 #{ids,jdbcType=BIGINT}
