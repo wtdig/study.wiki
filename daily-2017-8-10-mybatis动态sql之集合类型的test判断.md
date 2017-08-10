@@ -7,8 +7,8 @@
         and is_deleted = 'n'
         &lt;if test="null != jobIds and jobIds.size > 0"&gt;
             and id not in
-            <foreach collection="jobIds" open="(" close=")" separator="," item="ids">
+            &lt;foreach collection="jobIds" open="(" close=")" separator="," item="ids"&gt;
                 #{ids,jdbcType=BIGINT}
-            </foreach>
-        </if>
+            &lt;/foreach&gt;
+        &lt;/if&gt;
 </p>
