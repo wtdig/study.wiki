@@ -52,3 +52,9 @@ javadoc注释。尽量不要在接口里定义变量，如果一定要定义变�
 <h4>2017.8.7</h4>
 <p>1、maven的多模块管理下，配置文件的是如何读取的？</p>
 <p>2、maven多模块在tomcat上的部署方式？</p>
+
+<hr/>
+<h4>2017.8.11</h4>
+<p>1、spring task的使用</p>
+<p>2、spring cache的使用</p>
+<p>3、spring与ehcache的整合</p>
