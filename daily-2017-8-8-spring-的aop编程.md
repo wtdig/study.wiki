@@ -22,7 +22,7 @@
 <p>切入点表达式的语法整理如下：</p>
 <p>1、bean(bean Id/bean name) </P>
 <p>例如 bean(customerService) 增强customerService的bean中所有方法 </P>
-<p>2、execution(<访问修饰符>?<返回类型>空格<方法名>(<参数>)<异常>?)</p>
+<p>2、execution(&lt;访问修饰符&gt;?<返回类型>空格<方法名>(<参数>)<异常>?)</p>
 <p>例如： </P>
 <p>execution(* cn.itcast.spring.a_jdkproxy.CustomerServiceImpl.*(..)) 增强bean对象所有方法</P>
 <p>execution(* cn.itcast.spring..*.*(..)) 增强spring包和子包所有bean所有方法</P>
