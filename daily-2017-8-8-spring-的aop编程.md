@@ -17,3 +17,23 @@
 <h5>三、切面编程的框架</h5>
 <p>1、实现spring的aop的切面编程，有2个框架可以选择：一个是:采用传统的aop进行切面编程，使用的aop的aopalliance-1.0.jar和spring-aop-3.2.12.RELEASE.jar，就是aop联盟；另一个是：采用aspectj的框架进行切面编程,aspectjweaver-1.6.8.jar和spring-aspects-3.2.12.RELEASE.jar</p>
 <p>2、区别：采用传统aop切面编程,想要进行前置、后置通知等其他的方式，必须实现相应的通知类型接口；而采用aspectj的切面编程，只需简单定义一个类就行，无需其他接口</p>
+<hr/>
+<h5>四、切入点语法表达式</h5>
+<p>切入点表达式的语法整理如下：</p>
+<p>1、bean(bean Id/bean name) </P>
+<p>例如 bean(customerService) 增强customerService的bean中所有方法 </P>
+<p>2、execution(<访问修饰符>?<返回类型>空格<方法名>(<参数>)<异常>?)</p>
+<p>例如： </P>
+<p>execution(* cn.itcast.spring.a_jdkproxy.CustomerServiceImpl.*(..)) 增强bean对象所有方法</P>
+<p>execution(* cn.itcast.spring..*.*(..)) 增强spring包和子包所有bean所有方法</P>
+<p>提示：最灵活的 </P>
+<p>3、within(包.类) </P>
+<p>例如： within(cn.itcast.spring..*) 增强spring包和子包所有bean“所有方法 ”</P>
+<p>4、this(完整类型)/target(完整类型)</P>
+<p>this对某一个类-（代理对象有效），target对代理对象无效(只对目标对象有效) </P>
+<p>例如： this(cn.itcast.spring.a_jdkproxy.CustomerServiceImpl) 增强类型所有方法（对代理对象有效）</P>
+
+<p>【AspectJ类型匹配的通配符】</P>
+<p>*：匹配任何数量字符；</P>
+<p>..：匹配任何数量字符的重复，如在类型模式中匹配任何数量子包；而在方法参数模式中匹配任何数量参数。</P>
+<p>+：匹配指定类型的子类型；仅能作为后缀放在类型模式后边。</p>
