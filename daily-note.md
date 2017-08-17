@@ -58,3 +58,72 @@ javadoc注释。尽量不要在接口里定义变量，如果一定要定义变�
 <p>1、spring task的使用</p>
 <p>2、spring cache的使用</p>
 <p>3、spring与ehcache的整合</p>
+
+
+<h1>临时文件</h1>
+<!DOCTYPE html>
+ 
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <style>
+        #mytime {
+            text-align: center;
+        }
+    </style>
+    <script>
+        function two_char(n) {
+            return n >= 10 ? n : "0" + n;
+        }
+        function time_fun() {
+            var sec=0;
+            setInterval(function () {
+                sec++;
+                var date = new Date(0, 0)
+                date.setSeconds(sec);
+                var h = date.getHours(), m = date.getMinutes(), s = date.getSeconds();
+                document.getElementById("mytime").innerText = two_char(h) + ":" + two_char(m) + ":" + two_char(s);
+            }, 1000);
+        }
+    </script>
+</head>
+<body onload="time_fun()">
+    <h1 id="mytime">00:00:00</h1>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<script type="text/javascript">
+	// 页面加载完成后执行
+	window.onload = function() {
+		//需求1、在div中动态的显示当前时间。
+		window.setInterval("_showtime()", 2000);
+	}
+
+	//需求2、点击button按钮 打开02页面。
+	function _open() {
+		window.open("02.html");
+	}
+
+	function _showtime() {
+		// 获得div的标签对象
+		var mydiv = document.getElementById("mydiv");
+		// 设置时间
+		mydiv.innerHTML = new Date().toLocaleString();
+	}
+</script>
+</head>
+<body>
+	<div id="mydiv">设置时间</div>
+	<br />
+	<input type="button" value="显示时间" onclick="_showtime()" />
+	<hr />
+	<input type="button" value="打开02页面" onclick="_open()" />
+</body>
+</html>
