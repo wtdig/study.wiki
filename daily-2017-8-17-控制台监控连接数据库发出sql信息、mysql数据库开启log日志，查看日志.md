@@ -18,3 +18,4 @@
 <p>#Enter a name for the update log file. Otherwise a default name will be used. </p>
 <p>#log-update= </p>
 <p>3、以上配置，是打开log的，在D:/logquery/my.log可以查看日志</p>
+<p>4、桌面右击有的电脑，管理，打开服务及应用程序下的服务，找到mysql，重启下服务</p>
