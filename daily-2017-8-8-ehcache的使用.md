@@ -13,4 +13,9 @@
 <p>			&lt;groupId&gt; net.sf.ehcache&lt;/groupId&gt;                     </p>
 <p>			&lt;artifactId&gt; ehcache-core&lt;/artifactId&gt;                 </p>
 <p>			&lt;version&gt; 2.6.6&lt;/version&gt;                              </p>
-<p>		&lt;/dependency>                                                           </p>
+<p>		&lt;/dependency&gt;                                                           </p>
+<p>配置ehcache.xml的文件，注意：excache.xml的内容要与ehcache引入的jar包一致</p>
+<p>在mapper.xml中添加：</p>
+<p> &lt;!-- 以下两个标签二选一,第一个可以输出日志,第二个不输出日志 --&gt;  <p>
+<p>    &lt;cache type="org.mybatis.caches.ehcache.LoggingEhcache" /&gt;  <p>
+<p>    &lt;cache type="org.mybatis.caches.ehcache.EhcacheCache" />&gt;  <p>
