@@ -19,3 +19,9 @@
 <p> &lt;!-- 以下两个标签二选一,第一个可以输出日志,第二个不输出日志 --&gt;  <p>
 <p>    &lt;cache type="org.mybatis.caches.ehcache.LoggingEhcache" /&gt;  <p>
 <p>    &lt;cache type="org.mybatis.caches.ehcache.EhcacheCache" />&gt;  <p>
+<hr/>
+<h4>注释：</h4>
+<p>mybatis的二级缓存的开关是否开启都不影响以上配置的缓存</p>
+<p>以上配置的ehcache缓存，当使用select语句是会缓存，其他的语句都会清除缓存</p>
+<p>验证配置的缓存是否有效:在同一个方法里面，2次调用查询语句(一个方法里面2次调用查询语句)；注意：当在一个方法里调用一次查询语句，在该方法再次执行该查询语句，是不会缓存，是会发出语句的，ehcache在本案例中，作为mybatis的二级缓存，只能在同一个sessionfactory中有效</p>
+
