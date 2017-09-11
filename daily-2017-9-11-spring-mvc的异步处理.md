@@ -28,8 +28,8 @@ public Callable&lt;String&gt; mvc25() {
 
 }
 <p>可以自定义客户端超时间</p>
-@RequestMapping("/mvc27")
-@ResponseBody
+<p>@RequestMapping("/mvc27")</p>
+<p>@ResponseBody</p>
 public WebAsyncTask&lt;String&gt; mvc27() {
 
     Callable<String> callable = new Callable<String>() {
@@ -41,4 +41,30 @@ public WebAsyncTask&lt;String&gt; mvc27() {
     };
 
     return new WebAsyncTask<String>(10000, callable);
+}
+<p>异常的处理：如果在线程的执行过程中，遇到异常，处理过程和普通请求的一样，你可以用@ExceptionHandler来处理或者定义全局的HandlerExceptionResolver来处理</p>
+<p>@RequestMapping("/mvc28")</p>
+<p>@ResponseBody</p>
+public Callable&lt;String&gt; mvc28() {
+
+    Callable<String> callable = new Callable<String>() {
+        @Override
+        public String call() throws Exception {
+            Thread.sleep(2000);
+            throw new RuntimeException();
+        }
+    };
+
+    return callable;
+
+}
+
+<p>@ExceptionHandler(RuntimeException.class)</p>
+<p>@ResponseBody</p>
+public JSONObject handlerException(){
+
+    JSONObject jsonObject = new JSONObject();
+    jsonObject.put("aaa", 123);
+
+    return jsonObject ;
 }
