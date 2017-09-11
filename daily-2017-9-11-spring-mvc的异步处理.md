@@ -89,3 +89,5 @@ private void dealInOtherThread(DeferredResult<String> deferredResult) {
 
     deferredResult.setResult("hello task");
 }
+<p>dealInOtherThread处理完成，setResult的时候就会触发springmvc分配一个request到DispatcherServlet，然后DispatcherServlet处理DeferredResult的返回结果，并返回视图。</p>
+<p>DeferredResult还提供了其他返回来处理线程请求，例如onTimeout(Runnable) 还有onCompletion(Runnable)，onTimeout可以注册一个线程回调，当请求延时的时候的回调函数，onCompletion可以注册一个请求完成的回调函数。</p>
