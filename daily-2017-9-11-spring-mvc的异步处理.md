@@ -27,3 +27,18 @@ public Callable&lt;String&gt; mvc25() {
     };
 
 }
+<p>可以自定义客户端超时间</p>
+@RequestMapping("/mvc27")
+@ResponseBody
+public WebAsyncTask&lt;String&gt; mvc27() {
+
+    Callable<String> callable = new Callable<String>() {
+        @Override
+        public String call() throws Exception {
+            Thread.sleep(10000);
+            return "hello task";
+        }
+    };
+
+    return new WebAsyncTask<String>(10000, callable);
+}
