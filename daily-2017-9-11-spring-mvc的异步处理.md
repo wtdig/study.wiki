@@ -18,7 +18,7 @@ version="3.0"</p>
 <p>@RequestMapping("/mvc25")</p>
 public Callable&lt;String&gt; mvc25() {
 
-    return new Callable&lt;String&gt;() {
+    return new Callable<String>() {
         @Override
         public String call() throws Exception {
              Thread.sleep(2000);
