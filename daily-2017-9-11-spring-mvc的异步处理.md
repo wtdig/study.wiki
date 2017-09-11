@@ -10,3 +10,20 @@
 <p>当Callable执行结束之后，springmvc就会重新启动分配一个request请求，然后DispatcherServlet就重新调用和处理Callable异步执行的返回结果，然后返回视图</p>
 
 <p>DeferredResult的执行过程和Callable差不多，唯一不同的时候，DeferredResult是由应用程序其他线程执行返回结果，而Callable是由</p><p>TaskExecutor执行返回结果。</p>
+<h4>使用步骤：</h4>
+<p>1.需要在web.xml加上servlet3.0的scheme库，http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"
+version="3.0"</p>
+<p>2、在web.xml的servlet还有filter添加<asyncsupported>true</async-supported>子节点，注意servlet和filter都需要加上，否则报错</p>
+<p>3、然后就可以在controller中执行异步请求了,利用Callable执行异步请求，并返回视图：代码如下：</p>
+<p>@RequestMapping("/mvc25")
+public Callable<String> mvc25() {
+
+    return new Callable<String>() {
+        @Override
+        public String call() throws Exception {
+             Thread.sleep(2000);
+             return "task/task";
+        }
+    };
+
+}</p>
