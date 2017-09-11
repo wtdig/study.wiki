@@ -27,7 +27,7 @@ public Callable&lt;String&gt; mvc25() {
     };
 
 }
-<p>可以自定义客户端超时间</p>
+<p>4、可以自定义客户端超时间</p>
 <p>@RequestMapping("/mvc27")</p>
 <p>@ResponseBody</p>
 public WebAsyncTask&lt;String&gt; mvc27() {
@@ -42,7 +42,7 @@ public WebAsyncTask&lt;String&gt; mvc27() {
 
     return new WebAsyncTask<String>(10000, callable);
 }
-<p>异常的处理：如果在线程的执行过程中，遇到异常，处理过程和普通请求的一样，你可以用@ExceptionHandler来处理或者定义全局的HandlerExceptionResolver来处理</p>
+<p>5、异常的处理：如果在线程的执行过程中，遇到异常，处理过程和普通请求的一样，你可以用@ExceptionHandler来处理或者定义全局的HandlerExceptionResolver来处理</p>
 <p>@RequestMapping("/mvc28")</p>
 <p>@ResponseBody</p>
 public Callable&lt;String&gt; mvc28() {
@@ -67,4 +67,25 @@ public JSONObject handlerException(){
     jsonObject.put("aaa", 123);
 
     return jsonObject ;
+}
+<p>6、还可以通过返回DeferredResult返回，DeferredResult的作用是返回一个实例给其他线程来处理这个异步请求。</p>
+<p>@RequestMapping("/mvc29")</p>
+<p>@ResponseBody</p>
+public DeferredResult&lt;String&gt; mvc29() {
+
+    DeferredResult<String> deferredResult = new DeferredResult<String>();
+    dealInOtherThread(deferredResult);
+    return deferredResult;
+
+}
+
+private void dealInOtherThread(DeferredResult<String> deferredResult) {
+    try {
+        Thread.sleep(2000);
+    } catch (InterruptedException e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+    }
+
+    deferredResult.setResult("hello task");
 }
