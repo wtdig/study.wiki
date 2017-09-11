@@ -78,7 +78,7 @@ public DeferredResult&lt;String&gt; mvc29() {
     return deferredResult;
 
 }
-
+<p></p>
 private void dealInOtherThread(DeferredResult<String> deferredResult) {
     try {
         Thread.sleep(2000);
