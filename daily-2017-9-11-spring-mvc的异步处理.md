@@ -16,9 +16,9 @@ version="3.0"</p>
 <p>2、在web.xml的servlet还有filter添加<asyncsupported>true</async-supported>子节点，注意servlet和filter都需要加上，否则报错</p>
 <p>3、然后就可以在controller中执行异步请求了,利用Callable执行异步请求，并返回视图：代码如下：</p>
 <p>@RequestMapping("/mvc25")</p>
-public Callable<String> mvc25() {
+public Callable&lt;String&gt; mvc25() {
 
-    return new Callable<String>() {
+    return new Callable&lt;String&gt;() {
         @Override
         public String call() throws Exception {
              Thread.sleep(2000);
