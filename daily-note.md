@@ -127,3 +127,7 @@ javadoc注释。尽量不要在接口里定义变量，如果一定要定义变�
 	<input type="button" value="打开02页面" onclick="_open()" />
 </body>
 </html>
+<hr/>
+<p>2017.09.11</p>
+<p>1、消息中间件</p>
+<p>2、缓存技术</p>
