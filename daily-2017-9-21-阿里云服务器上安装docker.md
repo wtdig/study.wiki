@@ -1,6 +1,6 @@
 # 阿里云服务器上安装docker
 
-### CentOS 7 (使用yum进行安装
+### CentOS 7 (使用yum进行安装)
 
 1 . step 1: 安装必要的一些系统工具
 
