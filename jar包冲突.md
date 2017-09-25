@@ -1,3 +1,7 @@
+[jar包冲突一](http://blog.csdn.net/e5945/article/details/8565753)
+
+[jar包冲突二](http://www.jianshu.com/p/100439269148)
+
 ````
 
 在测试脚本编写和应用部署时，经常遇到的一个问题是：java.lang.NoSuchMethodError。这个问题产生的根本原因是运行时应用加载的jar包版本不是
