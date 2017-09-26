@@ -3,6 +3,23 @@
 [jar包冲突二](http://www.jianshu.com/p/100439269148)
 
 ````
+第一种参数：-javaagent:D:/jarconflict/jvminspect.jar=outputfile=D:/jarconflict/jvm.inspect.output,flushIntervalSecond=300 -
+
+DHtmlFlusher.enableHyperlink=false
+
+第二种参数：-verbose:class
+
+window -- preferences -- java -- installed jres,选中jdk,选择edit,在Default vm arguments上添加以上参数（选择其中一种即可），在输出的文件
+
+中查找指定类的所加载的jar包版本，在项目工程中，通过ctr+shift+t指令搜索指定类。
+
+D:/jarconflict/jvminspect.jar 该jar包存储的位置；outputfile=D:/jarconflict/jvm.inspect.output，文件输出的路径，
+
+jvm.inspect.output输出的文件名
+
+````
+
+````
 
 在测试脚本编写和应用部署时，经常遇到的一个问题是：java.lang.NoSuchMethodError。这个问题产生的根本原因是运行时应用加载的jar包版本不是
 
