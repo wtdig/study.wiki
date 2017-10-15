@@ -1,8 +1,12 @@
 # springboot demo
 
-### springboot的全局配置文件
+1. ## xxx
 
-> 
+2. ## xxx
+
+3. ## springboot的全局配置文件application.properties
+
+````
 # ===================================================================
 # COMMON SPRING BOOT PROPERTIES
 #
@@ -1188,3 +1192,4 @@ spring.devtools.remote.secret-header-name=X-AUTH-TOKEN # HTTP header used to tra
 
 spring.test.database.replace=any # Type of existing DataSource to replace.
 spring.test.mockmvc.print=default # MVC Print option.
+````
