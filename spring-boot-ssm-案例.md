@@ -530,5 +530,258 @@ public class User implements Serializable {
 
 ````
 
+## 二、spring boot各模块添加介绍
+
+### 1. 添加全局异常处理
+
+````
+package cn.wt.springboot.exception;
+
+import javax.servlet.http.HttpServletRequest;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ResponseBody;
+
+/**
+ * spring boot的全局异常处理类
+ * 
+ * @author wb-wt261136
+ * @version 2017年10月18日 上午10:10:04
+ */
+@ControllerAdvice
+public class GlobalSpringBootException {
+
+    @ExceptionHandler(value = Exception.class)
+    @ResponseBody
+    public String errorExceptionHandler(HttpServletRequest req, Exception e) {
+        return "服务器繁忙！" + e.getMessage();
+    }
+}
+
+````
+
+### 2.使用自定义的fastjson
+
+1)、在pom文件中添加依赖
+
+````
+<dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>fastjson</artifactId>
+            <version>1.2.14</version>
+</dependency>
+````
+
+2)、在spring boot启动类中继承WebMvcConfigurerAdapter，重写configureMessageConverters方法
+
+````
+/**
+     * 启动类需要继承extends WebMvcConfigurerAdapter spring boot默认使用的是jackson,改为自定义的fastjson需要配置该bean
+     * 
+     * @return
+     */
+    @Override
+    public void configureMessageConverters(List<HttpMessageConverter<?>> converters) {
+        super.configureMessageConverters(converters);
+        FastJsonHttpMessageConverter fastConverter = new FastJsonHttpMessageConverter();
+        FastJsonConfig fastJsonConfig = new FastJsonConfig();
+        fastJsonConfig.setSerializerFeatures(SerializerFeature.PrettyFormat);
+        fastConverter.setFastJsonConfig(fastJsonConfig);
+        converters.add(fastConverter);
+    }
+````
+
+### 3.spring boot集成测试的用法
+
+1）、添加spring boot test依赖
+
+````
+ <!-- spring boot test依赖 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+````
+
+2)、编写测试类
+
+````
+package cn.wt.springboot.test;
+
+import org.springframework.boot.test.context.SpringBootTest;
+import cn.wt.springboot.SsmSpringBootApplication;
+import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
+import org.junit.runner.RunWith;
+import cn.wt.springboot.domain.User;
+import cn.wt.springboot.service.SpringBootService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.junit.Test;
+
+/**
+ * @author wb-wt261136
+ * @version 2017年10月18日 下午3:54:32
+ */
+// SpringJUnit支持，由此引入Spring-Test框架支持！
+@RunWith(SpringJUnit4ClassRunner.class)
+// 指定我们SpringBoot工程的Application启动类
+@SpringBootTest(classes = SsmSpringBootApplication.class)
+public class MySpringBootTest {
+
+    @Autowired
+    private SpringBootService springBootService;
+
+    @Test
+    public void springTest() {
+        User user = springBootService.queryByName("wt");
+        System.out.println(user.toString());
+    }
+}
+
+````
+
+### 4.使用jsp模板引擎
+
+1)、添加pom依赖
+
+````
+ <!-- jsp支持需要的依赖 start -->
+        <!-- servlet依赖 -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>javax.servlet-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>jstl</artifactId>
+        </dependency>
+        <!-- tomcat的支持 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-tomcat</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.tomcat.embed</groupId>
+            <artifactId>tomcat-embed-jasper</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <!-- jsp支持需要的依赖 end -->
+````
+
+2)、配置全局文件application.propreties
+
+````
+spring.mvc.view.prefix=/WEB-INF/jsp/
+
+# \u54cd\u5e94\u9875\u9762\u9ed8\u8ba4\u540e\u7f00
+
+spring.mvc.view.suffix=.jsp
+
+# \u81ea\u5b9a\u4e49\u5c5e\u6027\uff0c\u53ef\u4ee5\u5728Controller\u4e2d\u8bfb\u53d6
+
+application.hello=HelloAngel From application
+````
+
+3)、在WEB-INF下新建jsp文件夹，建立对应的xx.jsp文件helloJsp.jsp
+
+````
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"%>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<h1>hello</h1>
+	<br />
+	<span>${hello}</span>
+	<hr />
+	<h2>单文件上传</h2>
+	<br/>
+	<form action="/upload" enctype="multipart/form-data" method="post">
+		文件：<input type="file" name="file">
+		<br/>
+		<input type="submit" value="上传">
+	</form>
+	<hr/>
+	<h2>多文件上传</h2>
+	<br/>
+	<form method="POST" enctype="multipart/form-data"action="/batch/upload"> 
+           <p>文件1：<input type="file"name="file" /></p>
+           <p>文件2：<input type="file"name="file" /></p>
+           <p>文件3：<input type="file"name="file" /></p>
+           <p><input type="submit"value="上传" /></p>
+     </form>
+     <hr />
+	<h2>指定位置文件上传</h2>
+	<br/>
+	<form action="/target/upload" enctype="multipart/form-data" method="post">
+		文件：<input type="file" name="file">
+		<br/>
+		<input type="submit" value="上传">
+	</form>
+</body>
+</html>
+````
+
+4)、编写contoller类
+
+````
+package cn.wt.springboot.controller;
+
+import java.util.Map;
+
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Controller;
+
+/**
+ * @author wb-wt261136
+ * @version 2017年10月18日 下午2:32:46
+ */
+@Controller
+public class SpringBootJspController {
+
+    /**
+     * 从 application.properties 中读取配置，如取不到默认值为HelloShanhy
+     */
+    @Value("${application.hello:Hello Angel}")
+    private String hello;
+
+    @RequestMapping("helloJsp")
+    public String helloJsp(Map<String, Object> map) {
+        System.out.println("HelloController.helloJsp().hello=" + hello);
+        map.put("hello", hello);
+        return "helloJsp";
+    }
+}
+
+````
+
+备注：返回值乱码解决方案：
+
+````
+ /**
+     * 防止乱码 produces = "text/html;charset=UTF-8"
+     */
+    @RequestMapping(produces = "text/html;charset=UTF-8")
+````
+ 
+### 5.
+
+### 6.
+
+### 7.
+
+### 8.
+
+### 9.
+
+### 10.
+
 
 
