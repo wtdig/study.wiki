@@ -771,11 +771,273 @@ public class SpringBootJspController {
     @RequestMapping(produces = "text/html;charset=UTF-8")
 ````
  
-### 5.
+### 5.添加过滤器
 
-### 6.
+1）、编写自定义过滤器
 
-### 7.
+````
+package cn.wt.springboot.filter;
+
+import java.io.IOException;
+
+import javax.servlet.Filter;
+import javax.servlet.FilterChain;
+import javax.servlet.FilterConfig;
+import javax.servlet.ServletException;
+import javax.servlet.ServletRequest;
+import javax.servlet.ServletResponse;
+import javax.servlet.annotation.WebFilter;
+
+/**
+ * @author wb-wt261136
+ * @version 2017年10月18日 下午3:14:47
+ */
+@WebFilter(filterName = "myFilter", urlPatterns = "/*")
+public class MyFilter implements Filter {
+
+    @Override
+    public void destroy() {
+        System.out.println("过滤器执行摧毁操作！");
+    }
+
+    @Override
+    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException,
+                                                                                             ServletException {
+        System.out.println("过滤器执行过滤操作！");
+        chain.doFilter(request, response);
+    }
+
+    @Override
+    public void init(FilterConfig arg0) throws ServletException {
+        System.out.println("过滤器执行初始化操作！");
+    }
+
+}
+
+````
+
+2)、在spring boot启动类上加上注解@ServletComponentScan
+
+
+### 6.添加拦截器
+
+1)、编写自定义拦截器
+
+````
+package cn.wt.springboot.interceptor;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import org.springframework.web.servlet.ModelAndView;
+
+import org.springframework.web.servlet.HandlerInterceptor;
+
+/**
+ * 拦截器
+ * 
+ * @author wb-wt261136
+ * @version 2017年10月18日 下午3:24:20
+ */
+public class MyInterceptor implements HandlerInterceptor {
+
+    @Override
+    public void afterCompletion(HttpServletRequest arg0, HttpServletResponse arg1, Object arg2, Exception arg3)
+                                                                                                               throws Exception {
+        System.out.println(">>>MyInterceptor>>>>>>>在整个请求结束之后被调用，也就是在DispatcherServlet 渲染了对应的视图之后执行（主要是用于进行资源清理工作）");
+    }
+
+    @Override
+    public void postHandle(HttpServletRequest arg0, HttpServletResponse arg1, Object arg2, ModelAndView arg3)
+                                                                                                             throws Exception {
+        System.out.println(">>>MyInterceptor>>>>>>>请求处理之后进行调用，但是在视图被渲染之前（Controller方法调用之后）");
+    }
+
+    @Override
+    public boolean preHandle(HttpServletRequest arg0, HttpServletResponse arg1, Object arg2) throws Exception {
+        System.out.println(">>>MyInterceptor>>>>>>>在请求处理之前进行调用（Controller方法调用之前）");
+        // 只有返回true才会继续向下执行，返回false取消当前请求
+        return true;
+    }
+
+}
+
+
+````
+
+2)、在spring boot的启动类中配置拦截器的设置,启动类继承WebMvcConfigurerAdapter类，重写addInterceptors方法。注意：// 过滤器、监听器、servlet使用，都需要在启动类上加上@ServletComponentScan注解
+@ServletComponentScan
+
+````
+/**
+     * 自定义拦截器的配置
+     * 
+     * @param args
+     */
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        // 多个拦截器组成一个拦截器链
+        // addPathPatterns 用于添加拦截规则
+        // excludePathPatterns 用户排除拦截
+        registry.addInterceptor(new MyInterceptor()).addPathPatterns("/**");
+        super.addInterceptors(registry);
+    }
+````
+
+### 7.添加文件上传
+
+1)、编写文件上传的controller类
+
+````
+package cn.wt.springboot.controller;
+
+import java.io.BufferedOutputStream;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.util.List;
+
+import javax.servlet.http.HttpServletRequest;
+
+import cn.wt.springboot.utils.FileUtil;
+
+import org.springframework.web.multipart.MultipartHttpServletRequest;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.stereotype.Controller;
+
+/**
+ * 文件上传
+ * 
+ * @author wb-wt261136
+ * @version 2017年10月18日 下午4:15:31
+ */
+@Controller
+public class SpringBootUploadController {
+
+    /**
+     * 文件上传具体实现方法;
+     * 
+     * @param file @return
+     */
+    @RequestMapping(value = "/upload", produces = "text/html;charset=UTF-8")
+    @ResponseBody
+    public String handleFileUpload(@RequestParam("file") MultipartFile file) {
+        if (!file.isEmpty()) {
+            try {
+                /*
+                 * 这段代码执行完毕之后，图片上传到了工程的跟路径； 大家自己扩散下思维，如果我们想把图片上传到 d:/files大家是否能实现呢？ 等等;
+                 * 这里只是简单一个例子,请自行参考，融入到实际中可能需要大家自己做一些思考，比如： 1、文件路径； 2、文件名； 3、文件格式; 4、文件大小的限制;
+                 */
+                BufferedOutputStream out = new BufferedOutputStream(
+                                                                    new FileOutputStream(
+                                                                                         new File(
+                                                                                                  file.getOriginalFilename())));
+                out.write(file.getBytes());
+                out.flush();
+                out.close();
+            } catch (FileNotFoundException e) {
+                e.printStackTrace();
+                return "上传失败," + e.getMessage();
+            } catch (IOException e) {
+                e.printStackTrace();
+                return "上传失败," + e.getMessage();
+            }
+            return "上传成功";
+        } else {
+            return "上传失败，因为文件是空的.";
+        }
+    }
+
+    /**
+     * 多文件具体上传时间，主要是使用了MultipartHttpServletRequest和MultipartFile
+     * 
+     * @param request @return
+     */
+
+    @RequestMapping(value = "/batch/upload", method = RequestMethod.POST)
+    public @ResponseBody String handleFileUpload(HttpServletRequest request) {
+        List<MultipartFile> files = ((MultipartHttpServletRequest) request).getFiles("file");
+        MultipartFile file = null;
+        BufferedOutputStream stream = null;
+        for (int i = 0; i < files.size(); ++i) {
+            file = files.get(i);
+            if (!file.isEmpty()) {
+                try {
+                    byte[] bytes = file.getBytes();
+                    stream = new BufferedOutputStream(new FileOutputStream(new File(file.getOriginalFilename())));
+                    stream.write(bytes);
+                    stream.close();
+                } catch (Exception e) {
+                    stream = null;
+                    return "You failed to upload " + i + " =>" + e.getMessage();
+                }
+            } else {
+                return "You failed to upload " + i + " becausethe file was empty.";
+            }
+        }
+        return "upload successful";
+    }
+
+    /**
+     * 指定位置上传
+     * 
+     * @param file
+     * @param request
+     * @return
+     */
+    @RequestMapping(value = "/target/upload", method = RequestMethod.POST)
+    public @ResponseBody String uploadFile(@RequestParam("file") MultipartFile file, HttpServletRequest request) {
+        String contentType = file.getContentType();
+        String fileName = file.getOriginalFilename();
+        System.out.println("fileName-->" + fileName);
+        System.out.println("getContentType-->" + contentType);
+        String filePath = request.getSession().getServletContext().getRealPath("imgupload/");
+        try {
+            FileUtil.uploadFile(file.getBytes(), filePath, fileName);
+        } catch (Exception e) {
+        }
+        // 返回json
+        return "uploadimg success";
+    }
+
+}
+
+````
+
+2）、文件上传工具类
+
+````
+package cn.wt.springboot.utils;
+
+import java.io.File;
+import java.io.FileOutputStream;
+
+/**
+ * 文件上传工具类
+ * 
+ * @author wb-wt261136
+ * @version 2017年10月18日 下午4:39:43
+ */
+public class FileUtil {
+
+    public static void uploadFile(byte[] file, String filePath, String fileName) throws Exception {
+        File targetFile = new File(filePath);
+        if (!targetFile.exists()) {
+            targetFile.mkdirs();
+        }
+        FileOutputStream out = new FileOutputStream(filePath + fileName);
+        out.write(file);
+        out.flush();
+        out.close();
+    }
+}
+
+````
 
 ### 8.
 
