@@ -1039,9 +1039,60 @@ public class FileUtil {
 
 ````
 
-### 8.
+### 8.spring boot部署到外部tomcat容器中
 
-### 9.
+1)、在pom文件中添加依赖tomcat依赖，spring-boot-maven-plugin
+
+````
+<dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-tomcat</artifactId>
+            <scope>provided</scope>
+</dependency>
+
+ <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+ </plugin>
+````
+
+2)、在spring boot入口类上继承SpringBootServletInitializer，重写configure方法
+
+````
+@Override
+    protected SpringApplicationBuilder configure(SpringApplicationBuilder builder) {
+        return builder.sources(this.getClass());
+    }
+````
+3)、打包成war包，放入tomcat容器即可。注意：访问的时候要添加上项目名称，才可以正常访问
+
+### 9.spring boot使用热部署
+
+1)、pom文件中添加依赖:spring-boot-devtools和plugin就可以使用热部署了
+
+````
+<!-- devtools可以实现页面热部署（即页面修改后会立即生效，这个可以直接在application.properties文件中配置spring.thymeleaf.cache=false来实现）， 
+            实现类文件热部署（类文件修改后不会立即生效），实现对属性文件的热部署。 即devtools会监听classpath下的文件变动，并且会立即重启应用（发生在保存时机），注意：因为其采用的虚拟机机制，该项重启是很快的 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+ <!--  
+             用于将应用打成可直接运行的jar（该jar就是用于生产环境中的jar） 值得注意的是，如果没有引用spring-boot-starter-parent做parent，  
+                       且采用了上述的第二种方式，这里也要做出相应的改动  
+             -->  
+            <plugin>  
+                <groupId>org.springframework.boot</groupId>  
+                <artifactId>spring-boot-maven-plugin</artifactId>  
+                <configuration>  
+                   <!--fork :  如果没有该项配置，肯呢个devtools不会起作用，即应用不会restart -->  
+                    <fork>true</fork>  
+                </configuration>  
+            </plugin>  
+````
+
 
 ### 10.
 
