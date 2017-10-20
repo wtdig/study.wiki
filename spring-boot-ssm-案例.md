@@ -1094,7 +1094,101 @@ public class FileUtil {
 ````
 
 
-### 10.
+### 10.spring boot的mock测试resetful风格请求
+
+1)、编写controller类
+
+````
+ @GetMapping("get/{name}")
+    public User getUser(@PathVariable String name) {
+        return springBootService.getUserByName(name);
+    }
+
+    @PostMapping("post")
+    public String postUser(User user) {
+        springBootService.insertUser(user);
+        return "successs";
+    }
+
+    @PutMapping("put/{id}")
+    public String putUser(@PathVariable int id, User user) {
+        user.setId(id);
+        springBootService.updateUser(user);
+        return "success";
+    }
+
+    @DeleteMapping("delete/{id}")
+    public String deleteUser(@PathVariable int id) {
+        springBootService.deleteUser(id);
+        return "success";
+    }
+
+````
+
+2)、编写测试类
+
+````
+package cn.wt.springboot.test;
+
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
+import org.junit.Test;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.junit.Before;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.web.context.WebApplicationContext;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.context.web.WebAppConfiguration;
+import cn.wt.springboot.SsmSpringBootApplication;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
+import org.junit.runner.RunWith;
+
+/**
+ * @author wb-wt261136
+ * @version 2017年10月20日 上午10:16:02
+ */
+@RunWith(SpringJUnit4ClassRunner.class)
+@SpringBootTest(classes = SsmSpringBootApplication.class)
+@WebAppConfiguration
+public class MySpringBootMockTest {
+
+    @Autowired
+    private WebApplicationContext context;
+    private MockMvc               mvc;
+
+    @Before
+    public void setUp() throws Exception {
+        mvc = MockMvcBuilders.webAppContextSetup(context).build();
+    }
+
+    @Test
+    public void mockTest() throws Exception {
+        // 查询数据
+        String contentAsString = mvc.perform(MockMvcRequestBuilders.get("/get/xh")).andReturn().getResponse().getContentAsString();
+        System.out.println(contentAsString);
+    }
+
+    @Test
+    public void mockTest1() throws Exception {
+        // 保存一个数据
+        mvc.perform(MockMvcRequestBuilders.post("/post").param("id", "11").param("name", "post").param("sex", "nan").param("city",
+                                                                                                                           "shanghai"));
+    }
+
+    @Test
+    public void mockTest2() throws Exception {
+        // 修改一个数据
+        mvc.perform(MockMvcRequestBuilders.put("/put/1").param("name", "put").param("sex", "put").param("city", "put"));
+    }
+
+    @Test
+    public void mockTest3() throws Exception {
+        // 删除一个数据
+        mvc.perform(MockMvcRequestBuilders.delete("/delete/11"));
+    }
+}
+
+````
 
 
 
