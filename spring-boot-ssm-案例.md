@@ -1190,5 +1190,104 @@ public class MySpringBootMockTest {
 
 ````
 
+### 11.spring boot使用自定义properties
+
+1)、添加依赖
+
+````
+<dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-configuration-processor</artifactId>
+            <optional>true</optional>
+</dependency>
+````
+
+2)、在application.properties中添加自定义的配置
+
+````
+#公司简称
+com.wt.company.name =知远信科
+#公司位置
+com.wt.company.location =北京海淀区
+#公司联系方式
+com.wt.company.mobile = 110****1195
+#公司员工人数
+com.wt.company.employCount = 100
+
+````
+
+3)、编写配置类
+
+````
+package cn.wt.springboot.config;
+
+import org.springframework.stereotype.Component;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+
+//prefix设置key的前缀;
+@ConfigurationProperties(prefix = "com.wt.company")
+@Component
+public class CompanyProperties {
+
+    private String name;
+    private String location;
+    private String mobile;
+    private int    employCount;
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public String getMobile() {
+        return mobile;
+    }
+
+    public void setMobile(String mobile) {
+        this.mobile = mobile;
+    }
+
+    public int getEmployCount() {
+        return employCount;
+    }
+
+    public void setEmployCount(int employCount) {
+        this.employCount = employCount;
+    }
+
+    @Override
+    public String toString() {
+        return "CompanyProperties [name=" + name + ", location=" + location + ", mobile=" + mobile + ", employCount="
+               + employCount + "]";
+    }
+}
+
+````
+
+4)、使用配置信息，在需要的注入即可
+
+````
+
+    @Autowired
+    private CompanyProperties companyProperties;
+
+    @Test
+    public void proTest() {
+        System.out.println(companyProperties.getName() + ">>>>" + companyProperties.getLocation());
+    }
+
+````
+
 
 
