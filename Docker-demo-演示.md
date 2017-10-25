@@ -138,7 +138,79 @@ CMD java -Djava.security.egd=file:/dev/./urandom -jar /opt/bookpub-0.0.1-SNAPSHO
 
 
 
-## 二、
+## 二、docker的常见指令
+
+1）、获取镜像 docker pull [选项] [Docker Registry地址]<仓库名>:<标签>
+
+		 举例：docker pull ubuntu:14.04      ubuntu为仓库名，14.04为标签，也就是版本号
+
+		 备注：上面的命令中没有给出 Docker Registry 地址，因此将会从 Docker Hub 获取镜
+				像。而镜像名称是 ubuntu:14.04 ，因此将会获取官方镜像 library/ubuntu
+				仓库中标签为 14.04 的镜像。
+
+	2）、列出镜像 docker images 列出所有已经下载下来的镜像
+
+		 列出中间层镜像 docker images -a  显示包括中间层镜像在内的所有镜像的话，需要加 -a 参数
+
+		 列出指定像	docker images 仓库名 ，例如：docker images ubuntu
+
+    3）、制作镜像 Dockerfile 
+
+    	 在一个空白目录中，建立一个文本文件，并命名为 Dockerfile
+
+    	 mkdir mydocker
+
+    	 cd mydocker
+
+    	 touch Dockerfile
+
+    	 添加内容：
+
+    	 from 指定基础镜像
+
+    	 run 命令  RUN <命令> ，就像直接在命令行中输入的命令一样
+````
+    	 举例：
+    	 	        FROM debian:jessie
+			RUN buildDeps='gcc libc6-dev make' \
+			&& apt-get update \
+			&& apt-get install -y $buildDeps \
+			&& wget -O redis.tar.gz "http://download.redis.io/releases/r
+			edis-3.2.5.tar.gz" \
+			&& mkdir -p /usr/src/redis \
+			&& tar -xzf redis.tar.gz -C /usr/src/redis --strip-component
+			s=1 \
+			&& make -C /usr/src/redis \
+			&& make -C /usr/src/redis install \
+			&& rm -rf /var/lib/apt/lists/* \
+			&& rm redis.tar.gz \
+			&& rm -r /usr/src/redis \
+			&& apt-get purge -y --auto-remove $buildDeps
+````
+			首先，之前所有的命令只有一个目的，就是编译、安装 redis 可执行文件。因此没
+			有必要建立很多层，这只是一层的事情。因此，这里没有使用很多个 RUN 对一一
+			对应不同的命令，而是仅仅使用一个 RUN 指令，并使用 && 将各个所需命令串
+			联起来。将之前的 7 层，简化为了 1 层。在撰写 Dockerfile 的时候，要经常提醒自
+			己，这并不是在写 Shell 脚本，而是在定义每一层该如何构建。
+			并且，这里为了格式化还进行了换行。Dockerfile 支持 Shell 类的行尾添加 \ 的
+			命令换行方式，以及行首 # 进行注释的格式。良好的格式，比如换行、缩进、注
+			释等，会让维护、排障更为容易，这是一个比较好的习惯。
+			此外，还可以看到这一组命令的最后添加了清理工作的命令，删除了为了编译构建
+			所需要的软件，清理了所有下载、展开的文件，并且还清理了 apt 缓存文件。这
+			是很重要的一步，我们之前说过，镜像是多层存储，每一层的东西并不会在下一层
+			被删除，会一直跟随着镜像。因此镜像构建时，一定要确保每一层只添加真正需要
+			添加的东西，任何无关的东西都应该清理掉。
+			很多人初学 Docker 制作出了很臃肿的镜像的原因之一，就是忘记了每一层构建的
+			最后一定要清理掉无关文件。
+
+    4）、构建镜像 docker build [选项] <上下文路径/URL/->  docker build -t nginx:v3 .
+
+         比如：在mydocker下有一个Dockerfile文件，进入该命令，执行docker build -t firstDokcer:v1 .
+
+         注意： . 代表当前目录
+
+         docker build 还支持从 URL 构建，比如可以直接从 Gitrepo 中构建：
+		 docker build https://github.com/twang2218/gitlab-ce-zh.git
 
 ## 三、docker常见错误：
 
