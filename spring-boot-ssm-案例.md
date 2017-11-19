@@ -1288,6 +1288,7 @@ public class CompanyProperties {
     }
 
 ````
+## 重要错误：路径不对。输入springboot的访问地址时，将项目名称去电，比如：127.0.0.1:8080/项目名/hello,其中项目名一定要去掉，不能访问不到
 
 
 
