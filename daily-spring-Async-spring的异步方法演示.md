@@ -129,3 +129,5 @@ public class AsyncTest {
 </beans>
 
 ````
+
+注意：在使用Async注解的方法体里面，不能出现多个request请求，否则会出现错误
