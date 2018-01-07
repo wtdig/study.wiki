@@ -6,18 +6,17 @@
 
 3、常用快捷键
  
+````
 
-
-main函数  psvm
+1) main函数  psvm
    
-打印语句  ：比如打印一串字符： "sss".sout
+2) 打印语句  ：比如打印一串字符： "sss".sout
 
-大小写切换：  ctr+shirt+u
+3) 大小写切换：  ctr+shirt+u
 
-返回类型加上名称补全： Ctrl+Alt+V
+4) 返回类型加上名称补全： Ctrl+Alt+V
 
-    
-、、、、
+````
 
 
 
