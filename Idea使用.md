@@ -16,7 +16,9 @@
 
 4) 返回类型加上名称补全： Ctrl+Alt+V
 
-5) 普通for循环： for  高级for循环：iter
+5）格式化代码： ctrl+alt+l
+
+6) 普通for循环： for  高级for循环：iter
 
    更多举例：
    itar 生成array for代码块
