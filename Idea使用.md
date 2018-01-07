@@ -16,6 +16,65 @@
 
 4) 返回类型加上名称补全： Ctrl+Alt+V
 
+5) 普通for循环： for  高级for循环：iter
+
+   更多举例：
+   itar 生成array for代码块
+
+   for (int i = 0; i < array.length; i++) {  
+             = array[i];  
+              
+        }  
+
+  itco 生成Collection迭代 
+
+  for (Iterator<String> iterator = locationUrl.iterator(); iterator.hasNext(); ) {  
+            String next =  iterator.next();  
+              
+        }  
+
+
+ iten 生成enumeration遍历
+
+ while (enumeration.hasMoreElements()) {  
+            Object nextElement =  enumeration.nextElement();  
+              
+        }  
+
+ iter 生成增强forxun
+
+ for (String s : locationUrl) {  
+              
+        }  
+
+ itit  生成iterator 迭代
+
+ while (iterator.hasNext()) {  
+                Object next =  iterator.next();  
+                  
+ }  
+
+ itli 生成List的遍历
+
+ for (int i = 0; i < locationUrl.size(); i++) {  
+            String s =  locationUrl.get(i);  
+              
+        }    
+
+ ittok 生成String token遍历
+
+ for (StringTokenizer stringTokenizer = new StringTokenizer(TVSOU_URL); stringTokenizer.hasMoreTokens(); ) {  
+            String s = stringTokenizer.nextToken();  
+              
+        }  
+
+ itve 生成Vector数组迭代
+
+ for (int i = 0; i < vector.size(); i++) {  
+            Object elementAt =  vector.elementAt(i);  
+              
+        }  
+
 ````
 
 
