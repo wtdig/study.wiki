@@ -4,7 +4,19 @@
 
 2、 常用设置
 
-3、常用快捷键
+3、 查询用法
+
+````
+   菜单Navigate下的class是查找类的
+
+   菜单Navigate下的file是查找文件的
+
+   菜单Navigate下的symbol是查找类中的函数的
+
+   菜单edit下的find下的find in path是查找类似字符串关键字的
+````
+
+4、常用快捷键
  
 ````
 
