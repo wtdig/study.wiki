@@ -198,3 +198,9 @@ Top #1自我修复：Alt+Enter
 Top #1重构一切：Ctrl+Shift+Alt+T
 
 ````
+
+7、idea的调试
+
+   F8单步执行；
+   F7进入函数；
+   Shirt+F8调到下一个断点
