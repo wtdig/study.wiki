@@ -12,6 +12,10 @@
 
 2、 常用设置
 
+````
+从mapper接口跳转到xml文件，ide需要安装插件：Free MyBatis plugin  和  iBATIS/MyBatis mini-plugin 2个插件
+````
+
 3、 查询用法
 
 ````
