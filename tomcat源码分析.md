@@ -32,5 +32,7 @@ catalina.bat文件，所做的事情就是检查关键文件是否存在，设�
 
    3）、 加载自启动的 servlet ，同时会执行  init 方法
 
+注释：调试tomcat一次完整的数据请求时，可以通过刷新tomcat自带的example页面，即可触发请求的bug
+
   
 
