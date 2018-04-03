@@ -8,3 +8,11 @@ Possible solutions: values
 解决方案：打开spring-beans\spring-beans.gradle  将下面的配置注释掉 
 
 //compileGroovy.dependsOn = compileGroovy.taskDependencies.values - ‘compileJava’
+
+## bean的创建
+
+问题一：spring的循环依赖，依赖注入的三种方式（1、构造器；2、set方法（单例）；3、set方法（多例）），目前spring无法解决构造器、set方式
+
+      （多例）的循环依赖问题，因为多例每次都会创建一个新的对象，无法使用提前加载的方法将bean存储起来，单例的话，现将bean存储起来，然
+
+       后再将依赖的对象注入进去，用到哪个bean，从提前存储的集合中取出来，这样就解决了循环依赖的问题。
