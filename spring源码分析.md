@@ -16,3 +16,6 @@ Possible solutions: values
       （多例）的循环依赖问题，因为多例每次都会创建一个新的对象，无法使用提前加载的方法将bean存储起来，单例的话，现将bean存储起来，然
 
        后再将依赖的对象注入进去，用到哪个bean，从提前存储的集合中取出来，这样就解决了循环依赖的问题。
+
+## ioc解析参考
+ [ioc](https://blog.csdn.net/qq_22654611/article/details/52606960/)
