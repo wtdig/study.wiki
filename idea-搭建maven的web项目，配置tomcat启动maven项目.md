@@ -11,3 +11,8 @@
 3、 配置tomcat，进行configurations设置，切换到deployment，将项目的artifacts添加上去即可;
 
 4、 启动tomcat就会访问该项目下的index.jsp的页面
+
+
+### idea搭建ssm工程
+
+[idea ssm](https://www.cnblogs.com/hackyo/p/6646051.html)
