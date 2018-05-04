@@ -200,7 +200,7 @@
 
 ````
 
-3、webapp下的index.html文件
+3、webapp下的index.html文件（如果报错，在webapp下的WEB-INF下建个views空文件夹）
 
 ````
 <!DOCTYPE html>
