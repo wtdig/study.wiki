@@ -200,7 +200,7 @@
 
 ````
 
-3、index.html文件
+3、webapp下的index.html文件
 
 ````
 <!DOCTYPE html>
