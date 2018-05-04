@@ -36,6 +36,14 @@
 
    > 1) [spring cloud](https://github.com/wtdig/study/wiki/spring-cloud%E4%BD%BF%E7%94%A8%E6%A1%88%E4%BE%8B)
 
+   ### 7、tomcat
+
+   > 1) [tomcat下目录](https://github.com/wtdig/study/wiki/daily-2017-6-5-tomcat-directory)
+
+   > 2) [tomcat源码分析一](https://github.com/wtdig/study/wiki/daily-2017-5-27-tomcat-servlet)
+
+   > 3) [tomcat源码分析二](https://github.com/wtdig/study/wiki/tomcat%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90)
+
 ## 二、技术栈
 
    ### 1、java基础
@@ -46,23 +54,93 @@
 
    > 3) [IO流、序列化](https://github.com/wtdig/study/wiki/daily-2017-8-24-io%E6%B5%81%E3%80%81%E5%BA%8F%E5%88%97%E5%8C%96)
 
-   > 4)
+   > 4) [io流](https://github.com/wtdig/study/wiki/daily-2017-8-29-bio%5Cnio%5Caio)
   
-   > 5)
+   > 5) [泛型使用](https://github.com/wtdig/study/wiki/daily-2017-8-8%E6%B3%9B%E5%9E%8B%E4%BD%BF%E7%94%A8%E7%9A%84%E8%A7%A3%E8%AF%BB)
+
+   > 6) [多线程并发编程](https://github.com/wtdig/study/wiki/daily-2017-9-6-%E5%A4%9A%E7%BA%BF%E7%A8%8B%E5%B9%B6%E5%8F%91%E7%9B%B8%E5%85%B3%E6%93%8D%E4%BD%9C)
+
+   > 7) [多线程之线程暂停](https://github.com/wtdig/study/wiki/daily-2017-713-TimeUnit%E7%BA%BF%E7%A8%8B%E6%9A%82%E5%81%9C)
 
    ### 2、web开发
 
+   > 1) [cookie session](https://github.com/wtdig/study/wiki/daily-2017-5-26-cookie-session)
+
+   > 2) [request response](https://github.com/wtdig/study/wiki/daily-2017-6-1-request-response)
+
+   > 3) [jsp el](https://github.com/wtdig/study/wiki/daily-2017-6-4-jsp-el)
+
+   > 4) [filter过滤器](https://github.com/wtdig/study/wiki/daily-2017-6-6-filter)
+
+   > 5) [listner监听器](https://github.com/wtdig/study/wiki/daily-2017-6-6-listner)
+
+   > 6) [上传下载的使用](https://github.com/wtdig/study/wiki/daily-2017-06-08-upload-download)
+
+   > 7) [web安全问题](https://github.com/wtdig/study/wiki/web%E5%AE%89%E5%85%A8%E9%97%AE%E9%A2%98)
+
    ### 3、日志使用
+
+   > 1) [日志的使用](https://github.com/wtdig/study/wiki/daily-2017-7-13-MDC%E6%97%A5%E5%BF%97%E7%9A%84%E4%BD%BF%E7%94%A8)
+   
+   > 2) [日志的监控](https://github.com/wtdig/study/wiki/daily-2017-7-13%E6%97%A5%E5%BF%97%E7%9A%84%E7%9B%91%E6%8E%A7%E4%B9%8BSlf4JStopWatch%E7%9A%84%E4%BD%BF%E7%94%A8)
+
+   > 3) [日志的常见使用](https://github.com/wtdig/study/wiki/daily-2017-8-17-%E6%8E%A7%E5%88%B6%E5%8F%B0%E7%9B%91%E6%8E%A7%E8%BF%9E%E6%8E%A5%E6%95%B0%E6%8D%AE%E5%BA%93%E5%8F%91%E5%87%BAsql%E4%BF%A1%E6%81%AF%E3%80%81mysql%E6%95%B0%E6%8D%AE%E5%BA%93%E5%BC%80%E5%90%AFlog%E6%97%A5%E5%BF%97%EF%BC%8C%E6%9F%A5%E7%9C%8B%E6%97%A5%E5%BF%97)
+
+   > 4) [log日志的使用](https://github.com/wtdig/study/wiki/daily-20170612-log%E6%97%A5%E5%BF%97%E7%9A%84%E4%BD%BF%E7%94%A8)
 
    ### 4、消息中间件
 
+   > 1) [消息中间件activemq](https://github.com/wtdig/study/wiki/activemq%E6%BC%94%E7%A4%BA)
+
    ### 5、权限控制
+
+   > 1) [shiro权限表设计](https://github.com/wtdig/study/wiki/daily-2017-8-24-%E6%9D%83%E9%99%90%E8%A1%A8%E7%9A%84%E8%AE%BE%E8%AE%A1%5C%E6%9D%83%E9%99%90%E6%A1%86%E6%9E%B6%E4%B9%8Bshiro)
+
+   > 2) [ssm shiro的使用](https://github.com/wtdig/study/wiki/ssm-shiro)
 
    ### 6、接口调用
 
+   > 1) [接口规则定义](https://github.com/wtdig/study/wiki/daily-2017-8-16-%E6%8E%A5%E5%8F%A3%E7%9A%84%E8%A7%84%E8%8C%83%E5%AE%9A%E4%B9%89)
+
+   > 2) [远程接口调用](https://github.com/wtdig/study/wiki/daily-2017-7-25-%E8%BF%9C%E7%A8%8B%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8)
+  
+   > 3) [webservice](https://github.com/wtdig/study/wiki/daily-2017-7-24-%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E6%8A%80%E6%9C%AF-webservice)
+
+   ### 7、消息推送
+
+   > 1) [spring websocket](https://github.com/wtdig/study/wiki/spring-websocket%E4%BD%BF%E7%94%A8)
+
+   ### 8、大数据
+
+   > 1) [hadoop大数据简介](https://github.com/wtdig/study/wiki/hadoop%E5%A4%A7%E6%95%B0%E6%8D%AE%E5%85%A5%E9%97%A8)
+
+   ### 9、缓存
+ 
+   > 1) [本地缓存的使用](https://github.com/wtdig/study/wiki/daily-2017-7-19-%E6%9C%AC%E5%9C%B0%E7%BC%93%E5%AD%98)
+
+   > 2) [ehcache缓存](https://github.com/wtdig/study/wiki/daily-2017-8-8-ehcache%E7%9A%84%E4%BD%BF%E7%94%A8)
+
+   ### 10、定时器
+
+   > 1) [简单定时器](https://github.com/wtdig/study/wiki/daily-20170612-%E7%AE%80%E5%8D%95%E5%AE%9A%E6%97%B6%E5%99%A8)
+
+   ### 11、测试框架
+
+   > 1) [spring mock](https://github.com/wtdig/study/wiki/spring-mock%E6%B5%8B%E8%AF%95)
+
+
+## 三、数据库使用
+
+   ### 1、mysql
+
+   > 1) [mysql之数据汇总案例](https://github.com/wtdig/study/wiki/daily-2017-7-10-%E6%95%B0%E6%8D%AE%E6%B1%87%E6%80%BB)
+
+   > 2) [mysql常用知识](https://github.com/wtdig/study/wiki/Mysql-%E5%B8%B8%E7%94%A8%E7%9F%A5%E8%AF%86)
+
+   > 3) [mysl相关知识](https://github.com/wtdig/study/wiki/Mysql%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86)
    
 
-## 三、工具使用
+## 四、工具使用
 
    ### 1、开发工具
 
@@ -78,7 +156,57 @@
    
    > 1) [jar包冲突](https://github.com/wtdig/study/wiki/jar%E5%8C%85%E5%86%B2%E7%AA%81)
 
-## 四、项目部署
+   ### 3、文档记录工具
 
-## 五、杂文
+   > 1) [Markdown使用](https://github.com/wtdig/study/wiki/Markdown%E6%BC%94%E7%A4%BA)
+
+## 五、项目部署
+
+   ### 1、docker
+
+   > 1) [docker的使用](https://github.com/wtdig/study/wiki/Docker-demo-%E6%BC%94%E7%A4%BA)
+
+   > 2) [阿里云服务器上安装docker](https://github.com/wtdig/study/wiki/daily-2017-9-21-%E9%98%BF%E9%87%8C%E4%BA%91%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%B8%8A%E5%AE%89%E8%A3%85docker)
+
+   ### 2、部署到服务器
+
+   > 1) [项目部署到服务器一](https://github.com/wtdig/study/wiki/%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2%E5%88%B0%E6%9C%8D%E5%8A%A1%E5%99%A8)
+
+   > 2) [项目部署到服务器二](https://github.com/wtdig/study/wiki/daily-2017-8-10%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2%E5%88%B0linux%E7%B3%BB%E7%BB%9F%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9A%84%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9)
+
+## 六、设计模式
+
+   > 1) [设计模式之适配器模式](https://github.com/wtdig/study/wiki/daily-2017-7-18-%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E4%B9%8B%E9%80%82%E9%85%8D%E6%A8%A1%E5%BC%8F)
+
+   > 2) [设计模式之门面模式](https://github.com/wtdig/study/wiki/daily-2017-7-18-%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E4%B9%8B%E9%97%A8%E9%9D%A2%E6%A8%A1%E5%BC%8F)
+
+   > 3) [设计模式](https://github.com/wtdig/study/wiki/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F)
+
+## 七、编码规范
+
+   > 1) [编码规范](https://github.com/wtdig/study/wiki/daily-2017-7-24%E5%B8%B8%E7%94%A8%E7%BC%96%E7%A0%81%E8%A7%84%E8%8C%83)
+
+   > 2) [JPA规范](https://github.com/wtdig/study/wiki/daily-2017-8-21-JPA%E8%A7%84%E8%8C%83)
+
+## 八、概念问题
+
+   > 1) [一致性hash算法](https://github.com/wtdig/study/wiki/%E4%B8%80%E8%87%B4%E6%80%A7hash%E7%AE%97%E6%B3%95)
+
+   > 2) [分布式事务](https://github.com/wtdig/study/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1)
+
+   > 3) [jvm原理](https://github.com/wtdig/study/wiki/daily-2017-8-25-jvm%E7%BB%93%E6%9E%84%E5%8F%8A%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6%E6%9C%BA%E5%88%B6)
+
+## 九、前端
+
+   ### 1、js
+
+   > 1) [js时间的使用](https://github.com/wtdig/study/wiki/daily-2017-7-10-js-%E4%B8%AD%E7%9A%84%E6%97%B6%E9%97%B4%E8%BD%AC%E6%8D%A2)
+
+## 十、杂文
+
+   > 1) [java推荐书籍](https://github.com/wtdig/study/wiki/java%E4%B9%A6%E5%8D%95%E6%8E%A8%E8%8D%90)
+
+   > 2) [代码英语词汇](https://github.com/wtdig/study/wiki/%E4%BB%A3%E7%A0%81%E8%AF%8D%E6%B1%87%E6%B1%87%E6%80%BB)
+
+   > 3) [每日笔记](https://github.com/wtdig/study/wiki/daily-note)
 
