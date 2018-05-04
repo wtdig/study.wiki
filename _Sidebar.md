@@ -38,6 +38,28 @@
 
 ## 二、技术栈
 
+   ### 1、java基础
+
+   > 1) [类加载器classloader](https://github.com/wtdig/study/wiki/daily-2017-06-12-classloader)
+
+   > 2) [枚举类的使用](https://github.com/wtdig/study/wiki/daily-2017-7-13enum%E6%9E%9A%E4%B8%BE%E7%B1%BB%E7%9A%84%E4%BD%BF%E7%94%A8)
+
+   > 3) [IO流、序列化](https://github.com/wtdig/study/wiki/daily-2017-8-24-io%E6%B5%81%E3%80%81%E5%BA%8F%E5%88%97%E5%8C%96)
+
+   > 4)
+  
+   > 5)
+
+   ### 2、web开发
+
+   ### 3、日志使用
+
+   ### 4、消息中间件
+
+   ### 5、权限控制
+
+   ### 6、接口调用
+
    
 
 ## 三、工具使用
@@ -52,8 +74,9 @@
 
    > 1) [git的使用](https://github.com/wtdig/study/wiki/git)
 
-
    ### 3、maven
+   
+   > 1) [jar包冲突](https://github.com/wtdig/study/wiki/jar%E5%8C%85%E5%86%B2%E7%AA%81)
 
 ## 四、项目部署
 
