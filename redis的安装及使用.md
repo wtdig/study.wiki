@@ -1,5 +1,31 @@
 ## 一、redis的安装
 
+1、下载redis到指定服务器目录  [redis官网](https://redis.io/)  
+
+   wget http://download.redis.io/releases/redis-4.0.9.tar.gz
+
+2、到下载的目录，进行解压 
+
+   tar -zxvf 指定redis文件
+
+3、到指定目录下进行make操作
+
+   输入make回车即可
+
+4、进行安装
+
+  make PREFIX=/uer/local/redis install  其中PREFIX=/uer/local/redis为指定的安装路径
+
+5、进行安装目录的redis文件中，这时，只有一个bin目录，在源码中负责一份redis.conf的文件，将该配置文件里面的daemonize no改成 daemonize yes即可（可以进行后台运行）
+
+6、redis服务端的启动
+
+  到安装的redis目录下 输入   ./bin/redis-server ./redis.conf 即可启动
+
+7、redis客户端的启动
+
+  到安装的redis目录下 输入  ./bin/redis.cli 即可
+
 ## 二、redis的指令
 
 注意：redis默认有16个数据库，从0-15进行编号，默认使用0号数据库
