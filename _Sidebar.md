@@ -120,6 +120,8 @@
 
    > 2) [ehcache缓存](https://github.com/wtdig/study/wiki/daily-2017-8-8-ehcache%E7%9A%84%E4%BD%BF%E7%94%A8)
 
+   > 3) [redis安装及使用](https://github.com/wtdig/study/wiki/redis%E7%9A%84%E5%AE%89%E8%A3%85%E5%8F%8A%E4%BD%BF%E7%94%A8)
+
    ### 10、定时器
 
    > 1) [简单定时器](https://github.com/wtdig/study/wiki/daily-20170612-%E7%AE%80%E5%8D%95%E5%AE%9A%E6%97%B6%E5%99%A8)
