@@ -63,3 +63,26 @@ nginx: [emerg] still could not bind()
 (有时是自己装了apache,nginx等,还有更多情况是操作系统自带了apache并作为服务启动)
 解决: 把占用80端口的软件或服务关闭即可.
 ````
+
+## 二、nginx信号量的使用
+
+查看进程号  ps aux|grep nginx
+
+````
+Nginx的信号控制
+TERM, INT	   Quick shutdown
+QUIT	           Graceful shutdown  优雅的关闭进程,即等请求结束后再关闭
+HUP	           Configuration reload ,Start the new worker processes with a new configuration Gracefully shutdown the 
+                   old worker processes改变配置文件,平滑的重读配置文件
+USR1	           Reopen the log files 重读日志,在日志按月/日分割时有用
+USR2	           Upgrade Executable on the fly 平滑的升级
+WINCH	           Gracefully shutdown the worker processes 优雅关闭旧的进程(配合USR2来进行升级)
+````
+
+````	
+具体语法:
+Kill -信号选项 nginx的主进程号
+Kill -HUP 4873
+Kill -信号控制 `cat /xxx/path/log/nginx.pid`
+Kil; -USR1 `cat /xxx/path/log/nginx.pid`
+````
