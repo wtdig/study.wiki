@@ -130,6 +130,10 @@
 
    > 1) [spring mock](https://github.com/wtdig/study/wiki/spring-mock%E6%B5%8B%E8%AF%95)
 
+   ### 12、负载均衡
+
+   > 1) [nginx的安装和使用](https://github.com/wtdig/study/wiki/nginx%E5%AE%89%E8%A3%85%E5%92%8C%E4%BD%BF%E7%94%A8)
+
 
 ## 三、数据库使用
 
