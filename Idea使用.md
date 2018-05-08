@@ -208,3 +208,11 @@ Top #1重构一切：Ctrl+Shift+Alt+T
    F8单步执行；
    F7进入函数；
    Shirt+F8调到下一个断点
+
+<hr/>
+
+## idea插件使用
+
+[常用插件使用](https://www.cnblogs.com/huaxingtianxia/p/6703315.html)
+
+1、从mapper.java跳转到mpper.xml文件的插件  Free MyBatis plugin
