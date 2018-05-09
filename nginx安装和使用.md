@@ -79,6 +79,8 @@ USR2	           Upgrade Executable on the fly 平滑的升级
 WINCH	           Gracefully shutdown the worker processes 优雅关闭旧的进程(配合USR2来进行升级)
 ````
 
+例如：优雅的关闭nginx  kill -QUIT `cat logs/nginx.pid`  注意： `` 不是单引号
+
 ````	
 具体语法:
 Kill -信号选项 nginx的主进程号
