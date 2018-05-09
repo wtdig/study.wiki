@@ -135,3 +135,11 @@ javadoc注释。尽量不要在接口里定义变量，如果一定要定义变�
 ## 2018.4.9
 
 [多线程基础博客](https://blog.csdn.net/yinwenjie/article/category/6039439)
+
+<hr/>
+
+## 2018.5.9
+
+代码生成工具 :+1: mcg-helper
+
+亿级流量网站架构核心技术-张开涛
