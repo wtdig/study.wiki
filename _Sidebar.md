@@ -184,6 +184,10 @@
 
    > 2) [项目部署到服务器二](https://github.com/wtdig/study/wiki/daily-2017-8-10%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2%E5%88%B0linux%E7%B3%BB%E7%BB%9F%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9A%84%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9)
 
+   ### 3、linux指令
+   
+   > 1) [linux常用指令](https://github.com/wtdig/study/wiki/linux%E5%B8%B8%E7%94%A8%E6%93%8D%E4%BD%9C%E6%8C%87%E4%BB%A4)
+
 ## 六、设计模式
 
    > 1) [设计模式之适配器模式](https://github.com/wtdig/study/wiki/daily-2017-7-18-%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E4%B9%8B%E9%80%82%E9%85%8D%E6%A8%A1%E5%BC%8F)
