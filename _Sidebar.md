@@ -170,6 +170,10 @@
 
    > 1) [代码生成器和常用工具类](https://github.com/wtdig/study/wiki/%E9%80%9A%E7%94%A8%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90%E5%99%A8%E5%92%8C%E5%B8%B8%E7%94%A8%E5%B7%A5%E5%85%B7%E7%B1%BB)
 
+   ### 6、java开源工具类
+
+   > 1) [常用开源工具类](https://github.com/wtdig/study/wiki/java-%E5%B8%B8%E7%94%A8%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7%E7%B1%BB)
+
 ## 五、项目部署
 
    ### 1、docker
