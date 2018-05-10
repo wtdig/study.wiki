@@ -6,6 +6,8 @@
     
    > 2) [spring mvc异步处理](https://github.com/wtdig/study/wiki/daily-2017-9-11-spring-mvc%E7%9A%84%E5%BC%82%E6%AD%A5%E5%A4%84%E7%90%86)
 
+   > 3) [springmvc视图解析器之excel导出](https://github.com/wtdig/study/wiki/springmvc%E7%9A%84%E8%A7%86%E5%9B%BE%E8%A7%A3%E6%9E%90%E5%99%A8%E5%AE%9E%E7%8E%B0excel%E5%AF%BC%E5%87%BA)
+
    ### 2、spring
 
    > 1) [spring Aop](https://github.com/wtdig/study/wiki/daily-2017-8-8-spring-%E7%9A%84aop%E7%BC%96%E7%A8%8B)
