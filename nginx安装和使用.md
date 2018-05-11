@@ -233,6 +233,7 @@ kill -USR1 `cat /usr/local/nginx/logs/nginx.pid`
 
 定时任务
 Crontab 编辑定时任务
+输入crontab -e，添加一行信息
 01 00 * * * /xxx/path/b.sh  每天0时1分(建议在02-04点之间,系统负载小)
 ````
 
