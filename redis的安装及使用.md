@@ -26,7 +26,7 @@
 
   到安装的redis目录下 输入  ./bin/redis.cli 即可
 
-## 二、redis的指令
+## 二、redis的指令 [参考指令](http://www.redis.net.cn/)
 
 注意：redis默认有16个数据库，从0-15进行编号，默认使用0号数据库
 
