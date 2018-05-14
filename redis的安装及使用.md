@@ -24,7 +24,7 @@
 
 7、redis客户端的启动
 
-  到安装的redis目录下 输入  ./bin/redis.cli 即可
+  到安装的redis目录下 输入  ./bin/redis.cli 即可，指定端口启动： ./bin/redis.cli -p 端口号
 
 8、redis服务的关闭
 
