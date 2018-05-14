@@ -619,7 +619,7 @@ redis 127.0.0.1:6379> zrange tmp 0 -1 withscores
 
 作用: 是把key中的field域的值增长整型值value
 
-10、hinrby float  key field value
+10、hinrbyfloat  key field value
 
 作用: 是把key中的field域的值增长浮点值value
 
@@ -627,7 +627,7 @@ redis 127.0.0.1:6379> zrange tmp 0 -1 withscores
 
 作用: 返回key中所有的field
 
-12、kvals key
+12、hvals key
 
 作用: 返回key中所有的value
 
