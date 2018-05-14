@@ -636,11 +636,11 @@ redis 127.0.0.1:6379> zrange tmp 0 -1 withscores
 ````
 Redis与 mysql事务的对比
 
-	Mysql	Redis
-开启	start transaction	muitl
-语句	普通sql	普通命令
-失败	rollback 回滚	discard 取消
-成功	commit	exec
+	Mysql	                Redis
+开启	start transaction	multi
+语句	普通sql	                普通命令
+失败	rollback 回滚	        discard 取消
+成功	commit	                exec
 
 注: rollback与discard 的区别
 如果已经成功执行了2条语句, 第3条语句出错.
@@ -648,7 +648,7 @@ Rollback后,前2条的语句影响消失.
 Discard只是结束本次事务,前2条语句造成的影响仍然还在
 
 注:
-在mutil后面的语句中, 语句出错可能有2种情况
+在multi后面的语句中, 语句出错可能有2种情况
 1: 语法就有问题, 
 这种,exec时,报错, 所有语句得不到执行
 
