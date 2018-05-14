@@ -132,3 +132,7 @@
 
 </beans>
 ````
+
+## 三、dubbo的服务监控，可以参考：[dubbo-admin管理平台](https://blog.csdn.net/u013142781/article/details/50396621)
+
+   默认登录的密码是root root，默认设置的账号性征是root,权限是访客guest
