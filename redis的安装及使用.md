@@ -703,7 +703,7 @@ unwatch
 
 ````
 使用办法:
-订阅端: Subscribe 频道名称
+订阅端: subscribe 频道名称  ; psubscribe 频道名称的正则，订阅配置该频道名称正则的所有频道；例如：psubscribe new* 
 发布端: publish 频道名称 发布内容
 
 客户端例子:
