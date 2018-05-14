@@ -26,6 +26,10 @@
 
   到安装的redis目录下 输入  ./bin/redis.cli 即可
 
+8、redis服务的关闭
+
+  pkill -9 redis
+
 ## 二、redis的指令 [参考指令](http://www.redis.net.cn/)
 
 注意：redis默认有16个数据库，从0-15进行编号，默认使用0号数据库
@@ -757,7 +761,7 @@ no-appendfsync-on-rewrite  yes: # 正在导出rdb快照的过程中,要不要停
 auto-aof-rewrite-percentage 100 #aof文件大小比起上次重写时的大小,增长率100%时,重写
 auto-aof-rewrite-min-size 64mb #aof文件,至少超过64M时,重写
 
-
+注意：修改配置文件后，要先杀死redis： pkill -9 redis ，在启动服务，不然appendonly.aof文件可能没有
 
 注: 在dump rdb过程中,aof如果停止同步,会不会丢失?
 答: 不会,所有的操作缓存在内存的队列里, dump完成后,统一操作.
