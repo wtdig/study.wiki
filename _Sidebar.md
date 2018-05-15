@@ -140,6 +140,10 @@
    
    > 1) [zookeeper安装启动](https://github.com/wtdig/study/wiki/zookeeper%E5%AE%89%E8%A3%85)
 
+   ### 14、服务调用，面向服务soa
+
+   > 1) [dubbo系统接口服务调用](https://github.com/wtdig/study/wiki/dubbo%E7%9A%84%E4%BD%BF%E7%94%A8)
+
 
 ## 三、数据库使用
 
