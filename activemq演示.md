@@ -1,5 +1,7 @@
 # Activemq
 
+## 一、第一部分
+
 **1 . 简介**
 
 ctiveMq是Java，RabbitMQ是Erlang，理论上，RabbitMQ的性能比ActiveMq更强，是非Java系统的首选，ActiveMq是Java的，整套系统如果本来就是Java的，配合的默契更佳。虽然目前项目是java的，所以使用ActiveMq，但是出于参考学习的态度，把RabbitMq一起搭建学习了更好。
@@ -23,3 +25,49 @@ AMQP 主要是由金融领域的软件专家们贡献的创意，而联合了通
 常用的通讯协议为：tcp和nio协议，一般为tcp,当需要大量的客户端链接borker时，使用nio可以提高效率
 
 **5 . 使用场景**
+
+<hr/>
+
+## 二、第二部分
+
+1、activemq的安装启动
+
+````
+1、下载activemq
+
+ wget https://archive.apache.org/dist/activemq/5.14.3/apache-activemq-5.14.3-bin.tar.gz
+
+ 注意：不同版本的mq，要求的jdk不一样，5.14.3可以使用jdk1.7。如果要求的jdk不一样，会出现无法启动mq
+
+2、解压
+
+ tar -zxvf apache-activemq-5.14.3-bin.tar.gz
+
+3、目录介绍
+
+从它的目录来说，还是很简单的： 
+
+bin存放的是脚本文件
+conf存放的是基本配置文件
+data存放的是日志文件
+docs存放的是说明文档
+examples存放的是简单的实例
+lib存放的是activemq所需jar包
+webapps用于存放项目的目录
+
+4、启动、停止、查看指令
+
+进入bin目录
+
+./activemq start  启动mq
+
+./activemq status 查看mq状态
+
+./activemq start 停止mq
+````
+
+2、activemq使用
+
+
+
+
