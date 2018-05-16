@@ -66,7 +66,256 @@ webapps用于存放项目的目录
 ./activemq start 停止mq
 ````
 
-2、activemq使用
+2、activemq使用一：单机运行版
+
+1） pom文件
+
+````
+<!--activemq-->
+        <dependency>
+            <groupId>org.apache.activemq</groupId>
+            <artifactId>activemq-all</artifactId>
+            <version>5.14.3</version>
+        </dependency>
+````
+
+2）java代码
+
+````
+消息发送：
+
+package com.wtdig.product;
+
+import org.apache.activemq.ActiveMQConnection;
+import org.apache.activemq.ActiveMQConnectionFactory;
+
+import javax.jms.*;
+import java.util.concurrent.atomic.AtomicInteger;
+
+public class Producter {
+
+    //ActiveMq 的默认用户名
+    private static final String USERNAME = ActiveMQConnection.DEFAULT_USER;
+    //ActiveMq 的默认登录密码
+    private static final String PASSWORD = ActiveMQConnection.DEFAULT_PASSWORD;
+    //ActiveMQ 的链接地址ActiveMQConnection.DEFAULT_BROKER_URL
+    private static final String BROKEN_URL = "failover://tcp://45.78.9.159:61616";
+
+    AtomicInteger count = new AtomicInteger(0);
+    //链接工厂
+    ConnectionFactory connectionFactory;
+    //链接对象
+    Connection connection;
+    //事务管理
+    Session session;
+    ThreadLocal<MessageProducer> threadLocal = new ThreadLocal<>();
+
+    public void init(){
+        try {
+            //创建一个链接工厂
+            connectionFactory = new ActiveMQConnectionFactory(USERNAME,PASSWORD,BROKEN_URL);
+            //从工厂中创建一个链接
+            connection  = connectionFactory.createConnection();
+            //开启链接
+            connection.start();
+            //创建一个事务（这里通过参数可以设置事务的级别）
+            session = connection.createSession(true,Session.SESSION_TRANSACTED);
+        } catch (JMSException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void sendMessage(String disname){
+        try {
+            //创建一个消息队列
+            Queue queue = session.createQueue(disname);
+            //消息生产者
+            MessageProducer messageProducer = null;
+            if(threadLocal.get()!=null){
+                messageProducer = threadLocal.get();
+            }else{
+                messageProducer = session.createProducer(queue);
+                threadLocal.set(messageProducer);
+            }
+           while(true){
+                Thread.sleep(1000);
+                int num = count.getAndIncrement();
+                //创建一条消息
+                TextMessage msg = session.createTextMessage(Thread.currentThread().getName()+
+                        "productor:我是大帅哥，我现在正在生产东西！,count:"+num);
+                System.out.println(Thread.currentThread().getName()+
+                        "productor:我是大帅哥，我现在正在生产东西！,count:"+num);
+                //发送消息
+                messageProducer.send(msg);
+                //提交事务
+                session.commit();
+            }
+        } catch (JMSException e) {
+            e.printStackTrace();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+消息消费：
+package com.wtdig.consumer;
+
+import org.apache.activemq.ActiveMQConnection;
+import org.apache.activemq.ActiveMQConnectionFactory;
+
+import javax.jms.*;
+import java.util.concurrent.atomic.AtomicInteger;
+
+public class Comsumer {
+
+    private static final String USERNAME = ActiveMQConnection.DEFAULT_USER;
+
+    private static final String PASSWORD = ActiveMQConnection.DEFAULT_PASSWORD;
+    //ActiveMQConnection.DEFAULT_BROKER_URL
+    private static final String BROKEN_URL = "failover://tcp://45.78.9.159:61616";
+
+    ConnectionFactory connectionFactory;
+
+    Connection connection;
+
+    Session session;
+
+    ThreadLocal<MessageConsumer> threadLocal = new ThreadLocal<>();
+    AtomicInteger count = new AtomicInteger();
+
+    public void init(){
+        try {
+            connectionFactory = new ActiveMQConnectionFactory(USERNAME,PASSWORD,BROKEN_URL);
+            connection  = connectionFactory.createConnection();
+            connection.start();
+            session = connection.createSession(false,Session.AUTO_ACKNOWLEDGE);
+        } catch (JMSException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    public void getMessage(String disname){
+        try {
+            Queue queue = session.createQueue(disname);
+            MessageConsumer consumer = null;
+
+            if(threadLocal.get()!=null){
+                consumer = threadLocal.get();
+            }else{
+                consumer = session.createConsumer(queue);
+                threadLocal.set(consumer);
+            }
+            while(true){
+                Thread.sleep(1000);
+                TextMessage msg = (TextMessage) consumer.receive();
+                if(msg!=null) {
+                    msg.acknowledge();
+                    System.out.println(Thread.currentThread().getName()+": Consumer:我是消费者，我正在消费Msg"+msg.getText()+"--->"+count.getAndIncrement());
+                }else {
+                    break;
+                }
+            }
+        } catch (JMSException e) {
+            e.printStackTrace();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+测试消息发送：
+package com.wtdig.MqTest;
+
+import com.wtdig.product.Producter;
+
+public class TestMq {
+    public static void main(String[] args) {
+        Producter producter = new Producter();
+        producter.init();
+        TestMq testMq = new TestMq();
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        //Thread 1
+        new Thread(testMq.new ProductorMq(producter)).start();
+        //Thread 2
+        new Thread(testMq.new ProductorMq(producter)).start();
+        //Thread 3
+        new Thread(testMq.new ProductorMq(producter)).start();
+        //Thread 4
+        new Thread(testMq.new ProductorMq(producter)).start();
+        //Thread 5
+        new Thread(testMq.new ProductorMq(producter)).start();
+    }
+
+    private class ProductorMq implements Runnable {
+        Producter producter;
+
+        public ProductorMq(Producter producter) {
+            this.producter = producter;
+        }
+
+        @Override
+        public void run() {
+            while (true) {
+                try {
+                    producter.sendMessage("Jaycekon-MQ");
+                    Thread.sleep(10000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+}
+
+测试消息消费：
+
+package com.wtdig.MqTest;
+
+import com.wtdig.consumer.Comsumer;
+
+public class TestConsumer {
+    public static void main(String[] args){
+        Comsumer comsumer = new Comsumer();
+        comsumer.init();
+        TestConsumer testConsumer = new TestConsumer();
+        new Thread(testConsumer.new ConsumerMq(comsumer)).start();
+        new Thread(testConsumer.new ConsumerMq(comsumer)).start();
+        new Thread(testConsumer.new ConsumerMq(comsumer)).start();
+        new Thread(testConsumer.new ConsumerMq(comsumer)).start();
+    }
+
+    private class ConsumerMq implements Runnable{
+        Comsumer comsumer;
+        public ConsumerMq(Comsumer comsumer){
+            this.comsumer = comsumer;
+        }
+
+        @Override
+        public void run() {
+            while(true){
+                try {
+                    comsumer.getMessage("Jaycekon-MQ");
+                    Thread.sleep(10000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+}
+````
+
+3、activemq使用二：与spring的整合
+
+1)pom文件
+
+2）java代码
 
 
 
