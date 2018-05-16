@@ -79,3 +79,9 @@ group_concat(town)
 另外，假如我这样使用：SELECT group_concat( name, sex ) FROM `players` town。意义不大。group_concat()指定一个列是最好的情况。如果指定了多个列。那么显示结果类似这样：
 
 王滔,王小明男,刘惠女,舒明女
+
+## 四、mysql报错
+
+1、mysql命令gruop by报错this is incompatible with sql_mode=only_full_group_by
+
+解决方案参考:[sql_mode](https://www.cnblogs.com/jim2016/p/6322703.html)
