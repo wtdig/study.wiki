@@ -153,7 +153,7 @@
 
    > 2) [mysql常用知识](https://github.com/wtdig/study/wiki/Mysql-%E5%B8%B8%E7%94%A8%E7%9F%A5%E8%AF%86)
 
-   > 3) [mysl相关知识](https://github.com/wtdig/study/wiki/Mysql%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86)
+   > 3) [mysql相关知识](https://github.com/wtdig/study/wiki/Mysql%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86)
    
 
 ## 四、工具使用
