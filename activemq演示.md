@@ -66,6 +66,8 @@ webapps用于存放项目的目录
 ./activemq start 停止mq
 ````
 
+5、启动后，可以访问默认的8161端口，查询相关消息
+
 2、activemq使用一：单机运行版
 
 1） pom文件
@@ -315,7 +317,342 @@ public class TestConsumer {
 
 1)pom文件
 
-2）java代码
+````
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.wtdig</groupId>
+    <artifactId>springactivemq</artifactId>
+    <version>1.0</version>
+    <packaging>war</packaging>
+
+    <name>springactivemq Maven Webapp</name>
+    <!-- FIXME change it to the project's website -->
+    <url>http://www.example.com</url>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>1.7</maven.compiler.source>
+        <maven.compiler.target>1.7</maven.compiler.target>
+        <jsp.version>2.2</jsp.version>
+        <jstl.version>1.2</jstl.version>
+        <servlet.version>2.5</servlet.version>
+        <!-- Spring -->
+        <spring-framework.version>3.2.8.RELEASE</spring-framework.version>
+        <!-- Logging -->
+        <logback.version>1.0.13</logback.version>
+        <slf4j.version>1.7.5</slf4j.version>
+        <!-- Test -->
+        <junit.version>4.11</junit.version>
+    </properties>
+    <dependencies>
+        <!--spring-->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context</artifactId>
+            <version>${spring-framework.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context-support</artifactId>
+            <version>${spring-framework.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-web</artifactId>
+            <version>${spring-framework.version}</version>
+        </dependency>
+        <!--quartz定时任务-->
+        <dependency>
+            <groupId>org.quartz-scheduler</groupId>
+            <artifactId>quartz</artifactId>
+            <version>1.8.5</version>
+        </dependency>
+        <!-- Spring MVC -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-webmvc</artifactId>
+            <version>${spring-framework.version}</version>
+        </dependency>
+        <!-- Other Web dependencies -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>jstl</artifactId>
+            <version>${jstl.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>servlet-api</artifactId>
+            <version>${servlet.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>javax.servlet.jsp</groupId>
+            <artifactId>jsp-api</artifactId>
+            <version>${jsp.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- Spring and Transactions -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-tx</artifactId>
+            <version>${spring-framework.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>javax.annotation</groupId>
+            <artifactId>jsr250-api</artifactId>
+            <version>1.0</version>
+        </dependency>
+        <!--activemq-->
+        <dependency>
+            <groupId>org.apache.activemq</groupId>
+            <artifactId>activemq-all</artifactId>
+            <version>5.14.3</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.activemq</groupId>
+            <artifactId>activemq-pool</artifactId>
+            <version>5.14.3</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-jms</artifactId>
+            <version>${spring-framework.version}</version>
+        </dependency>
+    </dependencies>
+    <build>
+        <finalName>springactivemq</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <!-- 设置JDK版本 -->
+                    <source>1.8</source>
+                    <target>1.8</target>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+
+````
+
+2) web.xml文件
+
+````
+<!DOCTYPE web-app PUBLIC
+        "-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN"
+        "http://java.sun.com/dtd/web-app_2_3.dtd" >
+
+<web-app>
+    <display-name>Archetype Created Web Application</display-name>
+    <context-param>
+        <param-name>contextConfigLocation</param-name>
+        <param-value>
+            classpath:spring-mq.xml,
+            classpath:spring-job.xml
+        </param-value>
+    </context-param>
+    <filter>
+        <filter-name>encodingFilter</filter-name>
+        <filter-class>org.springframework.web.filter.CharacterEncodingFilter</filter-class>
+        <init-param>
+            <param-name>encoding</param-name>
+            <param-value>utf-8</param-value>
+        </init-param>
+    </filter>
+    <filter-mapping>
+        <filter-name>encodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    <listener>
+        <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
+    </listener>
+</web-app>
+
+````
+3) activemq配置文件和定时器配置文件
+
+spring-mq.xml
+````
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:amq="http://activemq.apache.org/schema/core"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://activemq.apache.org/schema/core http://activemq.apache.org/schema/core/activemq-core-5.8.0.xsd">
+
+    <!-- Activemq 连接工厂 -->
+    <bean id="activeMQConnectionFactory" class="org.apache.activemq.ActiveMQConnectionFactory">
+        <constructor-arg value="admin"/>
+        <constructor-arg value="admin"/>
+        <constructor-arg value="failover:(tcp://45.78.9.159:61616)?timeout=2000"/>
+    </bean>
+
+    <!-- ConnectionFactory Definition -->
+    <bean id="connectionFactory"
+          class="org.springframework.jms.connection.CachingConnectionFactory">
+        <constructor-arg ref="activeMQConnectionFactory"/>
+    </bean>
+
+    <!-- Default Destination Queue Definition -->
+    <!-- 测试配置多个Destination -->
+    <bean id="destination" class="org.apache.activemq.command.ActiveMQQueue">
+        <constructor-arg index="0" value="test.activemq.queue"/>
+    </bean>
+
+    <!-- JmsTemplate Definition -->
+    <bean id="jmsTemplate" class="org.springframework.jms.core.JmsTemplate">
+        <property name="connectionFactory" ref="connectionFactory"/>
+        <property name="defaultDestination" ref="destination"/>
+    </bean>
+
+    <!-- Message Sender Definition -->
+    <bean id="messageSender" class="com.wtdig.message.MessageSender">
+        <constructor-arg index="0" ref="jmsTemplate"/>
+        <constructor-arg index="1" ref="destination"/>
+    </bean>
+
+    <!-- 消息监听器，主要监听的目的地址 Message Receiver Definition -->
+    <bean id="messageReceiver" class="com.wtdig.listen.MessageReceiver">
+    </bean>
+    <bean class="org.springframework.jms.listener.SimpleMessageListenerContainer">
+        <property name="connectionFactory" ref="connectionFactory"/>
+        <property name="destinationName" value="test.activemq.queue"/>
+        <property name="messageListener" ref="messageReceiver"/>
+    </bean>
+
+</beans>
+````
+spring-job.xml
+````
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+    http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd">
+
+    <context:annotation-config/>
+    <bean id="QuartzFactoryBean"
+          class="org.springframework.scheduling.quartz.SchedulerFactoryBean">
+        <property name="triggers">
+            <list>
+                <ref bean="capacityDataPublisherJobTrigger"/>
+            </list>
+        </property>
+    </bean>
+
+    <bean id="capacityDataPublisherJob" class="com.wtdig.job.TestSenderService"
+          init-method="run">
+    </bean>
+
+    <bean id="capacityDataPublisherJobTrigger" class="org.springframework.scheduling.quartz.CronTriggerBean">
+        <property name="jobDetail" ref="capacityDataPublisherJobDetail"/>
+        <property name="cronExpression">
+            <!--一分钟执行一次-->
+            <value>0 0/1 * * * ?</value>
+        </property>
+    </bean>
+    <bean id="capacityDataPublisherJobDetail"
+          class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+        <property name="targetObject" ref="capacityDataPublisherJob"/>
+        <property name="targetMethod" value="run"/>
+        <property name="concurrent" value="false"/>
+    </bean>
+
+</beans>
+````
+3）java代码
+
+消息发送
+````
+package com.wtdig.message;
+
+import org.springframework.jms.core.JmsTemplate;
+
+import javax.jms.Destination;
+
+/**
+ * mq的消息发送
+ */
+public class MessageSender {
+
+    private final JmsTemplate jmsTemplate;
+    private final Destination destination;
+
+    public MessageSender(final JmsTemplate jmsTemplate, final Destination destination) {
+        this.jmsTemplate = jmsTemplate;
+        this.destination = destination;
+    }
+
+    public void send(final String text) {
+        try {
+            jmsTemplate.setDefaultDestination(destination);
+            jmsTemplate.convertAndSend(text);
+            System.out.println("发送消息 : " + text+System.currentTimeMillis());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
+````
+
+消息的接受，接听器方式
+````
+package com.wtdig.listen;
+
+import javax.jms.JMSException;
+import javax.jms.Message;
+import javax.jms.MessageListener;
+import javax.jms.TextMessage;
+
+/**
+ * mq的消息接受消费
+ */
+public class MessageReceiver implements MessageListener {
+
+    public void onMessage(Message message) {
+        if (message instanceof TextMessage) {
+            TextMessage textMessage = (TextMessage) message;
+            try {
+                String text = textMessage.getText();
+                System.out.println("接收到消息: " + text+System.currentTimeMillis());
+            } catch (JMSException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+}
+````
+
+定时器的启动执行
+````
+package com.wtdig.job;
+
+import com.wtdig.message.MessageSender;
+import org.springframework.beans.factory.annotation.Autowired;
+
+/**
+ * 定时任务启动类
+ */
+public class TestSenderService {
+
+    @Autowired
+    private MessageSender messageSender;
+
+    public void run() {
+        messageSender.send("message");
+    }
+
+}
+````
+
+### 配置完成，直接启动服务即可，查看控制台打印的信息
 
 
 
