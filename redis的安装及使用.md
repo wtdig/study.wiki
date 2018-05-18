@@ -881,7 +881,86 @@ slowlog get N 获取慢日志
 1)命令该服务为new master A的slave
    命令格式 slaveof IP port
 ````
-## 八、java连接redis简单代码
+
+## 八、redis的集群部署
+
+1、redis 3.0之前采用主从同步加上哨兵模式，哨兵就是一个脚本，监控redis的节点是否不可用，然后采取替代的措施;
+
+2、redis 3.0之后，提出一个全新的集群方案，去中心化，采用哈希槽进行集群分布式，一般有16384个slot。集群一般需要3台或者以上的主节点，下面的案例是采用3主3从的模式。
+
+[详细安装参考](https://www.cnblogs.com/kangoroo/p/7657616.html)
+
+````
+1、添加配置文件redis.conf
+
+新建6个文件夹，6380-6385，将redis.conf的配置文件复制进去，进行修改；
+
+port  6380                       //端口6380-6385      
+bind 45.78.9.159                 //默认ip为127.0.0.1 需要改为其他节点机器可访问的ip 否则创建集群时无法访问对应的端口，无法创建集群
+daemonize    yes                 //redis后台运行
+pidfile  ./redis_6380.pid          //pidfile文件对应6380-6385
+cluster-enabled  yes                   //开启集群  把注释#去掉
+cluster-config-file  nodes_6380.conf   //集群的配置  配置文件首次启动自动生成 6380-6385
+cluster-node-timeout  15000                //请求超时  默认15秒，可自行设置
+appendonly  yes 
+
+aof的文件名称和rdb的文件名称为了区分也可以进行相应的修改
+
+2、启动着6个redis
+
+./redis-server redis6380.conf
+
+3、安装ruby，redis的集群需要使用ruby
+
+yum -y install ruby ruby-devel rubygems rpm-build
+
+gem install redis
+
+如果ruby版本太低，需要升级:
+curl -L get.rvm.io | bash -s stable
+source /usr/local/rvm/scripts/rvm
+rvm install 2.4.1
+再次安装
+gem install redis
+
+yum install -y rubygems
+
+Ruby和运行redis-trib.rb需要的环境安装完成了。
+
+4、启动集群
+
+到redis的安装包目录下，一般在src下有redis-trib.rb命令
+
+执行该命令
+./redis-trib.rb create --replicas 1 45.78.9.159:6380 45.78.9.159:6381 45.78.9.159:6382 45.78.9.159:6383 45.78.9.159:6384 45.78.9.159:6385
+
+其中1的意思是主从比例1，主3：从3=1
+
+5、连接集群的redis客户端
+
+./redis-cli -c -h 45.78.9.159 -p 6380
+
+6、查看集群信息
+
+连接到客户端之后，
+输入cluster info，查看集群信息
+
+输入cluster nodes，查看节点信息
+
+7、redis集群原理
+
+redis cluster在设计的时候，就考虑到了去中心化，去中间件，也就是说，集群中的每个节点都是平等的关系，都是对等的，每个节点都保存各自的数据和整个集群的状态。每个节点都和其他所有节点连接，而且这些连接保持活跃，这样就保证了我们只需要连接集群中的任意一个节点，就可以获取到其他节点的数据。
+
+Redis集群没有并使用传统的一致性哈希来分配数据，而是采用另外一种叫做哈希槽（hash slot）的方式来分配的，一致性哈希对向集群中新增和删除实例的支持很好，但是哈希槽对向集群新增实例或者删除实例的话，需要额外的操作，需要手动的将slot重新平均的分配到新集群的实例中。
+
+redis cluster 默认分配了 16384 个slot，当我们set一个key时，会用CRC16算法来取模得到所属的slot，然后将这个key分到哈希槽区间的节点上，具体算法就是：CRC16(key)%16384。
+
+Redis 集群会把数据存在一个master节点，然后在这个master和其对应的salve之间进行数据同步。当读取数据时，也根据一致性哈希算法到对应的master节点获取数据。只有当一个master 挂掉之后，才会启动一个对应的salve节点，充当master。
+
+需要注意的是：必须要3个或以上的主节点，否则在创建集群时会失败，并且当存活的主节点数小于总节点数的一半时，整个集群就无法提供服务了。
+
+````
+## 九、java连接redis简单代码
 
 1) pom.xml文件
 
