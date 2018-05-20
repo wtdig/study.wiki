@@ -960,7 +960,327 @@ Redis 集群会把数据存在一个master节点，然后在这个master和其�
 需要注意的是：必须要3个或以上的主节点，否则在创建集群时会失败，并且当存活的主节点数小于总节点数的一半时，整个集群就无法提供服务了。
 
 ````
-## 九、java连接redis简单代码
+
+## 九、redis集群操作
+
+````
+一、原始集群（6节点 3主3从）：
+（1）启动集群：
+[root@bhz004 ~]# /usr/local/redis/bin/redis-server /usr/local/redis-cluster/7001/redis.conf 
+[root@bhz004 ~]# /usr/local/redis/bin/redis-server /usr/local/redis-cluster/7002/redis.conf 
+[root@bhz004 ~]# /usr/local/redis/bin/redis-server /usr/local/redis-cluster/7003/redis.conf 
+[root@bhz004 ~]# /usr/local/redis/bin/redis-server /usr/local/redis-cluster/7004/redis.conf 
+[root@bhz004 ~]# /usr/local/redis/bin/redis-server /usr/local/redis-cluster/7005/redis.conf 
+[root@bhz004 ~]# /usr/local/redis/bin/redis-server /usr/local/redis-cluster/7006/redis.conf
+（2）查看服务器运行状态：
+[root@bhz004 ~]# ps -el | grep redis
+5 S     0  1999     1  0  80   0 - 34359 ep_pol ?        00:00:00 redis-server
+5 S     0  2003     1  0  80   0 - 34359 ep_pol ?        00:00:00 redis-server
+5 S     0  2007     1  0  80   0 - 34359 ep_pol ?        00:00:00 redis-server
+5 S     0  2011     1  0  80   0 - 34359 ep_pol ?        00:00:00 redis-server
+5 S     0  2017     1  0  80   0 - 34359 ep_pol ?        00:00:00 redis-server
+5 S     0  2023     1  0  80   0 - 34359 ep_pol ?        00:00:00 redis-server
+（3）查看集群状态
+
+
+
+
+
+
+
+
+
+
+
+
+
+二、新集群操作
+
+（4）我们新建俩个服务，按照之前搭建的集群方式新增俩个节点：（一主一从 master、slave） 
+     Master：7007                Slave：7008
+步骤一：创建7007/7008文件夹。拷贝redis.conf文件到对于的7007,7008目录下 要			 进行修改配置文件。
+     [root@bhz004 redis-cluster]# mkdir 7007
+     [root@bhz004 redis-cluster]# mkdir 7008
+     [root@bhz004 redis-cluster]# cd 7001
+     [root@bhz004 7001]# cp redis.conf /usr/local/redis-cluster/7007/
+     [root@bhz004 7001]# cp redis.conf /usr/local/redis-cluster/7008/
+ 	 [root@bhz004 7001]# vim /usr/local/redis-cluster/7007/redis.conf
+修改内容如下：
+ 	  port:7007
+      dir /usr/local/redis-cluster/7007/
+      cluster-config-file nodes7007.conf
+ 	[root@bhz004 7001]# vim /usr/local/redis-cluster/7008/redis.conf
+修改内容如下：
+ 	  port:7008
+      dir /usr/local/redis-cluster/7008/
+      cluster-config-file nodes7008.conf
+
+步骤二：启动7007和7008俩个服务并查看服务状态。
+[root@bhz004 7001]# /usr/local/redis/bin/redis-server /usr/local/redis-cluster/7007/redis.conf 
+[root@bhz004 7001]# /usr/local/redis/bin/redis-server /usr/local/redis-cluster/7008/redis.conf 
+[root@bhz004 7001]# ps -el | grep redis
+
+（5）学习redis-trib命令使用：
+[root@bhz004 local]# cd /usr/local/redis3.0/src
+[root@bhz004 src]# redis-trib.rb
+
+1 create：创建一个集群环境host1:port1 ... hostN:portN（集群中的主从节点比例）
+2 call：可以执行redis命令
+3 add-node：将一个节点添加到集群里，第一个参数为新节点的ip:port，第二个参数为集群中任意一个已经存在的节点的ip:port
+4 del-node：移除一个节点
+5 reshard：重新分片
+6 check：检查集群状态
+
+（6）新增一个主节点7007（master）
+步骤一：使用add-node命令：绿色为新增节点，红色为已知存在节点
+[root@bhz004 7001]# 
+/usr/local/redis3.0/src/redis-trib.rb add-node 192.168.1.171:7007 192.168.1.171:7001
+
+输出如下：
+>>> Adding node 192.168.1.171:7007 to cluster 192.168.1.171:7001
+Connecting to node 192.168.1.171:7001: OK
+Connecting to node 192.168.1.171:7006: OK
+Connecting to node 192.168.1.171:7005: OK
+Connecting to node 192.168.1.171:7004: OK
+Connecting to node 192.168.1.171:7002: OK
+Connecting to node 192.168.1.171:7003: OK
+>>> Performing Cluster Check (using node 192.168.1.171:7001)
+M: 614d0def75663f2620b6402a017014b57c912dad 192.168.1.171:7001
+   slots:0-5460 (5461 slots) master
+   1 additional replica(s)
+S: fa299e41c173fa807ba04684c2f5e5e185d5f7d0 192.168.1.171:7006
+   slots: (0 slots) slave
+   replicates 83df08875c7707878756364039df0a4c8658f272
+S: adb99506ddccad332e09258565f2e5f4f456a150 192.168.1.171:7005
+   slots: (0 slots) slave
+   replicates 8aac82b63d42a1989528cd3906579863a5774e77
+S: a69b98937844c6050ee5885266ccccb185a3f36a 192.168.1.171:7004
+   slots: (0 slots) slave
+   replicates 614d0def75663f2620b6402a017014b57c912dad
+M: 8aac82b63d42a1989528cd3906579863a5774e77 192.168.1.171:7002
+   slots:5461-10922 (5462 slots) master
+   1 additional replica(s)
+M: 83df08875c7707878756364039df0a4c8658f272 192.168.1.171:7003
+   slots:10923-16383 (5461 slots) master
+   1 additional replica(s)
+[OK] All nodes agree about slots configuration.
+>>> Check for open slots...
+>>> Check slots coverage...
+[OK] All 16384 slots covered.
+Connecting to node 192.168.1.171:7007: OK
+>>> Send CLUSTER MEET to node 192.168.1.171:7007 to make it join the cluster.
+[OK] New node added correctly.
+
+步骤二：查看集群状态：
+[root@bhz004 src]# /usr/local/redis/bin/redis-cli -c -h 192.168.1.171 -p 7001
+192.168.1.171:7001> cluster  nodes
+
+注意：当添加节点成功以后，新增的节点不会有任何数据，因为它没有分配任何的slot（hash槽）。我们需要为新节点手工分配slot。
+
+（7）为7007分配slot槽。
+步骤一：使用redis-trib命令，找到集群中的任意一个主节点（红色位置表现集群中的任意一个主节点），对其进行重新分片工作。
+[root@bhz004 7001]# /usr/local/redis3.0/src/redis-trib.rb reshard 192.168.1.171:7001
+
+输出如下：
+>>> Performing Cluster Check (using node 192.168.1.171:7001)
+M: 614d0def75663f2620b6402a017014b57c912dad 192.168.1.171:7001
+   slots:0-5460 (5461 slots) master
+   1 additional replica(s)
+S: fa299e41c173fa807ba04684c2f5e5e185d5f7d0 192.168.1.171:7006
+   slots: (0 slots) slave
+   replicates 83df08875c7707878756364039df0a4c8658f272
+S: adb99506ddccad332e09258565f2e5f4f456a150 192.168.1.171:7005
+   slots: (0 slots) slave
+   replicates 8aac82b63d42a1989528cd3906579863a5774e77
+M: 382634a4025778c040b7213453fd42a709f79e28 192.168.1.171:7007
+   slots: (0 slots) master
+   0 additional replica(s)
+S: a69b98937844c6050ee5885266ccccb185a3f36a 192.168.1.171:7004
+   slots: (0 slots) slave
+   replicates 614d0def75663f2620b6402a017014b57c912dad
+M: 8aac82b63d42a1989528cd3906579863a5774e77 192.168.1.171:7002
+   slots:5461-10922 (5462 slots) master
+   1 additional replica(s)
+M: 83df08875c7707878756364039df0a4c8658f272 192.168.1.171:7003
+   slots:10923-16383 (5461 slots) master
+   1 additional replica(s)
+[OK] All nodes agree about slots configuration.
+>>> Check for open slots...
+>>> Check slots coverage...
+[OK] All 16384 slots covered.
+（提示一）
+How many slots do you want to move (from 1 to 16384)? 200
+（提示二）
+What is the receiving node ID? 382634a4025778c040b7213453fd42a709f79e28
+Please enter all the source node IDs.
+  Type 'all' to use all the nodes as source nodes for the hash slots.
+  Type 'done' once you entered all the source nodes IDs.
+Source node #1:all
+Ready to move 200 slots.
+  Source nodes:
+    M: 614d0def75663f2620b6402a017014b57c912dad 192.168.1.171:7001
+   slots:0-5460 (5461 slots) master
+   1 additional replica(s)
+    M: 8aac82b63d42a1989528cd3906579863a5774e77 192.168.1.171:7002
+   slots:5461-10922 (5462 slots) master
+   1 additional replica(s)
+    M: 83df08875c7707878756364039df0a4c8658f272 192.168.1.171:7003
+   slots:10923-16383 (5461 slots) master
+   1 additional replica(s)
+  Destination node:
+    M: 382634a4025778c040b7213453fd42a709f79e28 192.168.1.171:7007
+   slots: (0 slots) master
+   0 additional replica(s)
+  Resharding plan:（分片执行计划日志）
+Moving slot 5461 from 8aac82b63d42a1989528cd3906579863a5774e77
+...
+Moving slot 0 from 614d0def75663f2620b6402a017014b57c912dad
+...
+    Moving slot 10923 from 83df08875c7707878756364039df0a4c8658f272
+...
+（提示三）
+Do you want to proceed with the proposed reshard plan (yes/no)? yes
+Moving slot 65 from 192.168.1.171:7001 to 192.168.1.171:7007:
+... 
+Moving slot 10923 from 192.168.1.171:7003 to 192.168.1.171:7007: 
+...
+Moving slot 5527 from 192.168.1.171:7002 to 192.168.1.171:7007: 
+...
+1提示一：是希望你需要多少个槽移动到新的节点上，可以自己设置，比如200个槽。
+2提示二：是你需要把这200个slot槽移动到那个节点上去（需要指定节点id），并且下个		  提示是输入all为从所有主节点（7001 7002 7003）中分别抽取响应的槽数（一共为200个槽到指定的新节点中！，并且会打印执行分片的计划。）
+3提示三：输入yes确认开始执行分片任务。在最后我们再次看一下集群状态：
+
+如上图所示，现在我们的7007已经有slot槽了，也就是说可以在7007上进行读写数据啦！到此为止我们的7007已经加入到集群中啦，并且是主节点（Master）
+
+（8）添加从节点（7008）到集群中去。
+步骤一：还是需要执行add-node命令：
+[root@bhz004 7001]# 
+/usr/local/redis3.0/src/redis-trib.rb add-node 192.168.1.171:7008 192.168.1.171:7001
+
+提示添加成功后我们继续看一下集群的状态：
+
+如图所示，还是一个master节点，没有被分配任何的slot槽。
+
+步骤二：我们需要执行replicate命令来指定当前节点（从节点）的主节点id为哪个。
+首先需要登录新加的7008节点的客户端，然后使用集群命令进行操作，把当前的7008（slave）节点指定到一个主节点下（这里使用之前创建的7007主节点，红色表示节点id）
+
+[root@bhz004 ~]# /usr/local/redis/bin/redis-cli -c -h 192.168.1.171 -p 7008
+192.168.1.171:7008> cluster replicate 382634a4025778c040b7213453fd42a709f79e28
+192.168.1.171:7008> OK（提示OK则操作成功）
+
+我们继续看一下当前集群的状态，如下图：我们已经成功的把7008放到7007这个主节点下面了，到此为止我们已经成功的添加完一个从节点了。
+
+
+
+
+（9）我们可以对集群进行操作，来验证下是否可以进行读写（当然可以）。
+（10）我们现在尝试删除一个节点（7008 slave）
+步骤一：删除从节点7008，输入del-node命令，指定删除节点ip和端口，以及节点id（红色为7008节点id）
+[root@bhz004 7001]# /usr/local/redis3.0/src/redis-trib.rb 
+del-node 192.168.1.171:7008 97b0e0115326833724eb0ffe1d0574ee34618e9f
+
+输出如下：
+>>> Removing node 97b0e0115326833724eb0ffe1d0574ee34618e9f from cluster 192.168.1.171:7008
+Connecting to node 192.168.1.171:7008: OK
+Connecting to node 192.168.1.171:7003: OK
+Connecting to node 192.168.1.171:7006: OK
+Connecting to node 192.168.1.171:7002: OK
+Connecting to node 192.168.1.171:7005: OK
+Connecting to node 192.168.1.171:7001: OK
+Connecting to node 192.168.1.171:7004: OK
+Connecting to node 192.168.1.171:7007: OK
+>>> Sending CLUSTER FORGET messages to the cluster...
+>>> SHUTDOWN the node.
+
+步骤二：再次查看一下集群状态，如下图所示，我们已经成功的移除了7008 slave节点，另外我们发现移除一个节点以后，当前节点的服务进程也会随之销毁。可以使用ps命令查看当前的服务（ps -el | grep redis），发现少了一个运行的server，也就是刚移除的7008从节点。
+
+
+
+（11）最后，我们尝试删除之前加入的主节点7007，这个步骤会相对比较麻烦一些，因为主节点的里面是有分配了slot槽的，所以我们这里必须先把7007里的slot槽放入到其他的可用主节点中去，然后再进行移除节点操作才行，不然会出现数据丢失问题。
+
+步骤一：删除7007（master）节点之前，我们需要先把其全部的数据（slot槽）移动到其他节点上去（目前只能把master的数据迁移到一个节点上，暂时做不了平均分配功能）。
+
+[root@bhz004 7001]# /usr/local/redis3.0/src/redis-trib.rb reshard 192.168.1.171:7007
+
+输出如下：
+
+>>> Performing Cluster Check (using node 192.168.1.171:7007)
+M: 382634a4025778c040b7213453fd42a709f79e28 192.168.1.171:7007
+   slots:0-65,5461-5527,10923-10988 (199 slots) master
+   0 additional replica(s)
+S: fa299e41c173fa807ba04684c2f5e5e185d5f7d0 192.168.1.171:7006
+   slots: (0 slots) slave
+   replicates 83df08875c7707878756364039df0a4c8658f272
+S: a69b98937844c6050ee5885266ccccb185a3f36a 192.168.1.171:7004
+   slots: (0 slots) slave
+   replicates 614d0def75663f2620b6402a017014b57c912dad
+M: 614d0def75663f2620b6402a017014b57c912dad 192.168.1.171:7001
+   slots:66-5460 (5395 slots) master
+   1 additional replica(s)
+M: 8aac82b63d42a1989528cd3906579863a5774e77 192.168.1.171:7002
+   slots:5528-10922 (5395 slots) master
+   1 additional replica(s)
+S: adb99506ddccad332e09258565f2e5f4f456a150 192.168.1.171:7005
+   slots: (0 slots) slave
+   replicates 8aac82b63d42a1989528cd3906579863a5774e77
+M: 83df08875c7707878756364039df0a4c8658f272 192.168.1.171:7003
+   slots:10989-16383 (5395 slots) master
+   1 additional replica(s)
+[OK] All nodes agree about slots configuration.
+>>> Check for open slots...
+>>> Check slots coverage...
+[OK] All 16384 slots covered.
+How many slots do you want to move (from 1 to 16384)? 199
+（注释：这里不会是正好200个槽）
+What is the receiving node ID? 614d0def75663f2620b6402a017014b57c912dad
+（注释：这里是需要把数据移动到哪？7001的主节点id）
+Please enter all the source node IDs.
+  Type 'all' to use all the nodes as source nodes for the hash slots.
+  Type 'done' once you entered all the source nodes IDs.
+Source node #1:382634a4025778c040b7213453fd42a709f79e28
+（注释：这里是需要数据源，也就是我们的7007节点id）
+Source node #2:done
+（注释：这里直接输入done 开始生成迁移计划）
+
+Ready to move 199 slots.
+  Source nodes:
+    M: 382634a4025778c040b7213453fd42a709f79e28 192.168.1.171:7007
+   slots:0-65,5461-5527,10923-10988 (199 slots) master
+   0 additional replica(s)
+  Destination node:
+    M: 614d0def75663f2620b6402a017014b57c912dad 192.168.1.171:7001
+   slots:66-5460 (5395 slots) master
+   1 additional replica(s)
+  Resharding plan:
+Moving slot 0 from 382634a4025778c040b7213453fd42a709f79e28
+...
+Do you want to proceed with the proposed reshard plan (yes/no)? Yes
+（注释：这里输入yes开始迁移）
+Moving slot 0 from 192.168.1.171:7007 to 192.168.1.171:7001: 
+...
+
+到此为止我们已经成功的把7007主节点的数据迁移到7001上去了，我们可以看一下现在的集群状态如下图，你会发现7007下面已经没有任何数据（slot）槽了，证明迁移成功！
+
+
+步骤二：最后我们直接使用del-node命令删除7007主节点即可（红色表示7007的节点id）。
+[root@bhz004 7001]# /usr/local/redis3.0/src/redis-trib.rb del-node 
+192.168.1.171:7007 382634a4025778c040b7213453fd42a709f79e28
+输出如下：
+>>> Removing node 382634a4025778c040b7213453fd42a709f79e28 from cluster 192.168.1.171:7007
+Connecting to node 192.168.1.171:7007: OK
+Connecting to node 192.168.1.171:7006: OK
+Connecting to node 192.168.1.171:7004: OK
+Connecting to node 192.168.1.171:7001: OK
+Connecting to node 192.168.1.171:7002: OK
+Connecting to node 192.168.1.171:7005: OK
+Connecting to node 192.168.1.171:7003: OK
+>>> Sending CLUSTER FORGET messages to the cluster...
+>>> SHUTDOWN the node。
+最后：我们查看集群状态，一切还原为最初始状态啦！OK 结束！
+
+````
+
+## 十、java连接redis简单代码
 
 1) pom.xml文件
 
@@ -1021,6 +1341,358 @@ public class JedisPoolUtil {
 
 ````
 
+````
+package bhz.redis01;
+
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+
+import org.apache.commons.pool2.impl.GenericObjectPoolConfig;
+import org.junit.AfterClass;
+import org.junit.BeforeClass;
+import org.junit.Test;
+
+import redis.clients.jedis.Jedis;
+import redis.clients.jedis.JedisShardInfo;
+import redis.clients.jedis.Pipeline;
+import redis.clients.jedis.ShardedJedis;
+import redis.clients.jedis.ShardedJedisPipeline;
+import redis.clients.jedis.ShardedJedisPool;
+import redis.clients.jedis.Transaction;
+ 
+public class TestSingleRedis {
+ 
+    private static Jedis jedis;
+    private static ShardedJedis shard;
+    private static ShardedJedisPool pool;
+ 
+    @BeforeClass
+    public static void setUpBeforeClass() throws Exception {
+    	//单个节点
+    	jedis = new Jedis("192.168.1.101", 6379);
+    	
+    	//分片
+        List<JedisShardInfo> shards = Arrays.asList(
+                new JedisShardInfo("192.168.1.106",6379)); 
+        shard = new ShardedJedis(shards);
+ 
+        GenericObjectPoolConfig goConfig = new GenericObjectPoolConfig();
+        goConfig.setMaxTotal(100);
+        goConfig.setMaxIdle(20);
+        goConfig.setMaxWaitMillis(-1);
+        goConfig.setTestOnBorrow(true);        
+        pool = new ShardedJedisPool(goConfig, shards);
+    }
+ 
+    @AfterClass
+    public static void tearDownAfterClass() throws Exception {
+        jedis.disconnect();
+        shard.disconnect();
+        pool.destroy();
+    }
+ 
+    @Test
+    public void testString() {
+        //-----添加数据----------  
+        jedis.set("name","bhz");//向key-->name中放入了value-->xinxin  
+        System.out.println(jedis.get("name"));//执行结果：xinxin  
+        
+        jedis.append("name", " is my lover"); //拼接
+        System.out.println(jedis.get("name")); 
+        
+        jedis.del("name");  //删除某个键
+        System.out.println(jedis.get("name"));
+        //设置多个键值对
+        jedis.mset("name","bhz","age","27","qq","174754613");
+        jedis.incr("age"); //进行加1操作
+        System.out.println(jedis.get("name") + "-" + jedis.get("age") + "-" + jedis.get("qq"));
+    }
+    
+    /**
+     * redis操作Map
+     */
+    @Test
+    public void testMap() {
+        //-----添加数据----------  
+        Map<String, String> map = new HashMap<String, String>();
+        map.put("name", "xinxin");
+        map.put("age", "22");
+        map.put("qq", "123456");
+        jedis.hmset("user",map);
+        //取出user中的name，执行结果:[minxr]-->注意结果是一个泛型的List  
+        //第一个参数是存入redis中map对象的key，后面跟的是放入map中的对象的key，后面的key可以跟多个，是可变参数  
+        List<String> rsmap = jedis.hmget("user", "name", "age", "qq");
+        System.out.println(rsmap);  
+        //删除map中的某个键值  
+        jedis.hdel("user","age");
+        System.out.println(jedis.hmget("user", "age")); //因为删除了，所以返回的是null  
+        System.out.println(jedis.hlen("user")); //返回key为user的键中存放的值的个数2 
+        System.out.println(jedis.exists("user"));//是否存在key为user的记录 返回true  
+        System.out.println(jedis.hkeys("user"));//返回map对象中的所有key  
+        System.out.println(jedis.hvals("user"));//返回map对象中的所有value 
+  
+        Iterator<String> iter=jedis.hkeys("user").iterator();  
+        while (iter.hasNext()){  
+            String key = iter.next();  
+            System.out.println(key+":"+jedis.hmget("user",key));  
+        }  
+    }
+    
+    /** 
+     * jedis操作List 
+     */  
+    @Test  
+    public void testList(){  
+        //开始前，先移除所有的内容  
+        jedis.del("java framework");  
+        System.out.println(jedis.lrange("java framework",0,-1));  
+        //先向key java framework中存放三条数据  
+        jedis.lpush("java framework","spring");  
+        jedis.lpush("java framework","struts");  
+        jedis.lpush("java framework","hibernate");  
+        //再取出所有数据jedis.lrange是按范围取出，  
+        // 第一个是key，第二个是起始位置，第三个是结束位置，jedis.llen获取长度 -1表示取得所有  
+        System.out.println(jedis.lrange("java framework",0,-1));  
+        
+        jedis.del("java framework");
+        jedis.rpush("java framework","spring");  
+        jedis.rpush("java framework","struts");  
+        jedis.rpush("java framework","hibernate"); 
+        System.out.println(jedis.lrange("java framework",0,-1));
+    }  
+    
+    /** 
+     * jedis操作Set 
+     */  
+    @Test  
+    public void testSet(){  
+        //添加  
+        jedis.sadd("user","liuling");  
+        jedis.sadd("user","xinxin");  
+        jedis.sadd("user","ling");  
+        jedis.sadd("user","zhangxinxin");
+        jedis.sadd("user","who");  
+        //移除noname  
+        jedis.srem("user","who");  
+        System.out.println(jedis.smembers("user"));//获取所有加入的value  
+        System.out.println(jedis.sismember("user", "who"));//判断 who 是否是user集合的元素  
+        System.out.println(jedis.srandmember("user"));  
+        System.out.println(jedis.scard("user"));//返回集合的元素个数  
+    } 
+    
+    @Test  
+    public void testRLpush() throws InterruptedException {  
+        //jedis 排序  
+        //注意，此处的rpush和lpush是List的操作。是一个双向链表（但从表现来看的）  
+        jedis.del("a");//先清除数据，再加入数据进行测试  
+        jedis.rpush("a", "1");  
+        jedis.lpush("a","6");  
+        jedis.lpush("a","3");  
+        jedis.lpush("a","9");  
+        System.out.println(jedis.lrange("a",0,-1));// [9, 3, 6, 1]  
+        System.out.println(jedis.sort("a")); //[1, 3, 6, 9]  //输入排序后结果  
+        System.out.println(jedis.lrange("a",0,-1));  
+    }  
+ 
+    @Test
+    public void testTrans() {
+        long start = System.currentTimeMillis();
+        Transaction tx = jedis.multi();
+        for (int i = 0; i < 1000; i++) {
+            tx.set("t" + i, "t" + i);
+        }
+        //System.out.println(tx.get("t1000").get());
+ 
+        List<Object> results = tx.exec();
+        long end = System.currentTimeMillis();
+        System.out.println("Transaction SET: " + ((end - start)/1000.0) + " seconds");
+    }
+ 
+    @Test
+    public void testPipelined() {
+        Pipeline pipeline = jedis.pipelined();
+        long start = System.currentTimeMillis();
+        for (int i = 0; i < 1000; i++) {
+            pipeline.set("p" + i, "p" + i);
+        }
+        //System.out.println(pipeline.get("p1000").get());
+        List<Object> results = pipeline.syncAndReturnAll();
+        long end = System.currentTimeMillis();
+        System.out.println("Pipelined SET: " + ((end - start)/1000.0) + " seconds");
+    }
+ 
+    @Test
+    public void testPipelineTrans() {
+        long start = System.currentTimeMillis();
+        Pipeline pipeline = jedis.pipelined();
+        pipeline.multi();
+        for (int i = 0; i < 100000; i++) {
+            pipeline.set("" + i, "" + i);
+        }
+        pipeline.exec();
+        List<Object> results = pipeline.syncAndReturnAll();
+        long end = System.currentTimeMillis();
+        System.out.println("Pipelined transaction SET: " + ((end - start)/1000.0) + " seconds");
+    }
+ 
+    @Test
+    public void testShard() {
+        long start = System.currentTimeMillis();
+        for (int i = 0; i < 100000; i++) {
+            String result = shard.set("shard" + i, "n" + i);
+        }
+        long end = System.currentTimeMillis();
+        System.out.println("shard SET: " + ((end - start)/1000.0) + " seconds");
+    }
+ 
+    @Test
+    public void testShardpipelined() {
+        ShardedJedisPipeline pipeline = shard.pipelined();
+        long start = System.currentTimeMillis();
+        for (int i = 0; i < 100000; i++) {
+            pipeline.set("sp" + i, "p" + i);
+        }
+        List<Object> results = pipeline.syncAndReturnAll();
+        long end = System.currentTimeMillis();
+        System.out.println("shardPipelined SET: " + ((end - start)/1000.0) + " seconds");
+    }
+ 
+    @Test
+    public void testShardPool() {
+        ShardedJedis sj = pool.getResource();
+ 
+        long start = System.currentTimeMillis();
+        for (int i = 0; i < 100000; i++) {
+            String result = sj.set("spn" + i, "n" + i);
+        }
+        long end = System.currentTimeMillis();
+        pool.returnResource(sj);
+        System.out.println("shardPool SET: " + ((end - start)/1000.0) + " seconds");
+    }
+ 
+}
+````
+## 十一、redis集群代码
+
+````
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:p="http://www.springframework.org/schema/p"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:jee="http://www.springframework.org/schema/jee" xmlns:tx="http://www.springframework.org/schema/tx"
+	xmlns:aop="http://www.springframework.org/schema/aop"
+	xsi:schemaLocation="  
+            http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd  
+            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
+
+	<context:property-placeholder location="classpath:redis.properties" />
+	<context:component-scan base-package="com.x.redis.dao">
+	</context:component-scan>
+	<bean id="jedisPoolConfig" class="redis.clients.jedis.JedisPoolConfig">
+		<property name="maxIdle" value="${redis.maxIdle}" />
+		<property name="maxTotal" value="${redis.maxActive}" />
+		<property name="maxWaitMillis" value="${redis.maxWait}" />
+		<property name="testOnBorrow" value="${redis.testOnBorrow}" />
+	</bean>
+
+	<bean id="hostport1" class="redis.clients.jedis.HostAndPort">
+		<constructor-arg name="host" value="10.16.68.92" />
+		<constructor-arg name="port" value="7770" />
+	</bean>
+	<bean id="hostport2" class="redis.clients.jedis.HostAndPort">
+		<constructor-arg name="host" value="10.16.68.92" />
+		<constructor-arg name="port" value="7771" />
+	</bean>
+	<bean id="hostport3" class="redis.clients.jedis.HostAndPort">
+		<constructor-arg name="host" value="10.16.68.92" />
+		<constructor-arg name="port" value="7772" />
+	</bean>
+	<bean id="hostport4" class="redis.clients.jedis.HostAndPort">
+		<constructor-arg name="host" value="10.16.68.92" />
+		<constructor-arg name="port" value="7773" />
+	</bean>
+	<bean id="hostport5" class="redis.clients.jedis.HostAndPort">
+		<constructor-arg name="host" value="10.16.68.92" />
+		<constructor-arg name="port" value="7774" />
+	</bean>
+	<bean id="hostport6" class="redis.clients.jedis.HostAndPort">
+		<constructor-arg name="host" value="10.16.68.92" />
+		<constructor-arg name="port" value="7775" />
+	</bean>
+
+	<bean id="redisCluster" class="redis.clients.jedis.JedisCluster">
+		<constructor-arg name="nodes">
+			<set>
+				<ref bean="hostport1" />
+				<ref bean="hostport2" />
+				<ref bean="hostport3" />
+				<ref bean="hostport4" />
+				<ref bean="hostport5" />
+				<ref bean="hostport6" />
+			</set>
+		</constructor-arg>
+		<constructor-arg name="timeout" value="6000" />
+		<constructor-arg name="poolConfig">
+			<ref bean="jedisPoolConfig" />
+		</constructor-arg>
+	</bean>
+</beans>
+````
+
+````
+package bhz.redis01;
+
+import java.util.HashSet;
+import java.util.Set;
+
+import redis.clients.jedis.HostAndPort;
+import redis.clients.jedis.JedisCluster;
+import redis.clients.jedis.JedisPoolConfig;
+
+public class TestClusterRedis {
+
+	public static void main(String[] args) {
+	    
+	    Set<HostAndPort> jedisClusterNode = new HashSet<HostAndPort>();
+	    jedisClusterNode.add(new HostAndPort("192.168.1.171", 7001));
+	    jedisClusterNode.add(new HostAndPort("192.168.1.171", 7002));
+	    jedisClusterNode.add(new HostAndPort("192.168.1.171", 7003));
+	    jedisClusterNode.add(new HostAndPort("192.168.1.171", 7004));
+	    jedisClusterNode.add(new HostAndPort("192.168.1.171", 7005));
+	    jedisClusterNode.add(new HostAndPort("192.168.1.171", 7006));
+	    //GenericObjectPoolConfig goConfig = new GenericObjectPoolConfig();
+	    //JedisCluster jc = new JedisCluster(jedisClusterNode,2000,100, goConfig);
+	    JedisPoolConfig cfg = new JedisPoolConfig();
+	    cfg.setMaxTotal(100);
+	    cfg.setMaxIdle(20);
+	    cfg.setMaxWaitMillis(-1);
+	    cfg.setTestOnBorrow(true); 
+	    JedisCluster jc = new JedisCluster(jedisClusterNode,6000,1000,cfg);	    
+	    
+	    System.out.println(jc.set("age","20"));
+	    System.out.println(jc.set("sex","男"));
+	    System.out.println(jc.get("name"));
+	    System.out.println(jc.get("name"));
+	    System.out.println(jc.get("name"));
+	    System.out.println(jc.get("name"));
+	    System.out.println(jc.get("name"));
+	    System.out.println(jc.get("name"));
+	    System.out.println(jc.get("name"));
+	    System.out.println(jc.get("name"));
+	    System.out.println(jc.get("age"));
+	    System.out.println(jc.get("sex"));
+	    jc.close();
+		
+		
+	}
+	
+}
+
+commons-pool2-2.3.jar hamcrest-core-1.3.jar jedis-2.7.2.jar
+````
 ### 错误解决
 
    错误信息：Exception in thread "main" redis.clients.jedis.exceptions.JedisConnectionException: java.net.ConnectException: Connection refused: connect
