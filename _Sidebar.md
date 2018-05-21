@@ -202,6 +202,8 @@
    
    > 1) [linux常用指令](https://github.com/wtdig/study/wiki/linux%E5%B8%B8%E7%94%A8%E6%93%8D%E4%BD%9C%E6%8C%87%E4%BB%A4)
 
+   > 2) [shell脚本](https://github.com/wtdig/study/wiki/shell%E8%84%9A%E6%9C%AC)
+
 ## 六、设计模式
 
    > 1) [设计模式之适配器模式](https://github.com/wtdig/study/wiki/daily-2017-7-18-%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E4%B9%8B%E9%80%82%E9%85%8D%E6%A8%A1%E5%BC%8F)
