@@ -1577,118 +1577,165 @@ public class TestSingleRedis {
 ````
 ## 十一、redis集群代码
 
-````
-<?xml version="1.0" encoding="UTF-8"?>
-<beans xmlns="http://www.springframework.org/schema/beans"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:p="http://www.springframework.org/schema/p"
-	xmlns:context="http://www.springframework.org/schema/context"
-	xmlns:jee="http://www.springframework.org/schema/jee" xmlns:tx="http://www.springframework.org/schema/tx"
-	xmlns:aop="http://www.springframework.org/schema/aop"
-	xsi:schemaLocation="  
-            http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd  
-            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
-
-	<context:property-placeholder location="classpath:redis.properties" />
-	<context:component-scan base-package="com.x.redis.dao">
-	</context:component-scan>
-	<bean id="jedisPoolConfig" class="redis.clients.jedis.JedisPoolConfig">
-		<property name="maxIdle" value="${redis.maxIdle}" />
-		<property name="maxTotal" value="${redis.maxActive}" />
-		<property name="maxWaitMillis" value="${redis.maxWait}" />
-		<property name="testOnBorrow" value="${redis.testOnBorrow}" />
-	</bean>
-
-	<bean id="hostport1" class="redis.clients.jedis.HostAndPort">
-		<constructor-arg name="host" value="10.16.68.92" />
-		<constructor-arg name="port" value="7770" />
-	</bean>
-	<bean id="hostport2" class="redis.clients.jedis.HostAndPort">
-		<constructor-arg name="host" value="10.16.68.92" />
-		<constructor-arg name="port" value="7771" />
-	</bean>
-	<bean id="hostport3" class="redis.clients.jedis.HostAndPort">
-		<constructor-arg name="host" value="10.16.68.92" />
-		<constructor-arg name="port" value="7772" />
-	</bean>
-	<bean id="hostport4" class="redis.clients.jedis.HostAndPort">
-		<constructor-arg name="host" value="10.16.68.92" />
-		<constructor-arg name="port" value="7773" />
-	</bean>
-	<bean id="hostport5" class="redis.clients.jedis.HostAndPort">
-		<constructor-arg name="host" value="10.16.68.92" />
-		<constructor-arg name="port" value="7774" />
-	</bean>
-	<bean id="hostport6" class="redis.clients.jedis.HostAndPort">
-		<constructor-arg name="host" value="10.16.68.92" />
-		<constructor-arg name="port" value="7775" />
-	</bean>
-
-	<bean id="redisCluster" class="redis.clients.jedis.JedisCluster">
-		<constructor-arg name="nodes">
-			<set>
-				<ref bean="hostport1" />
-				<ref bean="hostport2" />
-				<ref bean="hostport3" />
-				<ref bean="hostport4" />
-				<ref bean="hostport5" />
-				<ref bean="hostport6" />
-			</set>
-		</constructor-arg>
-		<constructor-arg name="timeout" value="6000" />
-		<constructor-arg name="poolConfig">
-			<ref bean="jedisPoolConfig" />
-		</constructor-arg>
-	</bean>
-</beans>
-````
+1）java单独代码
 
 ````
-package bhz.redis01;
-
-import java.util.HashSet;
-import java.util.Set;
+package cn.wt.redis;
 
 import redis.clients.jedis.HostAndPort;
 import redis.clients.jedis.JedisCluster;
 import redis.clients.jedis.JedisPoolConfig;
 
+import java.io.IOException;
+import java.util.HashSet;
+import java.util.Set;
+
 public class TestClusterRedis {
 
-	public static void main(String[] args) {
-	    
-	    Set<HostAndPort> jedisClusterNode = new HashSet<HostAndPort>();
-	    jedisClusterNode.add(new HostAndPort("192.168.1.171", 7001));
-	    jedisClusterNode.add(new HostAndPort("192.168.1.171", 7002));
-	    jedisClusterNode.add(new HostAndPort("192.168.1.171", 7003));
-	    jedisClusterNode.add(new HostAndPort("192.168.1.171", 7004));
-	    jedisClusterNode.add(new HostAndPort("192.168.1.171", 7005));
-	    jedisClusterNode.add(new HostAndPort("192.168.1.171", 7006));
-	    //GenericObjectPoolConfig goConfig = new GenericObjectPoolConfig();
-	    //JedisCluster jc = new JedisCluster(jedisClusterNode,2000,100, goConfig);
-	    JedisPoolConfig cfg = new JedisPoolConfig();
-	    cfg.setMaxTotal(100);
-	    cfg.setMaxIdle(20);
-	    cfg.setMaxWaitMillis(-1);
-	    cfg.setTestOnBorrow(true); 
-	    JedisCluster jc = new JedisCluster(jedisClusterNode,6000,1000,cfg);	    
-	    
-	    System.out.println(jc.set("age","20"));
-	    System.out.println(jc.set("sex","男"));
-	    System.out.println(jc.get("name"));
-	    System.out.println(jc.get("name"));
-	    System.out.println(jc.get("name"));
-	    System.out.println(jc.get("name"));
-	    System.out.println(jc.get("name"));
-	    System.out.println(jc.get("name"));
-	    System.out.println(jc.get("name"));
-	    System.out.println(jc.get("name"));
-	    System.out.println(jc.get("age"));
-	    System.out.println(jc.get("sex"));
-	    jc.close();
-		
-		
-	}
-	
+    public static void main(String[] args) throws IOException {
+
+        Set<HostAndPort> jedisClusterNode = new HashSet<HostAndPort>();
+        jedisClusterNode.add(new HostAndPort("45.78.9.159", 6380));
+        jedisClusterNode.add(new HostAndPort("45.78.9.159", 6381));
+        jedisClusterNode.add(new HostAndPort("45.78.9.159", 6382));
+        jedisClusterNode.add(new HostAndPort("45.78.9.159", 6383));
+        jedisClusterNode.add(new HostAndPort("45.78.9.159", 6384));
+        jedisClusterNode.add(new HostAndPort("45.78.9.159", 6385));
+        //GenericObjectPoolConfig goConfig = new GenericObjectPoolConfig();
+        //JedisCluster jc = new JedisCluster(jedisClusterNode,2000,100, goConfig);
+        JedisPoolConfig cfg = new JedisPoolConfig();
+        cfg.setMaxTotal(100);
+        cfg.setMaxIdle(20);
+        cfg.setMaxWaitMillis(-1);
+        cfg.setTestOnBorrow(true);
+        JedisCluster jc = new JedisCluster(jedisClusterNode, 6000, 1000, cfg);
+
+        System.out.println(jc.set("age", "20"));
+        System.out.println(jc.set("sex", "男"));
+        System.out.println(jc.get("name"));
+        System.out.println(jc.get("name"));
+        System.out.println(jc.get("name"));
+        System.out.println(jc.get("name"));
+        System.out.println(jc.get("name"));
+        System.out.println(jc.get("name"));
+        System.out.println(jc.get("name"));
+        System.out.println(jc.get("name"));
+        System.out.println(jc.get("age"));
+        System.out.println(jc.get("sex"));
+        jc.close();
+    }
+
+}
+
+````
+
+2)与spring整合
+
+pom文件，示例只有redis,还需spring的一些pom文件
+````
+  <!--redis-->
+        <dependency>
+            <groupId>redis.clients</groupId>
+            <artifactId>jedis</artifactId>
+            <version>2.9.0</version>
+        </dependency>
+````
+
+spring-redis.xml配置文件
+````
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:p="http://www.springframework.org/schema/p"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:jee="http://www.springframework.org/schema/jee" xmlns:tx="http://www.springframework.org/schema/tx"
+       xmlns:aop="http://www.springframework.org/schema/aop"
+       xsi:schemaLocation="
+            http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <context:property-placeholder location="classpath:redis.properties"/>
+    <!--扫描包名-->
+    <context:component-scan base-package="com.x.redis.dao">
+    </context:component-scan>
+    <bean id="jedisPoolConfig" class="redis.clients.jedis.JedisPoolConfig">
+        <property name="maxIdle" value="${redis.maxIdle}"/>
+        <!--<property name="maxTotal" value="${redis.maxActive}" />-->
+        <!--<property name="maxWaitMillis" value="${redis.maxWait}" />-->
+        <property name="testOnBorrow" value="${redis.testOnBorrow}"/>
+    </bean>
+
+    <bean id="hostport1" class="redis.clients.jedis.HostAndPort">
+        <constructor-arg name="host" value="45.78.9.159"/>
+        <constructor-arg name="port" value="6380"/>
+    </bean>
+    <bean id="hostport2" class="redis.clients.jedis.HostAndPort">
+        <constructor-arg name="host" value="45.78.9.159"/>
+        <constructor-arg name="port" value="6381"/>
+    </bean>
+    <bean id="hostport3" class="redis.clients.jedis.HostAndPort">
+        <constructor-arg name="host" value="45.78.9.159"/>
+        <constructor-arg name="port" value="6382"/>
+    </bean>
+    <bean id="hostport4" class="redis.clients.jedis.HostAndPort">
+        <constructor-arg name="host" value="45.78.9.159"/>
+        <constructor-arg name="port" value="6383"/>
+    </bean>
+    <bean id="hostport5" class="redis.clients.jedis.HostAndPort">
+        <constructor-arg name="host" value="45.78.9.159"/>
+        <constructor-arg name="port" value="6384"/>
+    </bean>
+    <bean id="hostport6" class="redis.clients.jedis.HostAndPort">
+        <constructor-arg name="host" value="45.78.9.159"/>
+        <constructor-arg name="port" value="6385"/>
+    </bean>
+
+    <bean id="redisCluster" class="redis.clients.jedis.JedisCluster">
+        <constructor-arg name="nodes">
+            <set>
+                <ref bean="hostport1"/>
+                <ref bean="hostport2"/>
+                <ref bean="hostport3"/>
+                <ref bean="hostport4"/>
+                <ref bean="hostport5"/>
+                <ref bean="hostport6"/>
+            </set>
+        </constructor-arg>
+        <constructor-arg name="timeout" value="6000"/>
+        <constructor-arg name="poolConfig">
+            <ref bean="jedisPoolConfig"/>
+        </constructor-arg>
+    </bean>
+</beans>
+````
+redis.properties配置文件
+````
+redis.maxIdle=20
+redis.maxActive=
+redis.maxWait=-1
+redis.testOnBorrow=true
+````
+
+java测试代码
+````
+package com.wtdig.redis;
+
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+import redis.clients.jedis.JedisCluster;
+
+import java.io.IOException;
+
+/**
+ * @author wb-wt261136
+ * @version 2018/5/21. 10:30
+ */
+public class TestClusterRedis {
+    public static void main(String[] args) throws IOException {
+        ClassPathXmlApplicationContext applicationContext = new ClassPathXmlApplicationContext("spring-redisCluster.xml");
+        JedisCluster redisCluster = (JedisCluster) applicationContext.getBean("redisCluster");
+        redisCluster.set("wtdig", "test-wtdig");
+        System.out.println(redisCluster.get("wtdig"));
+        redisCluster.close();
+    }
 }
 
 commons-pool2-2.3.jar hamcrest-core-1.3.jar jedis-2.7.2.jar
