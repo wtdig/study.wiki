@@ -68,7 +68,24 @@ webapps用于存放项目的目录
 
 5、启动后，可以访问默认的8161端口，查询相关消息
 
-2、activemq使用一：单机运行版
+
+2、activemq的配置文件
+
+activemq.xml
+
+1）安全配置，在broker里面添加
+
+````
+<plugins>
+	<simpleAuthenticationPlugin>
+		<users>
+		      <authenticationUser username="bhz" password="bhz" groups="users,admins"/>
+		</users>
+	</simpleAuthenticationPlugin>
+</plugins>
+````
+   
+3、activemq使用一：单机运行版
 
 1） pom文件
 
