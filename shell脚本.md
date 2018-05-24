@@ -2,6 +2,8 @@
 
 1、常见命令用法
 
+[shell参考资料](https://www.cnblogs.com/webary/p/6649162.html)
+
 ````
 #!/bin/sh
 #This is to show what a example looks like.
