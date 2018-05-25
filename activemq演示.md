@@ -89,7 +89,567 @@ activemq.xml
 
 ````
    
-### 3、activemq使用一：单机运行版
+### 3、activemq的理论知识点
+
+#### 1)api
+
+````
+
+a、点对点的消息模型： 每个消息只能有一个消费者。
+消息的生产者和消费者之间没有时间上的相关性。无论消费者在生产者发送消息的时候是否处于运行状态，它都可以提取消息
+
+b、发布订阅消息模型   每个消息可以有多个消费者
+生产者和消费者之间有时间上的相关性。订阅一个主题的消费者只能消费自它订阅之后发布的消息。JMS规范允许客户创建持久订阅，这在一定程度上放松了时间上的相关性要求。持久订阅允许消费者消费它在未处于激活状态时发送的消息。
+
+1) 接口描述：
+
+ConnectionFactory：连接工厂，JMS创建连接的方式
+
+Connection：JMS客户端与JMS Provider的连接（通过ConnectionFactory创建的）。
+
+Destination：消息的目的地
+
+Session：一个接收或发送消息的一次回话
+
+MessageProducer：由session对象创建的用于发送消息的对象
+
+MessageConsumer：由session对象创建的用来接收消息的对象
+````
+
+#### 2)消息传输
+
+````
+一、消息协商器（Message Broker）
+
+broke：消息的交换器，就是对消息进行管理的容器。ActiveMQ 可以创建多个 Broker，客户端与ActiveMQ交互，实际上都是与ActiveMQ中的Broker交互，Broker配置在${MQ_HOME}\conf\activemq.xml。
+生产者----》broke---->>消费者
+
+二、连接器（Connectors）
+（一）、传输连接器 （transportConnectors）
+
+transportConnectors 连接器：就是建立broker与消息生产者、消息消费者之间的交互。
+
+传输连接器常用的协议：
+
+　　在Active MQ中常用的连接协议：tcp、udp、nio、ssl、http、https、vm。如果使用ssl协议需要配置证书，使用http或者https需要使用httpclient来发送接收消息。
+
+(1)TCP默认的协议
+
+tcp://hostname:port?key=value&key=value   后面的参数选填
+使用TCP协议的好处
+
+高效的：该协议连接使用了OpenWire协议，通过把消息转换成字节流，性能非常好
+可用性：TCP是使用非常广泛的网络协议，基本上所有的平台都支持
+TCP配置示例conf/activemq.xml   ：
+
+        <transportConnectors>
+            <!--activemq 的默认连接 tcp-->
+            <transportConnector name="openwire" uri="tcp://0.0.0.0:61616"/>
+        </transportConnectors>
+（2）、NIO
+a、NIO协议和TCP协议类似，但NIO更侧重于底层的访问操作。它允许开发人员对同一资源可有 更多的client调用和服务端有更多的负载。
+b、适合使用NIO协议的场景： 
+　　可能有大量的Client去链接到Broker上 一般情况下，大量的Client去链接Broker是被操作系统的线程数所限制的。因此， NIO的实现比TCP需要更少的线程去运行，所以建议使用NIO协议 
+　　可能对于Broker有一个很迟钝的网络传输 NIO比TCP提供更好的性能
+c、NIO连接的URI形式：nio://hostname:port?key=value   后面的参数选填
+
+d、NIO配置实例 conf/activemq.xml：
+
+         <transportConnectors>
+            <!-- 设置一个NIO的连接-->
+            <transportConnector name="nio" uri="nio://0.0.0.0:61617"/>
+        </transportConnectors>
+（3）、UDP
+
+　　a、UDP和TCP的区别
+
+TCP是一个原始流的传递协议，意味着数据包是有保证的，换句话说，数据包是不会被复 制和丢失的。UDP，另一方面，它是不会保证数据包的传递的
+TCP也是一个稳定可靠的数据包传递协议，意味着数据在传递的过程中不会被丢失。这样 确保了在发送和接收之间能够可靠的传递。相反，UDP仅仅是一个链接协议，所以它没有可 靠性之说
+TCP是被用在稳定可靠的场景中使用的；UDP通常用在快速数据传递和不 怕数据丢失的场景中，还有ActiveMQ通过防火墙时，只能用UDP
+　　b、UDP连接的URI形式：udp://hostname:port?key=value
+
+       c、配置实例 conf/activemq.xml
+
+        <transportConnectors>
+            <transportConnector name="udp" uri="udp://localhost:61618"/>
+        </transportConnectors>
+（4）、SSL
+
+底层是TCP协议，但是对传输数据进行了加密
+a、适用场景：MQ暴露在外网，要求客户端与broker之间通讯
+
+b、使用步骤：
+　　b-1、创建SSL协议：
+　　b-2、配置Broker SSL协议  conf/activemq.xml：
+
+       <sslContext>
+            <sslContext keyStore="F:/beifeng/apache-activemq-5.6.0/conf/mybroker.ks"
+              keyStorePassword="test123" />
+       </sslContext>
+　　b-3、配置客户端SSL协议：
+
+
+
+c、SSL的连接的URI形式：ssl://hostname:port?key=value
+
+d、配置实例 conf/activemq.xml
+
+        <transportConnectors>
+            <transportConnector name="ssl" uri="ssl://localhost:61619"/>
+        </transportConnectors>
+（5）HTTP、HTTPS
+
+a、通过jetty容器来接收http协议的mq消息
+b、用于只允许基本HTTP服务通过的网络环境
+c、通过httpclient来发送/接收消息，需要添加额外的java包 Httpclient、Xstream、activemq-optional
+d、URI：http://hostname:port?key=value
+
+e、配置实例conf/activemq.xml：
+
+     <transportConnectors>
+            <transportConnector name="http" uri="http://localhost:8080"/>
+        </transportConnectors>
+配置 HTTPS则需要在jetty.xml中配置相关证书 HTTPS= HTTP+SSL
+
+（二、）网络连接器（NetWorkConnectors） 
+
+NetWorkConnectors：用于Broke与Broke之间的交互 ，主要是ActiveMq集群部署时。
+
+````
+
+#### 3) 消息存储
+
+[参考资料](http://www.cnblogs.com/jalja/p/7043914.html)
+````
+一、消息的存储方式
+ActiveMQ支持JMS规范中的持久化消息与非持久化消息
+
+持久化消息通常用于不管是否消费者在线，它们都会保证消息会被消费者消费。当消息被确认消费后，会从存储中删除
+非持久化消息通常用于发送通知以及实时数据，通常要求性能优先，消息可靠性并不是必须的情况
+MQ支持可插拔式的消息存储，如：内存、文件和关系数据库等方式
+Queue消息模型在ActiveMQ的存储
+
+　　采用存储采用先进先出（FIFO），一个消息只能被一个消费者消费，当消息被确认消费之后才会被删除。
+
+Topic消息模型（针对持久订阅）
+　　每个订阅者获取的消息实际是消息的一个副本，只有一个消息副本会被存储，MQ提供了一个指针来指向消息存储并且分发消息副本到订阅者，消息直到所有的持久化订阅者都被接收才能被删除。
+
+持久化存储方式：
+
+KahaDB消息存储
+AMQ消息存储
+JDBC消息存储
+内存消息存储
+二、KahaDB存储方式
+　　KahaDB是从ActiveMQ 5.4开始默认的持久化插件。KahaDb恢复时间远远小于其前身AMQ并且使用更少的数据文件，所以可以完全代替AMQ，kahaDB的持久化机制同样是基于日志文件，索引和缓存。
+
+（一）、KahaDB主要特性：
+
+日志形式存储消息；
+消息索引以B-Tree结构存储，可以快速更新；
+完全支持JMS事务；
+支持多种恢复机制；
+（二）、适用场景：
+
+高吞吐量的应用程序
+存储大数据量的消息
+（三）、配置方式 conf/activemq.xml：
+
+       <persistenceAdapter>
+            <kahaDB directory="${activemq.data}/kahadb"/>
+        </persistenceAdapter>
+
+
+（四）、KahaDB存储原理：
+
+    当有活动消费者时，用于临时存储，消息会被发送给消费着，同时被安排将被存储，如果消息及时被确认，就不需要写入到磁盘。写入到磁盘中的数据消息，在后续的消息活动中，如果消息发送成功，变标记为可删除的。系统会周期性的清除或者归档日志文件。
+
+　　1、KahaDB内部结构
+
+
+
+Data logs：消息日志包含了消息日志和一些命令
+Cache：当有活动消费者时，用于临时存储，消息会被发送给消费着，同时被安排将被存储，如果消息及时被确认，这不需要写入到磁盘
+Btree indexes（消息索引）：用于引用消息日志（message id），它存储在内存中，这样能快速定位到。MQ会定期将内存中的消息索引保存到metadata store中，避免大量消息未发送时，消息索引占用过多内存空间。
+Redo log用于在非正常关机情况下维护索引完整性。
+
+2、目录结构：
+
+
+
+ 
+
+Db log files：用于存储消息（默认大小32M），当log日志满了，会创建一个新的，当log日志中的消息都被删除，该日志文件会被删除或者归档。
+Archive directory：当datalog不在被kahadb需要会被归档（通过archiveDataLogs属性控制）。
+Db.data：存放Btree indexs。
+Db.redo：存放redo file，用于恢复Btree indexs。
+
+三、AMQ消息存储
+　　写入消息时，会将消息写入日志文件，由于是顺序追加写，性能很高。为了提升性能，创建消息主键索引，并且提供缓存机制，进一步提升性能。每个日志文件的大小都是有限制的（默认32m，可自行配置）。当超过这个大小，系统会重新建立一个文件。当所有的消息都消费完成，系统会删除这个文件或者归档（取决于配置）。主要的缺点是AMQ Message会为每一个Destination创建一个索引，如果使用了大量的Queue，索引文件的大小会占用很多磁盘空间。而且由于索引巨大，一旦Broker崩溃，重建索引的速度会非常慢。
+
+特点：类似KahaDB，也包含了事务日志，每个destination都包含一个index文件，AMQ适用于高吞吐量的应用场景，但是不适合多个队列的场景。
+
+ 配置方式conf/activemq.xml：
+
+复制代码
+       <!--AMQ    directory:数据存储路径 syncOnWrite：是否同步写入  maxFileLength：日志文件大小 -->
+        <persistenceAdapter>
+            <amqPersistenceAdapter
+                directory="${activemq.data}/AMQdb"
+                syncOnWrite="true"
+                maxFileLength="10mb" />
+        </persistenceAdapter>
+复制代码
+1、AMQ内部结构：
+
+
+
+ 
+
+Data logs：消息日志包含了消息日志
+Cache：用于消息的快速检索
+Reference store indexes：用于引用datalogs中的消息，通过message ID 关联
+
+2、目录结构：
+
+
+
+Lock：保证同一时间只有一个borker访问文件目录
+temp-storag：用于存储非持久化消息（当不在被存储在内存中），如等待慢消费者处理消息
+Kr-store：用于存储引用消息日志数据
+journal directory：包含了消息文件、消息日志和消息控制信息
+Archive：归档的数据日志
+
+四、JDBC存储
+支持通过JDBC将消息存储到关系数据库，性能上不如文件存储，能通过关系型数据库查询到消息的信息。
+
+MQ支持的数据库：Apache Derby、MYsql、PostgreSQL、Oracle、SQLServer、Sybase、Informix、MaxDB。
+
+存储表结构：
+
+A、ACTIVEMQ_MSGS：用于存储消息，Queue和Topic都存储在这个表中：
+
+ID：自增的数据库主键
+CONTAINER：消息的Destination
+MSGID_PROD：消息发送者客户端的主键
+MSG_SEQ：是发送消息的顺序，MSGID_PROD+MSG_SEQ可以组成JMS的MessageID
+EXPIRATION：消息的过期时间，存储的是从1970-01-01到现在的毫秒数
+MSG：消息本体的Java序列化对象的二进制数据
+PRIORITY：优先级，从0-9，数值越大优先级越高
+B、ACTIVEMQ_ACKS：用于存储订阅关系。如果是持久化Topic，订阅者和服务器的订阅关系在这个表保存：
+
+主要的数据库字段如下：
+CONTAINER：消息的Destination
+SUB_DEST：如果是使用Static集群，这个字段会有集群其他系统的信息
+CLIENT_ID：每个订阅者都必须有一个唯一的客户端ID用以区分
+SUB_NAME：订阅者名称
+SELECTOR：选择器，可以选择只消费满足条件的消息。条件可以用自定义属性实现，可支持多属性AND和OR操作
+LAST_ACKED_ID：记录消费过的消息的ID。
+C、ACTIVEMQ_LOCK（消息锁，保证同一时间只能有一个broker访问这些表结构）：
+        表activemq_lock在集群环境中才有用，只有一个Broker可以获得消息，称为Master Broker，其他的只能作为备份等待Master Broker不可用，才可能成为下一个Master Broker。这个表用于记录哪个Broker是当前的Master Broker。
+
+ 
+
+配置方式：
+
+1、配置数据源 conf/acticvemq.xml文件：
+
+复制代码
+ <!-- 配置数据源-->
+      <bean id="mysql-ds" class="org.apache.commons.dbcp.BasicDataSource" destroy-method="close">
+        <property name="driverClassName" value="com.mysql.jdbc.Driver"/>
+        <property name="url" value="jdbc:mysql://localhost:3306/activemq?relaxAutoCommit=true"/>
+        <property name="username" value="root"/>
+        <property name="password" value="111111"/>
+        <property name="maxActive" value="200"/>
+        <property name="poolPreparedStatements" value="true"/>
+      </bean>
+复制代码
+2、配置broke中的persistenceAdapter ：
+
+dataSource指定持久化数据库的bean，createTablesOnStartup是否在启动的时候创建数据表，默认值是true，这样每次启动都会去创建数据表了，一般是第一次启动的时候设置为true，之后改成false。
+
+ <!-- JDBC配置 -->
+        <persistenceAdapter>
+            <jdbcPersistenceAdapter dataSource="#mysql-ds"  createTablesOnStartup="false"/>
+        </persistenceAdapter> 
+ps：数据库activemq 需要手动创建。
+
+五、内存消息存储
+内存消息存储，会将所有的持久化消息存储在内存中，必须注意JVM使用情况以及内存限制，适用于一些能快速消费的数据量不大的小消息，当MQ关闭或者宕机，未被消费的内存消息会被清空。
+
+配置方式 设置 broker属性值  persistent="false"：
+
+    <broker xmlns="http://activemq.apache.org/schema/core" brokerName="localhost" dataDirectory="${activemq.data}" persistent="false">
+````
+
+#### 4）安全性
+
+````
+一、认证
+认证（Authentication）：验证某个实体或者用户是否有权限访问受保护资源。
+
+MQ提供两种插件用于权限认证：
+（一）、Simple authentication plug-in：直接把相关的权限认证信息配置到XML文件中。
+
+配置 conf/activemq.xml 的 broke元素添加插件:
+
+复制代码
+        <plugins>
+            <simpleAuthenticationPlugin>
+                <users>
+                    <authenticationUser username="admin" password="password" groups="admins,publishers,consumers"/>
+                    <authenticationUser username="publisher" password="password"  groups="publishers,consumers"/>
+                    <authenticationUser username="consumer" password="password" groups="consumers"/>
+                    <authenticationUser username="guest" password="password"  groups="guests"/>
+                </users>
+            </simpleAuthenticationPlugin>
+        </plugins>
+复制代码
+代码中的认证方式两种：
+
+1、在创建Connection的时候认证
+
+//用户认证
+Connection conn = connFactory.createConnection("admin","password");
+2、也可以在创建ConnectionFactory工厂的时候认证
+
+ConnectionFactory connFactory = new ActiveMQConnectionFactory("admin","password",url);
+ 
+
+（二）、JAAS authentication plug-in：实现了JAAS API，提供了一个更强大的和可定制的权限方案。
+
+配置方式：
+
+1、在conf目录中创建 login.config 文件 用户 配置 PropertiesLoginModule：
+
+activemq-domain {
+    org.apache.activemq.jaas.PropertiesLoginModule required debug=true
+    org.apache.activemq.jaas.properties.user="users.properties"
+    org.apache.activemq.jaas.properties.group="groups.properties";
+};
+2、在conf目录中创建users.properties 文件用户配置用户：
+
+# 创建四个用户
+admin=password  
+publisher=password 
+consumer=password  
+guest=password
+3、在conf目录中创建groups.properties 文件用户配置用户组：
+
+#创建四个组并分配用户
+admins=admin
+publishers=admin,publisher
+consumers=admin,publisher,consumer
+guests=guest
+4、将该配置插入到activemq.xml中：
+
+<!-- JAAS authentication plug-in -->
+        <plugins>
+            <jaasAuthenticationPlugin configuration="activemq-domain" />
+        </plugins>
+5、配置MQ的启动参数：
+
+使用dos命令启动：
+
+D:\tools\apache-activemq-5.6.0-bin\apache-activemq-5.6.0\bin\win64>activemq.bat -Djava.security.auth.login.config=D:/tools/apache-activemq-5.6.0-bin/apache-activemq-5.6.0/conf/login.config
+6、在代码中的认证方式与Simple authentication plug-in 相同。
+
+二、授权
+基于认证的基础上，可以根据实际用户角色来授予相应的权限，如有些用户有队列写的权限，有些则只能读等等。
+两种授权方式
+（一）、目的地级别授权
+
+JMS目的地的三种操作级别：
+　　Read ：读取目的地消息权限
+　　Write：发送消息到目的地权限
+　　Admin：管理目的地的权限
+
+配置方式  conf/activemq.xml ：
+
+复制代码
+<plugins>
+    <jaasAuthenticationPlugin configuration="activemq-domain" />
+    <authorizationPlugin>
+        <map>
+            <authorizationMap>
+                <authorizationEntries>
+                    <authorizationEntry topic="topic.ch09" read="consumers" write="publishers" admin="publishers" />
+                </authorizationEntries>
+            </authorizationMap>
+        </map>
+    </authorizationPlugin>
+</plugins>
+复制代码
+（二）、消息级别授权
+
+授权特定的消息。
+
+开发步骤：
+1、实现消息授权插件，需要实现MessageAuthorizationPolicy接口
+
+复制代码
+public class AuthorizationPolicy implements MessageAuthorizationPolicy {
+    private static final Log LOG = LogFactory.
+        getLog(AuthorizationPolicy.class);
+    public boolean isAllowedToConsume(ConnectionContext context,
+        Message message) {
+        LOG.info(context.getConnection().getRemoteAddress());
+        String remoteAddress = context.getConnection().getRemoteAddress();
+        if (remoteAddress.startsWith("/127.0.0.1")) {
+            LOG.info("Permission to consume granted");
+            return true;
+        } else {
+        LOG.info("Permission to consume denied");
+        return false;
+    }
+    }
+}
+复制代码
+2、把插件实现类打成JAR包，放入到activeMq 的 lib目录中
+
+3、在activemq.xml中设置<messageAuthorizationPolicy>元素
+
+<messageAuthorizationPolicy>
+    <bean class="org.apache.activemq.book.ch6.AuthorizationPolicy" xmlns="http://www.springframework.org/schema/beans" />
+</messageAuthorizationPolicy>
+三、自定义安全插件
+插件逻辑需要实现BrokerFilter类，并且通过BrokerPlugin实现类来安装,用于拦截，Broker级别的操作：
+
+接入消费者和生产者
+提交事务
+添加和删除broker的连接
+demo：基于IP地址，限制Broker连接。
+
+复制代码
+package ch02.ptp;
+import java.util.List;
+
+import org.apache.activemq.broker.Broker;
+import org.apache.activemq.broker.BrokerFilter;
+import org.apache.activemq.broker.ConnectionContext;
+import org.apache.activemq.command.ConnectionInfo;
+
+public class IPAuthenticationBroker extends BrokerFilter {
+    List<String> allowedIPAddresses;
+    public IPAuthenticationBroker(Broker next, List<String>allowedIPAddresses) {
+        super(next);
+        this.allowedIPAddresses = allowedIPAddresses;
+    }
+    public void addConnection(ConnectionContext context, ConnectionInfo info) throws Exception {
+        String remoteAddress = context.getConnection().getRemoteAddress();
+        if (!allowedIPAddresses.contains(remoteAddress)) {
+        throw new SecurityException("Connecting from IP address "
+            + remoteAddress+ " is not allowed" );
+        }
+        super.addConnection(context, info);
+    }
+}
+复制代码
+安装插件：
+
+复制代码
+package ch02.ptp;
+
+import java.util.List;
+
+import org.apache.activemq.broker.Broker;
+import org.apache.activemq.broker.BrokerPlugin;
+
+public class IPAuthenticationPlugin implements BrokerPlugin {
+    List<String> allowedIPAddresses;
+    public Broker installPlugin(Broker broker) throws Exception {
+        return new IPAuthenticationBroker(broker, allowedIPAddresses);
+    }
+    public List<String> getAllowedIPAddresses() {
+        return allowedIPAddresses;
+    }
+    public void setAllowedIPAddresses(List<String> allowedIPAddresses) {
+        this.allowedIPAddresses = allowedIPAddresses;
+    }
+}
+复制代码
+ps：将这连个类打成jar包放到activemq的lib目录下
+
+配置自定义插件：
+
+复制代码
+<plugins>
+    <bean xmlns="http://www.springframework.org/schema/beans" id="ipAuthenticationPlugin"
+       class="org.apache.activemq.book.ch6.IPAuthenticationPlugin">
+        <property name="allowedIPAddresses">
+            <list>
+            　　<value>127.0.0.1</value>
+            </list>
+        </property>
+    </bean>
+</plugins>
+````
+
+#### 5)嵌入式broke
+
+````
+一、如何启动active MQ 服务
+
+（一）、使用命令启动
+
+   a、/usr/local/activemq-5.9.0/bin 目录下 ./activemq start   默认使用conf/activemq.xml 配置文件
+   b、[root@localhost bin]# ./activemq start xbean:file:../conf/activemq-slave1.xml  使用指定的配置文件启动
+（二）、代码启动broker
+
+　　在程序中可以通过编码的方式启动broker，如果要启动多个broker需要为每一个broker设置名字  broker.setName("brokerOne")
+
+1、使用BrokerService 启动broker
+
+    public static void main(String[] args) throws Exception {
+        BrokerService broker=new BrokerService();
+        broker.setUseJmx(true);
+        broker.addConnector("tcp://localhost:61616");
+        broker.start();
+    }
+2、使用BrokerFactory启动broker
+
+private static void brokerFactoryStart() throws Exception{
+        String uri="properties:broker.properties";
+        BrokerService broker=BrokerFactory.createBroker(new URI(uri));
+        broker.addConnector("tcp://localhost:61616");
+        broker.start();
+    }
+broker.properties：
+useJmx=true
+persistent=false
+brokerName=Cheese
+3、使用spring
+
+spring-activemq.xml：
+
+复制代码
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:amq="http://activemq.apache.org/schema/core"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.0.xsd
+    http://activemq.apache.org/schema/core http://activemq.apache.org/schema/core/activemq-core.xsd
+    http://camel.apache.org/schema/spring http://camel.apache.org/schema/spring/camel-spring.xsd">
+    <bean id="jmsBroker" class="org.apache.activemq.broker.BrokerService" init-method="start" destroy-method="stop">
+      <property name="brokerName" value="myBroker"/>
+      <property name="persistent" value="false"/>
+      <property name="transportConnectorURIs">
+          <list>
+              <value>tcp://localhost:61616</value>
+          </list>
+      </property>
+    </bean>
+</beans>
+复制代码
+private static void springStart() throws Exception{
+        ApplicationContext context=new ClassPathXmlApplicationContext("spring-activemq.xml");
+        BrokerService broker=(BrokerService) context.getBean("jmsBroker");
+        broker.start();
+    }
+````
+
+### 4、activemq使用一：单机运行版
 
 1） pom文件
 
