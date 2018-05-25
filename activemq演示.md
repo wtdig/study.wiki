@@ -30,7 +30,7 @@ AMQP 主要是由金融领域的软件专家们贡献的创意，而联合了通
 
 ## 二、第二部分
 
-1、activemq的安装启动
+### 1、activemq的安装启动
 
 ````
 1、下载activemq
@@ -69,23 +69,27 @@ webapps用于存放项目的目录
 5、启动后，可以访问默认的8161端口，查询相关消息
 
 
-2、activemq的配置文件
+### 2、activemq的配置文件
 
 activemq.xml
 
-1）安全配置，在broker里面添加
+1）安全配置，在broker里面添加安全插件，这里是消息发送者和消息接受者需要设置的密码，控制台的密码需要在jetty-realm.properties的文件中配置
 
 ````
-<plugins>
-	<simpleAuthenticationPlugin>
-		<users>
-		      <authenticationUser username="bhz" password="bhz" groups="users,admins"/>
-		</users>
-	</simpleAuthenticationPlugin>
-</plugins>
+<broker xmlns="http://activemq.apache.org/schema/core" brokerName="localhost" dataDirectory="${activemq.data}">
+
+	   <plugins>
+            <simpleAuthenticationPlugin>
+                <users>
+                    <authenticationUser username="root" password="root" groups="admins,publishers,consumers"/>
+                </users>
+            </simpleAuthenticationPlugin>
+        </plugins>
+</broker>
+
 ````
    
-3、activemq使用一：单机运行版
+### 3、activemq使用一：单机运行版
 
 1） pom文件
 
