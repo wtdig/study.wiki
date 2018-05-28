@@ -259,14 +259,11 @@ JDBC消息存储
             <kahaDB directory="${activemq.data}/kahadb"/>
         </persistenceAdapter>
 
-
 （四）、KahaDB存储原理：
 
     当有活动消费者时，用于临时存储，消息会被发送给消费着，同时被安排将被存储，如果消息及时被确认，就不需要写入到磁盘。写入到磁盘中的数据消息，在后续的消息活动中，如果消息发送成功，变标记为可删除的。系统会周期性的清除或者归档日志文件。
 
 　　1、KahaDB内部结构
-
-
 
 Data logs：消息日志包含了消息日志和一些命令
 Cache：当有活动消费者时，用于临时存储，消息会被发送给消费着，同时被安排将被存储，如果消息及时被确认，这不需要写入到磁盘
@@ -274,10 +271,6 @@ Btree indexes（消息索引）：用于引用消息日志（message id），它
 Redo log用于在非正常关机情况下维护索引完整性。
 
 2、目录结构：
-
-
-
- 
 
 Db log files：用于存储消息（默认大小32M），当log日志满了，会创建一个新的，当log日志中的消息都被删除，该日志文件会被删除或者归档。
 Archive directory：当datalog不在被kahadb需要会被归档（通过archiveDataLogs属性控制）。
@@ -291,7 +284,6 @@ Db.redo：存放redo file，用于恢复Btree indexs。
 
  配置方式conf/activemq.xml：
 
-复制代码
        <!--AMQ    directory:数据存储路径 syncOnWrite：是否同步写入  maxFileLength：日志文件大小 -->
         <persistenceAdapter>
             <amqPersistenceAdapter
@@ -299,12 +291,9 @@ Db.redo：存放redo file，用于恢复Btree indexs。
                 syncOnWrite="true"
                 maxFileLength="10mb" />
         </persistenceAdapter>
-复制代码
+
 1、AMQ内部结构：
 
-
-
- 
 
 Data logs：消息日志包含了消息日志
 Cache：用于消息的快速检索
@@ -312,15 +301,13 @@ Reference store indexes：用于引用datalogs中的消息，通过message ID �
 
 2、目录结构：
 
-
-
 Lock：保证同一时间只有一个borker访问文件目录
 temp-storag：用于存储非持久化消息（当不在被存储在内存中），如等待慢消费者处理消息
 Kr-store：用于存储引用消息日志数据
 journal directory：包含了消息文件、消息日志和消息控制信息
 Archive：归档的数据日志
 
-四、JDBC存储
+四、JDBC存储[参考资料](https://www.aliyun.com/jiaocheng/206340.html)
 支持通过JDBC将消息存储到关系数据库，性能上不如文件存储，能通过关系型数据库查询到消息的信息。
 
 MQ支持的数据库：Apache Derby、MYsql、PostgreSQL、Oracle、SQLServer、Sybase、Informix、MaxDB。
@@ -354,7 +341,6 @@ C、ACTIVEMQ_LOCK（消息锁，保证同一时间只能有一个broker访问这
 
 1、配置数据源 conf/acticvemq.xml文件：
 
-复制代码
  <!-- 配置数据源-->
       <bean id="mysql-ds" class="org.apache.commons.dbcp.BasicDataSource" destroy-method="close">
         <property name="driverClassName" value="com.mysql.jdbc.Driver"/>
@@ -364,7 +350,6 @@ C、ACTIVEMQ_LOCK（消息锁，保证同一时间只能有一个broker访问这
         <property name="maxActive" value="200"/>
         <property name="poolPreparedStatements" value="true"/>
       </bean>
-复制代码
 2、配置broke中的persistenceAdapter ：
 
 dataSource指定持久化数据库的bean，createTablesOnStartup是否在启动的时候创建数据表，默认值是true，这样每次启动都会去创建数据表了，一般是第一次启动的时候设置为true，之后改成false。
@@ -374,6 +359,27 @@ dataSource指定持久化数据库的bean，createTablesOnStartup是否在启动
             <jdbcPersistenceAdapter dataSource="#mysql-ds"  createTablesOnStartup="false"/>
         </persistenceAdapter> 
 ps：数据库activemq 需要手动创建。
+
+实际使用配置案例：使用的mq是5.14.3版本
+
+首先配置bean：
+
+<!-- mysql database -->
+     <bean id="mysqlDs" class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close">
+        <property name="driverClassName" value="com.mysql.jdbc.Driver" />
+		<property name="url" value="jdbc:mysql://45.78.9.159:3306/activemq?relaxAutoCommit=true"/>
+        <property name="username" value="root"/>
+        <property name="password" value="root"/>
+        <property name="poolPreparedStatements" value="true"/>
+     </bean>
+
+注意：activemq5.14.3使用的是org.apache.commons.dbcp2.BasicDataSource，另外需要在lib目录下传入mysql的驱动mysql-connector-java-5.1.38.jar,案例中数据库是linux中的服务器地址（使用前需要新建一个activemq的数据库，使用window上的数据库可能报错）
+
+然后再配置broker,在broker标签中配置
+
+<persistenceAdapter>
+     <jdbcPersistenceAdapter dataSource="#mysqlDs" useDatabaseLock="false"/>
+</persistenceAdapter> 
 
 五、内存消息存储
 内存消息存储，会将所有的持久化消息存储在内存中，必须注意JVM使用情况以及内存限制，适用于一些能快速消费的数据量不大的小消息，当MQ关闭或者宕机，未被消费的内存消息会被清空。
@@ -394,7 +400,6 @@ MQ提供两种插件用于权限认证：
 
 配置 conf/activemq.xml 的 broke元素添加插件:
 
-复制代码
         <plugins>
             <simpleAuthenticationPlugin>
                 <users>
@@ -405,7 +410,7 @@ MQ提供两种插件用于权限认证：
                 </users>
             </simpleAuthenticationPlugin>
         </plugins>
-复制代码
+
 代码中的认证方式两种：
 
 1、在创建Connection的时候认证
@@ -467,7 +472,6 @@ JMS目的地的三种操作级别：
 
 配置方式  conf/activemq.xml ：
 
-复制代码
 <plugins>
     <jaasAuthenticationPlugin configuration="activemq-domain" />
     <authorizationPlugin>
@@ -480,7 +484,7 @@ JMS目的地的三种操作级别：
         </map>
     </authorizationPlugin>
 </plugins>
-复制代码
+
 （二）、消息级别授权
 
 授权特定的消息。
@@ -488,7 +492,6 @@ JMS目的地的三种操作级别：
 开发步骤：
 1、实现消息授权插件，需要实现MessageAuthorizationPolicy接口
 
-复制代码
 public class AuthorizationPolicy implements MessageAuthorizationPolicy {
     private static final Log LOG = LogFactory.
         getLog(AuthorizationPolicy.class);
@@ -505,7 +508,7 @@ public class AuthorizationPolicy implements MessageAuthorizationPolicy {
     }
     }
 }
-复制代码
+
 2、把插件实现类打成JAR包，放入到activeMq 的 lib目录中
 
 3、在activemq.xml中设置<messageAuthorizationPolicy>元素
@@ -521,7 +524,7 @@ public class AuthorizationPolicy implements MessageAuthorizationPolicy {
 添加和删除broker的连接
 demo：基于IP地址，限制Broker连接。
 
-复制代码
+
 package ch02.ptp;
 import java.util.List;
 
@@ -545,10 +548,10 @@ public class IPAuthenticationBroker extends BrokerFilter {
         super.addConnection(context, info);
     }
 }
-复制代码
+
 安装插件：
 
-复制代码
+
 package ch02.ptp;
 
 import java.util.List;
@@ -568,12 +571,12 @@ public class IPAuthenticationPlugin implements BrokerPlugin {
         this.allowedIPAddresses = allowedIPAddresses;
     }
 }
-复制代码
+
 ps：将这连个类打成jar包放到activemq的lib目录下
 
 配置自定义插件：
 
-复制代码
+
 <plugins>
     <bean xmlns="http://www.springframework.org/schema/beans" id="ipAuthenticationPlugin"
        class="org.apache.activemq.book.ch6.IPAuthenticationPlugin">
@@ -623,7 +626,7 @@ brokerName=Cheese
 
 spring-activemq.xml：
 
-复制代码
+
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
     xmlns:amq="http://activemq.apache.org/schema/core"
@@ -641,7 +644,7 @@ spring-activemq.xml：
       </property>
     </bean>
 </beans>
-复制代码
+
 private static void springStart() throws Exception{
         ApplicationContext context=new ClassPathXmlApplicationContext("spring-activemq.xml");
         BrokerService broker=(BrokerService) context.getBean("jmsBroker");
