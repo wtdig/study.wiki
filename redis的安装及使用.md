@@ -886,6 +886,56 @@ slowlog get N 获取慢日志
 
 1、redis 3.0之前采用主从同步加上哨兵模式，哨兵就是一个脚本，监控redis的节点是否不可用，然后采取替代的措施;
 
+````
+使用案例：6379为master主机，6380、6381为slave为从机
+
+复制一个redis.conf文件，改成redis6380.conf;修改内容如下：
+主从的配置修改：
+port 6380 端口修改成指定端口；
+pidfile /var/run/redis_6380.pid pid修改成指定pid;
+slaveof 45.78.9.159 6379 指定主服务器的地址和端口号；
+
+在复制一个redis6381.conf
+
+启动master:  ./redis-server redis.conf
+
+启动slave:   ./redis-server redis6380.conf
+
+             ./redis-server redis6381.conf
+
+在redis安装的源目录中复制sentinel.conf到启动的redis中
+修改如下文件：
+port 26379
+dir /tmp
+sentinel monitor mymaster 45.78.9.159 6379 1     45.78.9.159监视的主机ip  6379端口  1主要一票就可以选举
+sentinel down-after-milliseconds master001 30000
+sentinel parallel-syncs master001 1
+sentinel failover-timeout master001 180000
+
+配置文件说明：
+1. port :当前Sentinel服务运行的端口
+ 
+2. dir : Sentinel服务运行时使用的临时文件夹
+ 
+3.sentinel monitor mymaster 45.78.9.159 6379 1:Sentinel去监视一个名为mymaster 的主redis实例，这个主实例的IP地址为本机地址45.78.9.159，端口号为6379，而将这个主实例判断为失效至少需要1个 Sentinel进程的同意，只要同意Sentinel的数量不达标，自动failover就不会执行
+ 
+4.sentinel down-after-milliseconds mymaster 30000:指定了Sentinel认为Redis实例已经失效所需的毫秒数。当实例超过该时间没有返回PING，或者直接返回错误，那么Sentinel将这个实例标记为主观下线。只有一个 Sentinel进程将实例标记为主观下线并不一定会引起实例的自动故障迁移：只有在足够数量的Sentinel都将一个实例标记为主观下线之后，实例才会被标记为客观下线，这时自动故障迁移才会执行
+ 
+5.sentinel parallel-syncs mymaster 1：指定了在执行故障转移时，最多可以有多少个从Redis实例在同步新的主实例，在从Redis实例较多的情况下这个数字越小，同步的时间越长，完成故障转移所需的时间就越长
+ 
+6.sentinel failover-timeout mymaster 180000：如果在该时间（ms）内未能完成failover操作，则认为该failover失败
+ 
+7.sentinel notification-script <master-name> <script-path>：指定sentinel检测到该监控的redis实例指向的实例异常时，调用的报警脚本。该配置项可选，但是很常用
+
+启动哨兵：  ./redis-sentinel sentinel.conf
+
+测试：停掉主机的服务，在主机的服务器上使用： ./redis-cli shutdown
+      观察哨兵的情况
+     
+     连接指定端口客户端：  ./redis-cli -p 6379
+
+````
+
 2、redis 3.0之后，提出一个全新的集群方案，去中心化，采用哈希槽进行集群分布式，一般有16384个slot。集群一般需要3台或者以上的主节点，下面的案例是采用3主3从的模式。
 
 [详细安装参考](https://www.cnblogs.com/kangoroo/p/7657616.html)
