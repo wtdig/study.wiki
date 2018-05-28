@@ -63,7 +63,7 @@ webapps用于存放项目的目录
 
 ./activemq status 查看mq状态
 
-./activemq start 停止mq
+./activemq stop 停止mq
 ````
 
 5、启动后，可以访问默认的8161端口，查询相关消息
