@@ -64,6 +64,24 @@ tail -f ~/logs/rocketmqlogs/namesrv.log
 nohup sh bin/mqbroker -n localhost:9876 &
 tail -f ~/logs/rocketmqlogs/broker.log 
   The broker[%s, 172.30.30.233:10911] boot success...
+
+注意：其中~的路径，如果是root用户，指定是root目录下，
+启动Name Server、borker要先修改下配置文件，否则会报内层不足
+
+修改distribution/target/apache-rocketmq/bin目录下的runserver.sh和runbroker.sh文件
+
+runserver.sh：
+由
+JAVA_OPT="${JAVA_OPT} -server -Xms4g -Xmx4g -Xmn2g -XX:MetaspaceSize=128m -XX:MaxMetaspaceSize=320m"
+改为
+JAVA_OPT="${JAVA_OPT} -server -Xms512m -Xmx512m -Xmn126m -XX:MetaspaceSize=128m -XX:MaxMetaspaceSize=320m"
+
+runbroker.sh：
+由
+JAVA_OPT="${JAVA_OPT} -server -Xms8g -Xmx8g -Xmn4g"
+改为
+JAVA_OPT="${JAVA_OPT} -server -Xms512m -Xmx512m -Xmn126m"
+
 ````
 
 # 二、rocketmq使用
