@@ -1,6 +1,6 @@
-# rocketmq安装
+# 一、rocketmq安装
 
-一、环境要求
+1、环境要求
 
 jdk 1.8
 maven
@@ -41,7 +41,7 @@ mvn -version
 没有生效的化，可以重启服务器
 ````
 
-二、安装rocketmq
+2、安装rocketmq
 
 ````
 #在usr/local下新建rocketmq文件
@@ -66,4 +66,4 @@ tail -f ~/logs/rocketmqlogs/broker.log
   The broker[%s, 172.30.30.233:10911] boot success...
 ````
 
-# rocketmq使用
+# 二、rocketmq使用
