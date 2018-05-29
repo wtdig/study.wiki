@@ -55,6 +55,11 @@ unzip rocketmq-all-4.2.0-source-release.zip
 #构建rocketmq
 cd rocketmq-all-4.2.0/
 mvn -Prelease-all -DskipTests clean install -U
+````
+
+3、启动rocketmq
+
+````
 cd distribution/target/apache-rocketmq
 #启动Name Server
 nohup sh bin/mqnamesrv &
@@ -81,6 +86,19 @@ runbroker.sh：
 JAVA_OPT="${JAVA_OPT} -server -Xms8g -Xmx8g -Xmn4g"
 改为
 JAVA_OPT="${JAVA_OPT} -server -Xms512m -Xmx512m -Xmn126m"
+
+````
+
+4、关闭rocketmq
+
+````
+切换至distribution/target/apache-rocketmq/bin目录
+
+停止name server命令:
+./mqshutdown namesrv
+
+停止broker命令:
+./mqshutdown broker
 
 ````
 
