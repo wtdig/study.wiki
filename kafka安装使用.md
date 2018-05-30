@@ -26,6 +26,11 @@ listeners=PLAINTEXT://45.78.9.159:9092         45.78.9.159为ip地址
 启动broker
 ./bin/kafka-server-start.sh config/server.properties 
 
+注意：
+Kafka在启动一段时间后，如果出现服务自动关闭情况，可在启动kafka的时使用守护进程模式启动，即在原启动命令中加 -daemon
+
+./bin/kafka-server-start.sh  -daemon  config/server.properties
+
 ````
 
 ### 3、操作
