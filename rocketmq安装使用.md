@@ -1,6 +1,6 @@
 # 一、rocketmq安装
 
-1、环境要求
+#### 1、环境要求
 
 jdk 1.8
 maven
@@ -41,7 +41,7 @@ mvn -version
 没有生效的化，可以重启服务器
 ````
 
-2、安装rocketmq
+#### 2、安装rocketmq
 
 ````
 #在usr/local下新建rocketmq文件
@@ -57,7 +57,7 @@ cd rocketmq-all-4.2.0/
 mvn -Prelease-all -DskipTests clean install -U
 ````
 
-3、启动rocketmq
+#### 3、启动rocketmq
 
 ````
 cd distribution/target/apache-rocketmq
@@ -89,7 +89,7 @@ JAVA_OPT="${JAVA_OPT} -server -Xms512m -Xmx512m -Xmn126m"
 
 ````
 
-4、关闭rocketmq
+#### 4、关闭rocketmq
 
 ````
 切换至distribution/target/apache-rocketmq/bin目录
@@ -103,3 +103,64 @@ JAVA_OPT="${JAVA_OPT} -server -Xms512m -Xmx512m -Xmn126m"
 ````
 
 # 二、rocketmq使用
+
+#### 1、roketmq术语
+
+````
+Producer
+
+消息生产者，负责产生消息，一般由业务系统负责产生消息。
+
+Consumer
+
+消息消费者，负责消费消息，一般是后台系统负责异步消费。
+
+Push Consumer
+
+Consumer 的一种，应用通常向 Consumer 对象注册一个 Listener 接口，一旦收到消息，Consumer 对象立刻回调 Listener 接口方法。
+
+Pull Consumer
+
+Consumer 的一种，应用通常主动调用 Consumer 的拉消息方法从 Broker 拉消息，主动权由应用控制。
+
+Producer Group
+
+一类 Producer 的集合名称，这类 Producer 通常发送一类消息，且发送逻辑一致。
+
+Consumer Group
+
+一类 Consumer 的集合名称，这类 Consumer 通常消费一类消息，且消费逻辑一致。
+
+Broker
+
+消息中转角色，负责存储消息，转发消息，一般也称为 Server。在 JMS 规范中称为 Provider。
+````
+
+#### 2、rocketmq的发送消息的三种方式
+
+RocketMQ 以三种方式发送消息：可靠的同步，可靠的异步和单向传输
+
+1）同步 
+
+producer.send(msg);
+
+2）异步
+
+````
+producer.send(msg, new SendCallback() {
+                    @Override
+                    public void onSuccess(SendResult sendResult) {
+                        System.out.printf("%-10d OK %s %n", index,
+                            sendResult.getMsgId());
+                    }
+                    @Override
+                    public void onException(Throwable e) {
+                        System.out.printf("%-10d Exception %s %n", index, e);
+                        e.printStackTrace();
+                    }
+                });
+````
+
+3）单向传输
+
+producer.sendOneway(msg);
