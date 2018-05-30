@@ -96,6 +96,8 @@
 
    > 2) [消息中间件rocketmq](https://github.com/wtdig/study/wiki/rocketmq%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8)
 
+   > 3) [消息中间件kafka](https://github.com/wtdig/study/wiki/kafka%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8)
+
    ### 5、权限控制
 
    > 1) [shiro权限表设计](https://github.com/wtdig/study/wiki/daily-2017-8-24-%E6%9D%83%E9%99%90%E8%A1%A8%E7%9A%84%E8%AE%BE%E8%AE%A1%5C%E6%9D%83%E9%99%90%E6%A1%86%E6%9E%B6%E4%B9%8Bshiro)
