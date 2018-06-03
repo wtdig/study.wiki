@@ -713,7 +713,18 @@ failover连接失败后，随机连接另一个tcp
 
 方案二：基于master、slave(主从方式)
 
-1）
+1）Shared File System Master Slave:基于共享存储的Mater-Salve:多个broker实例使用一个存储文件，谁拿到文件锁就是master,其它处于待启动状态，如果master挂掉了，抢到文件锁的slave就会变成master;
+
+2)JDBC Master Slave:基于JDBC的Master-Slave:使用同一个数据库，拿到Lock表的写锁的broker成为master(只要配置jdbc存储形式，多个broker连接同一个数据库，就是集群模式了);
+
+3）Replicated LevelDB Store:基于ZooKeeper复制LevelDB存储的Master-Slave机制；
+
+````
+
+使用LevelDB Store进行activemq的集群案例：
+
+````
+
 ````
 
 ### 4、activemq使用一：单机运行版
