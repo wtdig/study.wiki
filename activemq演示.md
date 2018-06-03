@@ -698,6 +698,24 @@ ACTIVEMQ_PIDFILE="$ACTIVEMQ_DATA/activemq2.pid"
 
 ````
 
+#### 7）容错机制
+
+````
+failover://tcp://45.78.9.159:61616
+failover连接失败后，随机连接另一个tcp
+
+````
+
+#### 8) activemq集群的方案：
+
+````
+方案一：基于静态网络（或者动态网络）连接的方式，（如上所述的静态网络连接示例）；
+
+方案二：基于master、slave(主从方式)
+
+1）
+````
+
 ### 4、activemq使用一：单机运行版
 
 1） pom文件
