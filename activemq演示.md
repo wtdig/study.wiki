@@ -652,6 +652,42 @@ private static void springStart() throws Exception{
     }
 ````
 
+#### 6)网络连接
+
+````
+网络连接模式(network connector)
+针对海量消息所要求的横向扩展性和系统的高可用性，ActiveMQ提供了网络连接模式的集群功能。简单的说，就是通过把多个不同的broker实例连接在一起，作为一个整体对外提供服务，从而提高整体对外的消息服务能力。通过这种方式连接在一起的broker实例之间，可以共享队列和消费者列表，从而达到分布式队列的目的。
+
+配置多broker示例：
+一台服务器启动多个broker的案例
+1、把整个conf文件夹复制一份，比如叫做ocnf2
+2、修改activemq.xml文件
+1）里面的brokerName不能跟原来的重复
+2）数据存放的文件名称不能重复
+   <kahaDB directory="${activemq.data}/kahadb2"/>
+3）transportConnectors端口修改
+<transportConnector name="openwire"uri="tcp://0.0.0.0:61716maximumConnections=1000&amp;wireFormat.maxFrameSize=104857600"/>
+<transportConnector name="amqp" uri="amqp://0.0.0.0:5772maximumConnections=1000&amp;wireFormat.maxFrameSize=104857600"/>
+<transportConnector name="stomp"uri="stomp://0.0.0.0:61713maximumConnections=1000&amp;wireFormat.maxFrameSize=104857600"/>
+<transportConnector name="mqtt"uri="mqtt://0.0.0.0:1983maximumConnections=1000&amp;wireFormat.maxFrameSize=104857600"/><transportConnector name="ws" uri="ws://0.0.0.0:61714?maximumConnections=1000&amp;wireFormat.maxFrameSize=104857600"/>
+3、修改jetty.xml文件，修改端口
+    <property name="port" value="8181"/>
+4、到bin下面，复制一个activemq,比如activemq2
+1)修改程序的id
+ACTIVEMQ_PIDFILE="$ACTIVEMQ_DATA/activemq2.pid"
+2)修改配置文件路径
+ ACTIVEMQ_CONF="$ACTIVEMQ_BASE/conf2"
+
+在61616的activemq.xml中加入静态网络链接配置:
+<networkConnectors>
+   <networkConnector name ="localnetwork" uri="static://(tcp://45.78.9.159:61616,tcp://45.78.9.159:61716)"/>
+</networkConnectors>
+
+启动服务 ./activemq start
+        ./activemq2 start
+
+````
+
 ### 4、activemq使用一：单机运行版
 
 1） pom文件
