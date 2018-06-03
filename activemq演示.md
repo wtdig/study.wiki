@@ -686,6 +686,16 @@ ACTIVEMQ_PIDFILE="$ACTIVEMQ_DATA/activemq2.pid"
 启动服务 ./activemq start
         ./activemq2 start
 
+静态网络连接，消息丢失问题：使用消息回流
+
+一个很有意思的场景是，broker1和broker2通过networkConnector连接。一些个consumers连接到broker1，消费broker2上的消息。消息先被broker1从broker2上消费掉，然后转发给这些consumers。不幸的是转发部分消息的时候broker1重启了，这些consumers发现broker1连接失败，通过failover连接到broker2上去了，但是有一部分他们还没有消费的消息被broker2已经分发到了broker1上去了。这些消息，就好像是消失了，除非有消费者重新连接到broker1上来消费。怎么办呢？
+办法就是从5.6版本destinationPolicy上新增的选项replayWhenNoConsumers。这个选项使得broker1上有需要转发的消息但是没有消费者时，把消息回流到它原始的broker。同时把enableAudit设置为false，为了防止消息回流后被当做重复消息而不被分发。
+
+在2个broker上都配置以下信息:
+<policyEntry queue="TEST.>" >
+      <conditionalNetworkBridgeFilterFactory replayWhenNoConsumers="true" enableAudit="false"/>
+</policyEntry>
+
 ````
 
 ### 4、activemq使用一：单机运行版
