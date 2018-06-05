@@ -724,6 +724,17 @@ failover连接失败后，随机连接另一个tcp
 使用LevelDB Store进行activemq的集群案例：
 
 ````
+<persistenceAdapter>
+<!--kahaDB directory="${activemq.data}/kahadb"/ -->
+<replicatedLevelDB
+directory="${activemq.data}/leveldb"
+replicas="3"
+bind="tcp://0.0.0.0:62622"
+zkAddress="192.168.1.111:2181,192.168.1.112:2181,192.168.1.113:2181"
+hostname="bhz111"
+zkPath="/activemq/leveldb-stores"
+/>
+</persistenceAdapter>
 
 ````
 
