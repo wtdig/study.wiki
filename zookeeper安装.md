@@ -26,7 +26,7 @@
 
 ````
 export ZOO_HOME=/home/zookeeper-3.4.7
-export PATH=$PATH:$ZOOKEEPER_HOME/bin:$ZOO_HOME/conf
+export PATH=$PATH:$ZOO_HOME/bin:$ZOO_HOME/conf
 ````
 
 5、运行
