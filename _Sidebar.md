@@ -208,6 +208,8 @@
 
    > 2) [shell脚本](https://github.com/wtdig/study/wiki/shell%E8%84%9A%E6%9C%AC)
 
+   > 3) [虚拟机安装问题集锦](https://github.com/wtdig/study/wiki/%E8%99%9A%E6%8B%9F%E6%9C%BA%E5%AE%89%E8%A3%85%E5%8F%8A%E5%85%B6%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6)
+
 ## 六、设计模式
 
    > 1) [设计模式之适配器模式](https://github.com/wtdig/study/wiki/daily-2017-7-18-%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E4%B9%8B%E9%80%82%E9%85%8D%E6%A8%A1%E5%BC%8F)
