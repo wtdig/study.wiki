@@ -40,3 +40,29 @@ export PATH=$PATH:$ZOO_HOME/bin:$ZOO_HOME/conf
 查看状态： ./zkServer.sh status
 
 zookeeper 客户端：zkCli.sh -server [IP]:12182 #[IP]为zookeeper 服务的IP 地址
+
+## 二、zookeeper集群使用（3台集群示例，192.168.2.51，192.168.2.52，192.168.2.53）
+
+1、分别在3台机器上的zoo.cfg配置文件中新增以下配置：
+
+````
+server.0=192.168.2.51:2888:3888
+server.1=192.168.2.52:2888:3888
+server.2=192.168.2.53:2888:3888
+
+````
+
+2、分别在3台机器上的data目录（单机版是已经配置的）下新建myid文件
+
+````
+192.168.2.51 的myid里面写上0
+
+192.168.2.51 的myid里面写上1
+
+192.168.2.51 的myid里面写上2
+
+````
+
+3、启动zookeeper(一台台启动)
+
+./zkServer.sh start
