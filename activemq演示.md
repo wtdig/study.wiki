@@ -721,20 +721,138 @@ failover连接失败后，随机连接另一个tcp
 
 ````
 
-使用LevelDB Store进行activemq的集群案例：
+#### 9)使用LevelDB Store进行activemq的集群案例：
+
+(1)zookeeper集群方案（参考zookeeper集群文章）：
 
 ````
-<persistenceAdapter>
-<!--kahaDB directory="${activemq.data}/kahadb"/ -->
-<replicatedLevelDB
-directory="${activemq.data}/leveldb"
-replicas="3"
-bind="tcp://0.0.0.0:62622"
-zkAddress="192.168.1.111:2181,192.168.1.112:2181,192.168.1.113:2181"
-hostname="bhz111"
-zkPath="/activemq/leveldb-stores"
-/>
-</persistenceAdapter>
+机器ip              
+
+192.168.2.51
+
+192.168.2.52
+
+192.168.2.53
+
+````
+
+(2)activemq集群方式（为了方便，在192.168.2.51机器上进行3个文件的配置，达到集群的目的）：
+
+````
+
+1、新建activemqCluster目录，复制3个activemq完整文件，分别命名为node1、node2、node3；
+
+2、分别修改node1、node2、node3的jetty.xml的端口：
+
+   <bean id="jettyPort" class="org.apache.activemq.web.WebConsolePort" init-method="start">
+             <!-- the default port number for the web console -->
+        <property name="host" value="0.0.0.0"/>
+        <property name="port" value="8161"/> 端口位置
+   </bean>
+
+   node1     8161
+
+   node2     8162
+
+   node3     8163
+
+3、分别修改node1、node2、node3的activemq.xml文件
+
+1）、broker的name(3个必须改成一致的)
+
+ <broker xmlns="http://activemq.apache.org/schema/core" brokerName="localhost" dataDirectory="${activemq.data}">
+
+  修改brokerName="activemq-cluster"
+
+2)、持久化方案改成levelDb
+
+  <persistenceAdapter>
+                 <kahaDB directory="${activemq.data}/kahadb"/>
+  </persistenceAdapter>
+
+
+  将以上默认的配置修改成：
+
+
+  node1:
+
+  <persistenceAdapter>
+	<replicatedLevelDB
+	directory="${activemq.data}/leveldb"
+	replicas="3"
+	bind="tcp://0.0.0.0:62621"
+	zkAddress="192.168.2.51:2181,192.168.2.52:2181,192.168.2.53:2181"
+	hostname="bhz111"
+	zkPath="/activemq/leveldb-stores"
+	/>
+  </persistenceAdapter>
+
+  node2:
+
+  <persistenceAdapter>
+	<replicatedLevelDB
+	directory="${activemq.data}/leveldb"
+	replicas="3"
+	bind="tcp://0.0.0.0:62622"
+	zkAddress="192.168.2.51:2181,192.168.2.52:2181,192.168.2.53:2181"
+	hostname="bhz111"
+	zkPath="/activemq/leveldb-stores"
+	/>
+  </persistenceAdapter>
+
+  node3:
+
+  <persistenceAdapter>
+	<replicatedLevelDB
+	directory="${activemq.data}/leveldb"
+	replicas="3"
+	bind="tcp://0.0.0.0:62623"
+	zkAddress="192.168.2.51:2181,192.168.2.52:2181,192.168.2.53:2181"
+	hostname="bhz111"
+	zkPath="/activemq/leveldb-stores"
+	/>
+  </persistenceAdapter>
+
+  注：replicas="3" 3台集群
+
+      bind="tcp://0.0.0.0:62621" 对应activemq对应启动的端口
+
+      zkAddress="192.168.2.51:2181,192.168.2.52:2181,192.168.2.53:2181"  zookeeper集群的地址
+
+      hostname="bhz111"  主机名，可以通过指令hostname查看，修改对应的名称
+
+3、修改activemq的启动端口
+
+   <transportConnectors>
+            <!-- DOS protection, limit concurrent connections to 1000 and frame size to 100MB -->
+            <transportConnector name="openwire" uri="tcp://0.0.0.0:61616?maximumConnections=1000&amp;wireFormat.maxFrameSize=104857600"/>
+            <transportConnector name="amqp" uri="amqp://0.0.0.0:5672?maximumConnections=1000&amp;wireFormat.maxFrameSize=104857600"/>
+            <transportConnector name="stomp" uri="stomp://0.0.0.0:61613?maximumConnections=1000&amp;wireFormat.maxFrameSize=104857600"/>
+            <transportConnector name="mqtt" uri="mqtt://0.0.0.0:1883?maximumConnections=1000&amp;wireFormat.maxFrameSize=104857600"/>
+            <transportConnector name="ws" uri="ws://0.0.0.0:61614?maximumConnections=1000&amp;wireFormat.maxFrameSize=104857600"/>
+   </transportConnectors>
+
+
+   目前我们使用的是 <transportConnector name="openwire" uri="tcp://0.0.0.0:61616?maximumConnections=1000&amp;wireFormat.maxFrameSize=104857600"/>
+
+   只修改该端口即可(端口与之前配置的levelDb对应)：
+
+   node1: <transportConnector name="openwire" uri="tcp://0.0.0.0:62621?maximumConnections=1000&amp;wireFormat.maxFrameSize=104857600"/>
+
+   node2: <transportConnector name="openwire" uri="tcp://0.0.0.0:62622?maximumConnections=1000&amp;wireFormat.maxFrameSize=104857600"/>
+
+   node3: <transportConnector name="openwire" uri="tcp://0.0.0.0:62623?maximumConnections=1000&amp;wireFormat.maxFrameSize=104857600"/>
+
+
+以上zookeeper集群和activemq集群搭建完成，启动顺序：
+
+先启动zookeeper的3台机器，在分别启动activemq的3个node;
+
+在使用 ./zkCli,进入zookeeper客户端，输入 cd /zookeeper ,发现除了zookeeper还有activemq,说明搭建完成；
+
+在java代码段，使用：
+
+"failover:(tcp://192.168.2.51:62621,tcp://192.168.2.51:62622,tcp://192.168.2.51:62623)?randomize=false"
 
 ````
 
