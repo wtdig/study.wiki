@@ -148,6 +148,10 @@
 
    > 1) [dubbo系统接口服务调用](https://github.com/wtdig/study/wiki/dubbo%E7%9A%84%E4%BD%BF%E7%94%A8)
 
+   ### 15、实用代码集锦
+
+   > 1) [集合处理](https://github.com/wtdig/study/wiki/%E5%AE%9E%E7%94%A8%E4%BB%A3%E7%A0%81%E7%89%87%E6%AE%B5)
+
 
 ## 三、数据库使用
 
