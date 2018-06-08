@@ -105,6 +105,34 @@ JAVA_OPT="${JAVA_OPT} -server -Xms512m -Xmx512m -Xmn126m"
 
 ````
 
+#### 5、搭建rocketmq的控制台
+
+1、下载控制台代码：https://github.com/apache/rocketmq-externals
+
+2、进入rocketmq-externals\rocketmq-console\target\classes目录下，修改application.properties文件
+
+namesrvAddr为安装rocketmq的ip地址
+````
+rocketmq.config.namesrvAddr=45.78.9.159:9876
+#if you use rocketmq version < 3.5.8, rocketmq.config.isVIPChannel should be false.default true
+rocketmq.config.isVIPChannel=true
+````
+
+3、在window下，在rocketmq-console目录下，使用cmd命令，进入dos命令中，输入mvn clean package -Dmaven.test.skip=true，打包完成后会在rocketmq-externals\rocketmq-console\target目录下生成rocketmq-console-ng-1.0.0.jar
+
+4、新建一个文件夹rocketmq-console,将rocketmq-console-ng-1.0.0.jar复制进入，新建一个start.bat文件,内容如下：
+
+````
+@echo off    
+java -jar rocketmq-console-ng-1.0.0.jar --server.port=12581 --rocketmq.config.namesrvAddr=45.78.9.159:9876  
+@pause   
+````
+
+5、双击start.bat，等待启动完成即可（rocketmq-console是使用spring-boot的，启动使用内嵌的jetty服务器）
+
+6、打开浏览器，输入127.0.0.1:12581即可进入网页控制台
+
+
 # 二、rocketmq使用
 
 #### 1、roketmq术语
