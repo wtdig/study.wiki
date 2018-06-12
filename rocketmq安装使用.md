@@ -390,7 +390,11 @@ java -jar rocketmq-console-ng-1.0.0.jar --server.port=12581 --rocketmq.config.na
 
 6、下载rocketmq的示例程序进行测试
 
-在生产者和消费者加上如下代码：
+git clone https://github.com/apache/rocketmq.git
+
+下载代码，导入idea中，在example包下，有Producer、Consumer2个测试类
+
+在生产者和消费者2个测试类上加上如下代码：
 producer.setNamesrvAddr("192.168.2.51:9876;192.168.2.50:9876");
 consumer.setNamesrvAddr("192.168.2.50:9876;192.168.2.51:9876");
 
