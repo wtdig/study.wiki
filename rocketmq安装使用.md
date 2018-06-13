@@ -175,6 +175,7 @@ ping rocketmq-master1
 解决办法：vim /etc/resolv.conf,在后面添加：
 
 nameserver 8.8.8.8
+
 nameserver 8.8.4.4
 
 然后 service network restart 重启网卡
@@ -184,7 +185,7 @@ nameserver 8.8.4.4
 ````
 1）分别在2台机器的/usr/wt/rocketmq/rocketmq-all-4.2.0/distribution/target/apache-rocketmq目录下新建如下目录：
 store文件夹
-store下面新建commitlog\consumequeue\index文件夹
+store下面新建commitlog\consumequeue\index3个文件夹
 
 2）2台机器同样修改broker-a.properties、broker-b.properties文件
 
