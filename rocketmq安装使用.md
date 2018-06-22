@@ -402,6 +402,71 @@ consumer.setNamesrvAddr("192.168.2.50:9876;192.168.2.51:9876");
 在生产消息的类启动时，控制台可以观察到生产的消息自动复制均衡到broker-a\broker-b2台集群上了
 ````
 
+## rocketmq双master双slave模式集群搭建(50主节点、52从节点；51主节点、53从节点)
+
+1、步骤和前面的双master模式搭建一样，需要修改的点如下：
+
+````
+在vim /etc/hosts
+
+添加如下信息：
+
+192.168.2.50 rocketmq-nameserver1
+192.168.2.50 rocketmq-master1
+192.168.2.51 rocketmq-nameserver2
+192.168.2.51 rocketmq-master2
+192.168.2.52 rocketmq-nameserver3
+192.168.2.52 rocketmq-master1-slave
+192.168.2.53 rocketmq-nameserver4
+192.168.2.53 rocketmq-master2-slave
+````
+
+2、修改配置文件：
+
+/usr/local/rocketmq/rocketmq-all-4.2.0/distribution/target/apache-rocketmq/conf
+
+下的2m-2s-sync文件夹是2主2从的同步双写配置文件
+
+下的2m-2s-async文件夹是2主2从的异步复制配置文件
+
+本次采用异步复制的配置文件：
+
+修改2m-2s-async下的broker-a-s.properties文件(从服务器的配置文件)
+
+````
+brokerName=broker-a 名称与主服务器名称一致
+
+#0 表示 Master，>0 表示 Slave
+brokerId=1
+
+namesrvAddr=rocketmq-nameserver1:9876;rocketmq-nameserver2:9876;rocketmq-nameserver3:9876;rocketmq-nameserver4:9876
+
+#Broker 的角色
+#- ASYNC_MASTER 异步复制Master
+#- SYNC_MASTER 同步双写Master
+#- SLAVE
+brokerRole=SLAVE
+
+````
+
+修改2m-2s-async下的broker-b-s.properties文件(从服务器的配置文件)
+
+````
+brokerName=broker-b 名称与主服务器名称一致
+
+#0 表示 Master，>0 表示 Slave
+brokerId=1
+
+namesrvAddr=rocketmq-nameserver1:9876;rocketmq-nameserver2:9876;rocketmq-nameserver3:9876;rocketmq-nameserver4:9876
+
+#Broker 的角色
+#- ASYNC_MASTER 异步复制Master
+#- SYNC_MASTER 同步双写Master
+#- SLAVE
+brokerRole=SLAVE
+````
+
+
 #### 1、roketmq术语
 
 ````
