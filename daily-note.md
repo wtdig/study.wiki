@@ -143,3 +143,9 @@ javadoc注释。尽量不要在接口里定义变量，如果一定要定义变�
 代码生成工具 :+1: mcg-helper
 
 亿级流量网站架构核心技术-张开涛
+
+<hr/>
+
+## 2018.6.28
+
+多数据源切换：https://www.cnblogs.com/xiaochunqiu/p/7813276.html
