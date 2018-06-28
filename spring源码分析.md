@@ -9,6 +9,14 @@ Possible solutions: values
 
 //compileGroovy.dependsOn = compileGroovy.taskDependencies.values - ‘compileJava’
 
+## spring的初始化过程
+
+tomcat启动容器时，会读取web.xml文件，然后调用ServletContextListener接口的contextInitialized；
+
+ContextLoaderListener实现了ServletContextListener接口，ServletContextListener是Java EE标准接口之一，类似tomcat，jetty的java容器启动时便会触发该接口的contextInitialized；
+
+当web容器解析web.xml文件时，会初始化ContextLoaderListener类，这个类继承了ServletContextListener，也就是Web容器监听器。并且实现了ServletContextListener接口中的contextInitialized和contextDestroyed方法。
+
 ## bean的创建
 
 问题一：spring的循环依赖，依赖注入的三种方式（1、构造器；2、set方法（单例）；3、set方法（多例）），目前spring无法解决构造器、set方式
