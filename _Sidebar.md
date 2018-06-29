@@ -153,6 +153,10 @@
 
    > 1) [集合处理](https://github.com/wtdig/study/wiki/%E5%AE%9E%E7%94%A8%E4%BB%A3%E7%A0%81%E7%89%87%E6%AE%B5)
 
+   ### 16、读写分离
+
+   > 1) [spring动态代理实现读写分离](https://github.com/wtdig/study/wiki/%E8%AF%BB%E5%86%99%E5%88%86%E7%A6%BB--spring)
+
 
 ## 三、数据库使用
 
