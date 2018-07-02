@@ -157,6 +157,10 @@
 
    > 1) [spring动态代理实现读写分离](https://github.com/wtdig/study/wiki/%E8%AF%BB%E5%86%99%E5%88%86%E7%A6%BB--spring)
 
+   ### 17、mycat的使用
+
+   > 1) [mycat实现读写分离](https://github.com/wtdig/study/wiki/mycat%E7%9A%84%E4%BD%BF%E7%94%A8)
+
 
 ## 三、数据库使用
 
