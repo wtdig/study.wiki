@@ -95,6 +95,20 @@ server.2=192.168.2.53:2888:3888
 ## 四、zookeeper的api使用
 
 #### 1)原生api
+
+pom文件
+````
+<!--zookeeper原生api-->
+    <dependencies>
+        <dependency>
+            <groupId>org.apache.zookeeper</groupId>
+            <artifactId>zookeeper</artifactId>
+            <version>3.4.6</version>
+        </dependency>
+    </dependencies>
+````
+
+java代码
 ````
 package com.wtdig;
 
