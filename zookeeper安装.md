@@ -92,7 +92,7 @@ server.2=192.168.2.53:2888:3888
 
 ./zkServer.sh start
 
-## zookeeper的api使用
+## 四、zookeeper的api使用
 
 #### 1)原生api
 ````
