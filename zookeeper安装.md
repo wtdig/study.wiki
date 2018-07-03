@@ -91,3 +91,71 @@ server.2=192.168.2.53:2888:3888
 3、启动zookeeper(一台台启动)
 
 ./zkServer.sh start
+
+## zookeeper的api使用
+
+#### 1)原生api
+````
+package com.wtdig;
+
+import org.apache.zookeeper.*;
+
+import java.util.concurrent.CountDownLatch;
+
+/**
+ * @author wb-wt261136
+ * @version 2018/7/3. 14:37
+ */
+public class ZookeeperDemo {
+    private static final String CONNECT_STRING = "45.78.9.159:12181";
+    private static final int SESSION_TIMEOUT = 3000;
+    static final CountDownLatch connectedSemaphore = new CountDownLatch(1);
+
+    public static void main(String[] args) throws Exception {
+        ZooKeeper zk = new ZooKeeper(CONNECT_STRING, SESSION_TIMEOUT, new Watcher() {
+
+            public void process(WatchedEvent watchedEvent) {
+                if (watchedEvent.getState().equals(Event.KeeperState.SyncConnected)) {
+                    if (watchedEvent.getType().equals(Event.EventType.None)) {
+                        connectedSemaphore.countDown();
+                        System.out.println("zk开始");
+                    }
+                }
+            }
+        });
+
+        //进行阻塞
+        connectedSemaphore.await();
+
+        System.out.println("..");
+        //创建父节点
+        //zk.create("/testRoot", "testRoot".getBytes(), ZooDefs.Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
+
+        //创建子节点，使用EPHEMERAL，主程序执行完成后该节点被删除，只在本次会话内有效，可以用作分布式锁。
+        //zk.create("/testRoot/children", "children data".getBytes(), ZooDefs.Ids.OPEN_ACL_UNSAFE, CreateMode.EPHEMERAL);
+
+        //获取节点信息
+//		byte[] data = zk.getData("/testRoot", false, null);
+//		System.out.println(new String(data));
+//    	System.out.println(zk.getChildren("/testRoot", false));
+
+        //修改节点的值，-1表示跳过版本检查，其他正数表示如果传入的版本号与当前版本号不一致，则修改不成功，删除是同样的道理。
+//		zk.setData("/testRoot", "modify data root".getBytes(), -1);
+//		byte[] data = zk.getData("/testRoot", false, null);
+//		System.out.println(new String(data));
+
+        //判断节点是否存在
+//		System.out.println(zk.exists("/testRoot/children", false));
+        //删除节点
+//		zk.delete("/testRoot/children", -1);
+//		System.out.println(zk.exists("/testRoot/children", false));
+
+        zk.close();
+    }
+}
+
+````
+
+#### 2）zkClient的api
+
+#### 3) cuator框架api
