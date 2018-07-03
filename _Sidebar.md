@@ -161,6 +161,10 @@
 
    > 1) [mycat实现读写分离](https://github.com/wtdig/study/wiki/mycat%E7%9A%84%E4%BD%BF%E7%94%A8)
 
+   ### 19、分布式锁
+
+   > 1) [分布式锁的常用实现](https://github.com/wtdig/study/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E9%94%81%E7%9A%84%E5%B8%B8%E8%A7%81%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F)
+
 
 ## 三、数据库使用
 
