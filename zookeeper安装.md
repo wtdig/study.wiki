@@ -2,6 +2,8 @@
 
 ## 一、zookeeper的简介
 
+[原理介绍](https://www.jianshu.com/p/eec133595c68)
+
 [参考资料](https://www.cnblogs.com/felixzh/p/5869212.html)
 
 #### 1、zookeeper的特性：
