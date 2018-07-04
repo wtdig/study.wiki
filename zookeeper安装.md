@@ -172,4 +172,170 @@ public class ZookeeperDemo {
 
 #### 2）zkClient的api
 
+pom文件
+````
+<!-- https://mvnrepository.com/artifact/com.github.sgroschupf/zkclient -->
+        <dependency>
+            <groupId>com.github.sgroschupf</groupId>
+            <artifactId>zkclient</artifactId>
+            <version>0.1</version>
+        </dependency>
+````
+
+java代码
+````
+package com.wtdig;
+
+import org.I0Itec.zkclient.ZkClient;
+import org.I0Itec.zkclient.serialize.SerializableSerializer;
+import org.apache.zookeeper.CreateMode;
+import org.apache.zookeeper.data.Stat;
+
+/**
+ * zookeeper的客户端api
+ *
+ * @author wb-wt261136
+ * @version 2018/7/4. 10:07
+ */
+public class ZookeeperClientDemo {
+
+
+    public static void main(String[] args) {
+        String path = "45.78.9.159:12181";
+        ZkClient zkClient = new ZkClient(path, 10000, 10000, new SerializableSerializer());
+        System.out.println("zookeeper已经连接");
+        User user = new User();
+        user.setName("wt11");
+        user.setCity("city111");
+
+        // 创建节点
+        String message = zkClient.create("/testUserNode5", user, CreateMode.PERSISTENT);
+        zkClient.createPersistent("/testUserNode4", "1111122222");
+        System.out.println(message);
+
+        System.out.println(">>>>>>>>>>>>>>>>>>>");
+
+        //读取节点数据
+        Stat stat = new Stat();
+        //User o = zkClient.readData("/testUserNode", stat);
+        User o1 = zkClient.readData("/testUserNode/test");
+        System.out.println(o1);
+        System.out.println(stat);
+
+
+        System.out.println(">>>>>>>>>>>>>>>>>>>");
+
+        //判断节点是否存在
+        boolean exists = zkClient.exists("/testUserNode");
+        System.out.println(exists);
+
+        //删除节点
+        //删除单个节点
+        boolean delete = zkClient.delete("/testUserNode");
+        //删除含有子节点的节点
+        boolean b = zkClient.deleteRecursive("/test");
+        System.out.println(delete);
+        System.out.println(b);
+        System.out.println(">>>>>>>>>>>>>>>>>>>");
+        //更新节点数据
+        User user1 = new User();
+        user.setName("wt1111");
+        user.setCity("city1111");
+        zkClient.writeData("/testUserNode/test", user1);
+        User o2 = zkClient.readData("/testUserNode/test");
+        System.out.println(o2.getCity());
+        zkClient.writeData("/testUserNode3", "www1112223333");
+        zkClient.close();
+
+
+    }
+}
+
+
+
+package com.wtdig;
+
+import org.I0Itec.zkclient.IZkChildListener;
+import org.I0Itec.zkclient.ZkClient;
+import org.I0Itec.zkclient.serialize.SerializableSerializer;
+
+import java.util.List;
+
+/**
+ * 订阅节点的信息改变（创建节点，删除节点，添加子节点）
+ */
+public class SubscribeChildChanges {
+    private static class ZKChildListener implements IZkChildListener {
+        /** 
+         * handleChildChange： 用来处理服务器端发送过来的通知 
+         * parentPath：对应的父节点的路径 
+         * currentChilds：子节点的相对路径 
+         */  
+        public void handleChildChange(String parentPath, List<String> currentChilds) throws Exception {
+            System.out.println("节点变动了");
+            System.out.println(parentPath);  
+            System.out.println(currentChilds.toString());  
+              
+        }  
+          
+    }  
+      
+    public static void main(String[] args) throws InterruptedException {  
+        //zk集群的地址  
+        String ZKServers = "45.78.9.159:12181";
+        ZkClient zkClient = new ZkClient(ZKServers,10000,10000,new SerializableSerializer());
+        System.out.println("conneted ok!");  
+        /** 
+         * "/testUserNode" 监听的节点，可以是现在存在的也可以是不存在的 
+         */  
+        zkClient.subscribeChildChanges("/testUserNode3", new ZKChildListener());  
+        Thread.sleep(Integer.MAX_VALUE);  
+    }  
+}  
+
+
+package com.wtdig;
+
+import org.I0Itec.zkclient.IZkDataListener;
+import org.I0Itec.zkclient.ZkClient;
+import org.I0Itec.zkclient.serialize.SerializableSerializer;
+
+/**
+ * 订阅节点的数据内容的变化
+ */
+public class SubscribeDataChanges {
+    private static class ZKDataListener implements IZkDataListener {
+
+        public void handleDataChange(String dataPath, Object data) throws Exception {
+            System.out.println("节点数据变动了");
+            System.out.println(dataPath + ":" + data.toString());
+        }
+
+        public void handleDataDeleted(String dataPath) throws Exception {
+            System.out.println("节点数据移除了");
+            System.out.println(dataPath);
+
+        }
+
+
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        //zk集群的地址  
+        String ZKServers = "45.78.9.159:12181";
+        ZkClient zkClient = new ZkClient(ZKServers, 10000, 10000, new SerializableSerializer());
+        System.out.println("conneted ok!");
+
+        zkClient.subscribeDataChanges("/testUserNode4", new ZKDataListener());
+        Thread.sleep(Integer.MAX_VALUE);
+
+    }
+}  
+````
+
 #### 3) cuator框架api
+
+## 五、zookeeper查看工具：
+
+#### 1、Zookeeper数据查看工具ZooInspector
+[参考文件](https://blog.csdn.net/liubowin/article/details/77966868?locationNum=6&fps=1)
