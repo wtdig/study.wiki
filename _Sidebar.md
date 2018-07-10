@@ -136,6 +136,8 @@
 
    > 1) [简单定时器](https://github.com/wtdig/study/wiki/daily-20170612-%E7%AE%80%E5%8D%95%E5%AE%9A%E6%97%B6%E5%99%A8)
 
+   > 2) [spring task任务调度](https://github.com/wtdig/study/wiki/spring-task%E4%BB%BB%E5%8A%A1%E8%B0%83%E5%BA%A6)
+
    ### 11、测试框架
 
    > 1) [spring mock](https://github.com/wtdig/study/wiki/spring-mock%E6%B5%8B%E8%AF%95)
