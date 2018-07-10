@@ -43,3 +43,445 @@
 <p>1、确定目标对象</p>
 <p>2、配置通知方法</p>
 <p>3、配置切面:切入点的规则,引入通知</p>
+
+<hr/>
+
+## 代码实例
+
+##### 1、springAop
+
+1)、pom文件
+````
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>cn.wt.springaop</groupId>
+    <artifactId>springaop</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context</artifactId>
+            <version>4.0.2.RELEASE</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-beans</artifactId>
+            <version>4.0.2.RELEASE</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-aspects</artifactId>
+            <version>4.0.2.RELEASE</version>
+        </dependency>
+        <dependency>
+            <groupId>org.aspectj</groupId>
+            <artifactId>aspectjweaver</artifactId>
+            <version>1.7.4</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-test</artifactId>
+            <version>3.2.7.RELEASE</version>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.5.1</version>
+                <configuration>
+                    <source>1.8</source>
+                    <target>1.8</target>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+````
+
+2)、配置文件applicationContext.xml
+````
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:context="http://www.springframework.org/schema/context"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:aop="http://www.springframework.org/schema/aop"
+    xmlns:tx="http://www.springframework.org/schema/tx" xmlns:p="http://www.springframework.org/schema/p"
+    xmlns:util="http://www.springframework.org/schema/util" xmlns:jdbc="http://www.springframework.org/schema/jdbc"
+    xmlns:cache="http://www.springframework.org/schema/cache"
+    xsi:schemaLocation="  
+    http://www.springframework.org/schema/context  
+    http://www.springframework.org/schema/context/spring-context.xsd  
+    http://www.springframework.org/schema/beans  
+    http://www.springframework.org/schema/beans/spring-beans.xsd  
+    http://www.springframework.org/schema/tx  
+    http://www.springframework.org/schema/tx/spring-tx.xsd  
+    http://www.springframework.org/schema/jdbc  
+    http://www.springframework.org/schema/jdbc/spring-jdbc-3.1.xsd  
+    http://www.springframework.org/schema/cache  
+    http://www.springframework.org/schema/cache/spring-cache-3.1.xsd  
+    http://www.springframework.org/schema/aop  
+    http://www.springframework.org/schema/aop/spring-aop.xsd  
+    http://www.springframework.org/schema/util  
+    http://www.springframework.org/schema/util/spring-util.xsd">
+
+    <!-- 目标对象 -->
+    <bean id="consumerService" class="cn.wt.spring.aop.service.impl.ConsumerServiceImpl"/>
+    <bean id="productService" class="cn.wt.spring.aop.cglib.service.ProductService"/>
+    <!-- 通知类 -->
+    <bean id="myAdvice" class="cn.wt.spring.aop.advice.MyAdvice" />
+    <!-- 配置切面 -->
+    <aop:config>
+        <aop:pointcut expression="bean(*Service)" id="mypointcut" />
+        <aop:advisor advice-ref="myAdvice" pointcut-ref="mypointcut" />
+    </aop:config>
+</beans>
+````
+
+3)、代码
+````
+package cn.wt.spring.aop.advice;
+
+import java.lang.reflect.Method;
+
+import org.aopalliance.intercept.MethodInvocation;
+import org.aopalliance.intercept.MethodInterceptor;
+import org.springframework.aop.MethodBeforeAdvice;
+
+/**
+ * @author wb-wt261136
+ * @version 2017年8月15日 下午3:59:50
+ */
+public class MyAdvice implements MethodInterceptor {
+
+//    @Override
+//    public void before(Method arg0, Object[] arg1, Object arg2) throws Throwable {
+//        String name = arg0.getName();
+//        System.out.println("前置方法增强了！" + name);
+//    }
+
+    @Override
+    public Object invoke(MethodInvocation invocation) throws Throwable {
+        System.out.println("前置增强！");
+        Object proceed = invocation.proceed();
+        System.out.println("后置增强了");
+        return proceed;
+    }
+
+}
+
+
+package cn.wt.spring.aop.cglib.service;
+
+/**
+ * @author wb-wt261136
+ * @version 2017年8月15日 下午3:57:11
+ */
+public class ProductService {
+
+    public void buy() {
+        System.out.println("生成者购买了商品！");
+    }
+
+    public double cost(double money) {
+        System.out.println("生产者花费了：" + money + "钱！");
+        return money;
+    }
+}
+
+package cn.wt.spring.aop.service;
+
+/**
+ * @author wb-wt261136
+ * @version 2017年8月15日 下午3:51:49
+ */
+public interface ConsumerService {
+
+    public void buy();
+
+    public double cost(double money);
+}
+
+package cn.wt.spring.aop.service.impl;
+
+import cn.wt.spring.aop.service.ConsumerService;
+
+/**
+ * @author wb-wt261136
+ * @version 2017年8月15日 下午3:53:19
+ */
+public class ConsumerServiceImpl implements ConsumerService {
+
+    @Override
+    public void buy() {
+        System.out.println("消费者购买了商品!");
+    }
+
+    @Override
+    public double cost(double money) {
+        System.out.println("消费者花费了：" + money + "钱！");
+        return money;
+    }
+
+}
+
+package cn.wt.spring.aop.test;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.junit.Test;
+import org.springframework.test.context.ContextConfiguration;
+import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
+import org.junit.runner.RunWith;
+import cn.wt.spring.aop.cglib.service.ProductService;
+import cn.wt.spring.aop.service.ConsumerService;
+
+/**
+ * @author wb-wt261136
+ * @version 2017年8月15日 下午4:07:41
+ */
+@RunWith(SpringJUnit4ClassRunner.class)
+@ContextConfiguration(locations = "classpath:applicationContext.xml")
+public class SpringAopTest {
+
+    @Autowired
+    private ConsumerService consumerService;
+    @Autowired
+    private ProductService  productService;
+
+    @Test
+    public void aopTest() {
+
+        consumerService.buy();
+        consumerService.cost(100);
+
+        productService.buy();
+        productService.cost(100);
+    }
+}
+
+````
+
+##### 2、springAopAspectj
+
+1)、pom文件
+````
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>cn.wt.springaop</groupId>
+    <artifactId>springaopaspectj</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-core</artifactId>
+            <version>3.2.12.RELEASE</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context</artifactId>
+            <version>3.2.12.RELEASE</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-beans</artifactId>
+            <version>3.2.12.RELEASE</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-expression</artifactId>
+            <version>3.2.12.RELEASE</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-aop</artifactId>
+            <version>3.2.12.RELEASE</version>
+        </dependency>
+        <dependency>
+            <groupId>aopalliance</groupId>
+            <artifactId>aopalliance</artifactId>
+            <version>1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-aspects</artifactId>
+            <version>3.2.12.RELEASE</version>
+        </dependency>
+        <dependency>
+            <groupId>org.aspectj</groupId>
+            <artifactId>aspectjweaver</artifactId>
+            <version>1.6.8</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-test</artifactId>
+            <version>3.2.7.RELEASE</version>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.5.1</version>
+                <configuration>
+                    <source>1.8</source>
+                    <target>1.8</target>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+````
+
+2)、配置文件applicationContext.xml
+````
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:context="http://www.springframework.org/schema/context"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:aop="http://www.springframework.org/schema/aop"
+    xmlns:tx="http://www.springframework.org/schema/tx" xmlns:p="http://www.springframework.org/schema/p"
+    xmlns:util="http://www.springframework.org/schema/util" xmlns:jdbc="http://www.springframework.org/schema/jdbc"
+    xmlns:cache="http://www.springframework.org/schema/cache"
+    xsi:schemaLocation="  
+    http://www.springframework.org/schema/context  
+    http://www.springframework.org/schema/context/spring-context.xsd  
+    http://www.springframework.org/schema/beans  
+    http://www.springframework.org/schema/beans/spring-beans.xsd  
+    http://www.springframework.org/schema/tx  
+    http://www.springframework.org/schema/tx/spring-tx.xsd  
+    http://www.springframework.org/schema/jdbc  
+    http://www.springframework.org/schema/jdbc/spring-jdbc-3.1.xsd  
+    http://www.springframework.org/schema/cache  
+    http://www.springframework.org/schema/cache/spring-cache-3.1.xsd  
+    http://www.springframework.org/schema/aop  
+    http://www.springframework.org/schema/aop/spring-aop.xsd  
+    http://www.springframework.org/schema/util  
+    http://www.springframework.org/schema/util/spring-util.xsd">
+
+    <!-- 目标对象 -->
+    <bean id="consumerService" class="cn.wt.spring.aop.service.impl.ConsumerServiceImpl" />
+    <bean id="productService" class="cn.wt.spring.aop.cglib.service.ProductService" />
+    <!-- 通知类 -->
+    <bean id="myAdvice" class="cn.wt.spring.aop.advice.MyAdvice" />
+    <!-- 配置切面 -->
+    <!-- <aop:config> <aop:pointcut expression="bean(*Service)" id="mypointcut" 
+        /> <aop:advisor advice-ref="myAdvice" pointcut-ref="mypointcut" /> </aop:config> -->
+
+    <aop:config>
+        <aop:pointcut expression="bean(*Service)" id="mycut" />
+        <aop:aspect ref="myAdvice">
+            <aop:before method="before" pointcut-ref="mycut" />
+        </aop:aspect>
+    </aop:config>
+</beans>
+````
+
+3)、代码
+````
+package cn.wt.spring.aop.advice;
+
+/**
+ * @author wb-wt261136
+ * @version 2017年8月15日 下午3:59:50
+ */
+public class MyAdvice {
+
+    public void before() {
+        System.out.println("前置通知加强");
+    }
+}
+
+package cn.wt.spring.aop.cglib.service;
+
+/**
+ * @author wb-wt261136
+ * @version 2017年8月15日 下午3:57:11
+ */
+public class ProductService {
+
+    public void buy() {
+        System.out.println("生成者购买了商品！");
+    }
+
+    public double cost(double money) {
+        System.out.println("生产者花费了：" + money + "钱！");
+        return money;
+    }
+}
+
+
+package cn.wt.spring.aop.service;
+
+/**
+ * @author wb-wt261136
+ * @version 2017年8月15日 下午3:51:49
+ */
+public interface ConsumerService {
+
+    public void buy();
+
+    public double cost(double money);
+}
+
+package cn.wt.spring.aop.service.impl;
+
+import cn.wt.spring.aop.service.ConsumerService;
+
+/**
+ * @author wb-wt261136
+ * @version 2017年8月15日 下午3:53:19
+ */
+public class ConsumerServiceImpl implements ConsumerService {
+
+    @Override
+    public void buy() {
+        System.out.println("消费者购买了商品!");
+    }
+
+    @Override
+    public double cost(double money) {
+        System.out.println("消费者花费了：" + money + "钱！");
+        return money;
+    }
+
+}
+
+package cn.wt.spring.aop.test;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.junit.Test;
+import org.springframework.test.context.ContextConfiguration;
+import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
+import org.junit.runner.RunWith;
+import cn.wt.spring.aop.cglib.service.ProductService;
+import cn.wt.spring.aop.service.ConsumerService;
+
+/**
+ * @author wb-wt261136
+ * @version 2017年8月15日 下午4:07:41
+ */
+@RunWith(SpringJUnit4ClassRunner.class)
+@ContextConfiguration(locations = "classpath:applicationContext.xml")
+public class SpringAopTest {
+
+    @Autowired
+    private ConsumerService consumerService;
+    @Autowired
+    private ProductService  productService;
+
+    @Test
+    public void aopTest() {
+
+        consumerService.buy();
+        consumerService.cost(100);
+
+        productService.buy();
+        productService.cost(100);
+    }
+}
+
+````
