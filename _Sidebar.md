@@ -65,6 +65,9 @@
    > 7) [多线程之线程暂停](https://github.com/wtdig/study/wiki/daily-2017-713-TimeUnit%E7%BA%BF%E7%A8%8B%E6%9A%82%E5%81%9C)
 
    > 8) [高性能并发框架disruptor](https://github.com/wtdig/study/wiki/%E9%AB%98%E6%80%A7%E8%83%BD%E5%B9%B6%E5%8F%91%E6%A1%86%E6%9E%B6disruptor)
+
+   > 9) [动态代理](https://github.com/wtdig/study/wiki/%E5%8A%A8%E6%80%81%E4%BB%A3%E7%90%86)
+
    ### 2、web开发
 
    > 1) [cookie session](https://github.com/wtdig/study/wiki/daily-2017-5-26-cookie-session)
