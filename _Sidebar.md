@@ -68,6 +68,8 @@
 
    > 9) [动态代理](https://github.com/wtdig/study/wiki/%E5%8A%A8%E6%80%81%E4%BB%A3%E7%90%86)
 
+   > 10) [集合的源码分析](https://github.com/wtdig/study/wiki/%E9%9B%86%E5%90%88%E7%9A%84%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90)
+
    ### 2、web开发
 
    > 1) [cookie session](https://github.com/wtdig/study/wiki/daily-2017-5-26-cookie-session)
