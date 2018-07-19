@@ -168,7 +168,7 @@
 
    > 1) [mycat实现读写分离](https://github.com/wtdig/study/wiki/mycat%E7%9A%84%E4%BD%BF%E7%94%A8)
 
-   ### 18、sharding-jdbc分库分表的使用
+   ### 18、sharding-jdbc分库分表
 
    > 1) [sharding-jdbc](https://github.com/wtdig/study/wiki/sharding-jdbc-%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8)
 
