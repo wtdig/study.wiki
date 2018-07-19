@@ -168,7 +168,11 @@
 
    > 1) [mycat实现读写分离](https://github.com/wtdig/study/wiki/mycat%E7%9A%84%E4%BD%BF%E7%94%A8)
 
-   ### 18、分布式锁
+   ### 18、sharding-jdbc分库分表的使用
+
+   > 1) [sharding-jdbc](https://github.com/wtdig/study/wiki/sharding-jdbc-%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8)
+
+   ### 19、分布式锁
 
    > 1) [分布式锁的常见实现方式](https://github.com/wtdig/study/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E9%94%81%E7%9A%84%E5%B8%B8%E8%A7%81%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F)
 
