@@ -178,6 +178,10 @@
 
    > 1) [分布式锁的常见实现方式](https://github.com/wtdig/study/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E9%94%81%E7%9A%84%E5%B8%B8%E8%A7%81%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F)
 
+   ### 20、配置文件统一管理
+
+   > 1) [文件配置统一管理](https://github.com/wtdig/study/wiki/%E7%AE%A1%E7%90%86%E6%8C%81%E4%B9%85%E9%85%8D%E7%BD%AE%E5%8C%96%E6%96%B9%E6%A1%88)
+
 
 ## 三、数据库使用
 
