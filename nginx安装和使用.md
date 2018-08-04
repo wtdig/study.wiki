@@ -64,6 +64,25 @@ nginx: [emerg] still could not bind()
 解决: 把占用80端口的软件或服务关闭即可.
 ````
 
+安装错误：
+
+安装nginx，执行make时，提示
+make: *** 没有规则可以创建“default”需要的目标“build”。 停止。
+认真看./configure结果
+
+如果错误为：pcre not found，安装需要安装pcre
+
+yum install pcre*
+
+如果错误为：the HTTP gzip module requires the zlib library.
+You can either disable the module by using –without-http_gzip_module
+option, or install the zlib library into the system, or build the zlib library
+statically from the source with nginx by using –with-zlib=<path> option.
+
+则需要安装“zlib-devel”即可。
+
+yum install -y zlib-devel
+
 ## 二、nginx信号量的使用
 
 查看进程号  ps aux|grep nginx
