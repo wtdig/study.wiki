@@ -231,3 +231,35 @@ Unsafe permissions found for script '/etc/keepalived/nginx_check.sh'.
 
 出现这种问题，就是脚本文件的格式有问题，采用上面的解决办法
 
+## 试用
+
+待测试的脚本
+````
+#!/bin/bash
+
+COUNT=$(ps -C nginx --no-header |wc -l)
+
+echo $COUNT
+
+#判断Nginx 是否都挂掉了
+if [ $COUNT -eq 0 ]
+then
+        #如果挂掉了，就启动nginx
+        /usr/local/nginx/sbin/nginx
+        echo "重启nginx"
+
+        #等5秒钟后，再次查看是否 启动成功
+        sleep 5
+
+        #如果nginx没有启动起来，就直接干掉keepalived
+        COUNT=$(ps -C nginx --no-header |wc -l)
+        if [ $COUNT -eq 0 ]
+        then
+                echo "干掉keepalived"
+                #如果killall命令不能使用，就需要安装psmisc工具了
+                #yum install -y psmisc
+                killall keepalived
+        fi
+fi
+````
+
