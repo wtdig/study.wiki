@@ -184,7 +184,7 @@
 
    ### 21、高可用
 
-   > 1) [keepalived高可用]（https://github.com/wtdig/study/wiki/keppalived%E9%AB%98%E5%8F%AF%E7%94%A8）
+   > 1) [keepalived高可用](https://github.com/wtdig/study/wiki/keppalived%E9%AB%98%E5%8F%AF%E7%94%A8)
 
 
 ## 三、数据库使用
