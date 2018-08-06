@@ -84,7 +84,6 @@ vrrp_instance VI_1 {
     mcast_src_ip 192.168.2.50
     priority 100
     advert_int 1
-    nopreempt
     authentication {
         auth_type PASS
         auth_pass wtroot
@@ -181,8 +180,9 @@ A=`ps -C nginx --no-header |wc -l`
 if [ $A -eq 0 ];then
 /usr/wt/nginx/sbin/nginx
 sleep 2
-if [ `ps -C nginx --no-header |wc -l` -eq 0 ];then
-service keepalived stop
+B=`ps -C nginx --no-header |wc -l`
+if [ $B -eq 0 ];then
+killall keepalived
 fi
 fi
 
@@ -195,8 +195,9 @@ A=`ps -C nginx --no-header |wc -l`  #查看nginx的进程数
 if [ $A -eq 0 ];then                #如果等于0，启动nginx,nginx的启动目录/usr/wt/nginx/sbin/nginx
 /usr/wt/nginx/sbin/nginx
 sleep 2                             #睡眠2s
-if [ `ps -C nginx --no-header |wc -l` -eq 0 ];then  #nginx如果还是没有启动成功，将keepalived程序关闭
-service keepalived stop
+B=`ps -C nginx --no-header |wc -l`
+if [ $B -eq 0 ];then  #nginx如果还是没有启动成功，将keepalived程序关闭
+killall keepalived
 fi
 fi
 
@@ -231,35 +232,6 @@ Unsafe permissions found for script '/etc/keepalived/nginx_check.sh'.
 
 出现这种问题，就是脚本文件的格式有问题，采用上面的解决办法
 
-## 试用
+4)可以将2个节点都设置为BACKUP，然后都加上nopreempt（不抢占），只依靠谁的优先级高，就使用谁的
 
-待测试的脚本
-````
-#!/bin/bash
-
-COUNT=$(ps -C nginx --no-header |wc -l)
-
-echo $COUNT
-
-#判断Nginx 是否都挂掉了
-if [ $COUNT -eq 0 ]
-then
-        #如果挂掉了，就启动nginx
-        /usr/local/nginx/sbin/nginx
-        echo "重启nginx"
-
-        #等5秒钟后，再次查看是否 启动成功
-        sleep 5
-
-        #如果nginx没有启动起来，就直接干掉keepalived
-        COUNT=$(ps -C nginx --no-header |wc -l)
-        if [ $COUNT -eq 0 ]
-        then
-                echo "干掉keepalived"
-                #如果killall命令不能使用，就需要安装psmisc工具了
-                #yum install -y psmisc
-                killall keepalived
-        fi
-fi
-````
-
+5）如果发现，nginx服务挂掉，节点不能切换，可以排除下ps -ef |grep keepalived 是否真的已经杀死了，如果没有杀死，可以将sleep的时间设置的小一点
