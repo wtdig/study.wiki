@@ -182,6 +182,10 @@
 
    > 1) [文件配置统一管理](https://github.com/wtdig/study/wiki/%E7%AE%A1%E7%90%86%E6%8C%81%E4%B9%85%E9%85%8D%E7%BD%AE%E5%8C%96%E6%96%B9%E6%A1%88)
 
+   ### 21、高可用
+
+   > 1) [keepalived高可用]（https://github.com/wtdig/study/wiki/keppalived%E9%AB%98%E5%8F%AF%E7%94%A8）
+
 
 ## 三、数据库使用
 
