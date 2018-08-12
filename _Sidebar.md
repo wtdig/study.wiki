@@ -186,6 +186,10 @@
 
    > 1) [keepalived高可用](https://github.com/wtdig/study/wiki/keppalived%E9%AB%98%E5%8F%AF%E7%94%A8)
 
+   ### 22、分布式文件系统
+
+   > 1) [分布式文件系统dnfs](https://github.com/wtdig/study/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9FDNFS)
+
 
 ## 三、数据库使用
 
