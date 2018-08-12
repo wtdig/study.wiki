@@ -13,6 +13,7 @@ FastDFS架构包括 Tracker server和Storage server。客户端请求Tracker ser
 	Storage server作用是文件存储，客户端上传的文件最终存储在Storage服务器上，Storage server没有实现自己的文件系统而是利用操作系统 的文件系统来管理文件。可以将storage称为存储服务器。
 
 #### 1）Tracker 集群
+
 	FastDFS集群中的Tracker server可以有多台，Tracker server之间是相互平等关系同时提供服务，Tracker server不存在单点故障。客户端请求Tracker server采用轮询方式，如果请求的tracker无法提供服务则换另一个tracker。
 
 #### 2）Storage集群
@@ -21,6 +22,7 @@ FastDFS架构包括 Tracker server和Storage server。客户端请求Tracker ser
 	采用分组存储方式的好处是灵活、可控性较强。比如上传文件时，可以由客户端直接指定上传到的组也可以由tracker进行调度选择。一个分组的存储服务器访问压力较大时，可以在该组增加存储服务器来扩充服务能力（纵向扩容）。当系统容量不足时，可以增加组来扩充存储容量（横向扩容）。
 
 #### 3）Storage状态收集
+
 	Storage server会连接集群中所有的Tracker server，定时向他们报告自己的状态，包括磁盘剩余空间、文件同步状况、文件上传下载次数等统计信息。
 
 #### 4)文件上传下载
@@ -41,6 +43,7 @@ group1/M00/00/00/wKgCM1twIXmAJAp1AA0HY2sWCxI.tar.gz
 数据两级目录：storage服务器在每个虚拟磁盘路径下创建的两级目录，用于存储数据文件。
 
 文件名：与文件上传时不同。是由存储服务器根据特定信息生成，文件名包含：源存储服务器IP地址、文件创建时间戳、文件大小、随机数和文件拓展名等信息。
+
 ````
 
 #### 4-2)文件下载过程：
@@ -51,6 +54,7 @@ tracker根据请求的文件路径即文件ID 来快速定义文件。
 
 1.通过组名tracker能够很快的定位到客户端需要访问的存储服务器组是group1，并选择合适的存储服务器提供客户端访问。  
 2.存储服务器根据“文件存储虚拟磁盘路径”和“数据文件两级目录”可以很快定位到文件所在目录，并根据文件名找到客户端需要访问的文件。
+
 ```
 
 ##### 5)服务的使用
@@ -67,6 +71,7 @@ Tracker Server
 	tracker上的两个nginx可以采用主备方式实现高可用。nginx高可用参数nginx文档。 
 Storage Server
 	每台storage上也部署nginx，storage上的nginx与tracker上的nginx有区别，storage上的nginx需要安装FastDSF-nginx模块，此模块的作用是使用FastDFS和nginx进行整合，nginx对外提供http文件下载接口，注意：nginx只提供文件下载接口不提供上传接口。文件上传仍然通过java client API进行。
+
 ````
 
 ### 二、系统环境搭建
@@ -89,6 +94,7 @@ libfastcommon-master.zip   fastdfs依赖的公共包
 FastDFS_v5.05.tar.gz       fastdfs包
 
 fastdfs-nginx-module_v1.16.tar.gz  nginx与fastdfs的整合包（使用http下载文件，例如使用http://192.168.2.51:8888/group1/M00/00/00/wKgCM1twIXmAJAp1AA0HY2sWCxI.tar.gz就可以下载文件）
+
 ````
 
 #### 2）解压安装
@@ -195,6 +201,7 @@ base_path=/fastdfs/tracker
 ed、linux、tomcat等等）
 命令：vim /etc/rc.d/rc.local
 加入配置：/etc/init.d/fdfs_trackerd start
+
 ````
 
 ##### 3-2）配置存储结点storage(192.168.2.51节点)
@@ -228,6 +235,7 @@ store_path0 存储数据的位置；tracker_server跟踪服务器的ip地址；h
 如keepalived、linux、tomcat等等）
 命令：vim /etc/rc.d/rc.local
 加入配置：/etc/init.d/fdfs_storaged start
+
 ````
 
 #### 以上单机版dnfs单机版搭建完成
