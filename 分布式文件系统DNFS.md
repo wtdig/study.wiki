@@ -26,6 +26,7 @@ FastDFS架构包括 Tracker server和Storage server。客户端请求Tracker ser
 #### 4)文件上传下载
 
 #### 4-2)文件上传
+
 ````
 客户端上传文件后存储服务器将文件ID返回给客户端，此文件ID用于以后访问该文件的索引信息。文件索引信息包括：组名，虚拟磁盘路径，数据两级目录，文件名。
 
@@ -43,6 +44,7 @@ group1/M00/00/00/wKgCM1twIXmAJAp1AA0HY2sWCxI.tar.gz
 ````
 
 #### 4-2)文件下载过程：
+
 ````
 tracker根据请求的文件路径即文件ID 来快速定义文件。
 比如请求下边的文件：
@@ -101,7 +103,8 @@ fastdfs-nginx-module_v1.16.tar.gz  nginx与fastdfs的整合包（使用http下�
 
 解压到指定目录：unzip libfastcommon-master.zip -d /usr/wt/fast/
 
-安装：
+安装libfastcommon-master：
+
 cd /usr/wt/fast/libfastcommon-master/
 
 ./make.sh
@@ -119,5 +122,114 @@ ln -s /usr/lib64/libfastcommon.so /usr/local/lib/libfastcommon.so
 
 ln -s /usr/lib64/libfastcommon.so /usr/lib/libfastcommon.so
 
+ln -s /usr/lib64/libfdfsclient.so /usr/local/lib/libfdfsclient.so
+
+ln -s /usr/lib64/libfdfsclient.so /usr/lib/libfdfsclient.so
+
+安装FastDFS：
+
+chmod 777 FastDFS_v5.05.tar.gz 
+
+tar -zxvf FastDFS_v5.05.tar.gz -C /usr/wt/fast/
+
+cd /usr/wt/fast/FastDFS/
+
+./make.sh 
+
+./make.sh install
+
+采用默认安装方式脚本文件说明：
+1、服务脚本在：
+/etc/init.d/fdfs_storaged
+/etc/init.d/fdfs_trackerd
+
+2、配置文件在：
+/etc/fdfs/client.conf.sample
+/etc/fdfs/storage.conf.sample
+/etc/fdfs/tracker.conf.sample
+
+3、dnfs的指令位置：
+命令行工具在/usr/bin/目录下Fdfs_*的一些列执行脚本
+
+因为FastDFS服务脚本设置的bin目录为/usr/local/bin/下,但是实际我们安装在了/u
+sr/bin/下面。所以我们需要修改FastDFS配置文件中的路径，也就是需要修改俩
+个配置文件：
+命令：vim /etc/init.d/fdfs_storaged
+进行全局替换命令：%s+/usr/local/bin+/usr/bin
+命令：vim /etc/init.d/fdfs_trackerd
+进行全局替换命令：%s+/usr/local/bin+/usr/bin
+
+vim /etc/init.d/fdfs_storaged
+然后输入：，在冒号后面输入%s+/usr/local/bin+/usr/bin；提示有7处改变，然后保存，退出 wq
+
 ````
 
+### 注意：以上2台服务器都需要（192.168.2.50、192.168.2.51）
+
+#### 3）配置文件
+
+##### 3-1）配置跟踪器tracker（192.168.2.50节点）
+
+````
+/etc/fdfs/目录配置跟踪器文件（注意是192.168.2.50节点），把tracker.conf.samp
+le文件进行cope一份：去修改tracker.conf文件
+
+cp tracker.conf.samp tracker.conf
+
+vim tracker.conf
+
+修改：
+base_path=/fastdfs/tracker
+
+修改为自己的路径地址：/fastdfs/tracker，此路径为我们在根路径下新建的，如果没有，请新建
+
+启动tracker服务测试：
+
+启动tracker命令：/etc/init.d/fdfs_trackerd start
+查看进程命令：ps -el | grep fdfs
+停止tracker命令：/etc/init.d/fdfs_trackerd stop
+
+启动之后，/fastdfs/tracker自动新建一个data和logs 2个文件夹
+
+可以设置开机启动跟踪器：（一般生产环境需要开机启动一些服务，如keepaliv
+ed、linux、tomcat等等）
+命令：vim /etc/rc.d/rc.local
+加入配置：/etc/init.d/fdfs_trackerd start
+````
+
+##### 3-2）配置存储结点storage(192.168.2.51节点)
+
+````
+1、进入文件目录：cd /etc/fdfs/，进行copy storage文件一份
+命令：cd /etc/fdfs/ 
+命令：cp storage.conf.sample storage.conf
+2、修改storage.conf文件
+命令：vim /etc/fdfs/storage.conf
+修改内容：
+base_path=/fastdfs/storage
+store_path0=/fastdfs/storage
+tracker_server=192.168.2.50:22122
+http.server_port=8888
+3、创建存储目录：mkdir -p /fastdfs/storage
+
+store_path0 存储数据的位置；tracker_server跟踪服务器的ip地址；http.server_port采用http下载的端口，与nginx的监听端口一致
+
+
+启动storage服务测试
+
+启动：
+/etc/init.d/fdfs_storaged start 
+关闭：
+/etc/init.d/fdfs_storaged stop
+
+(初次启动成功后会在/fastdbf/storage/ 目录下创建 data、logs俩个目录)
+
+同理，也可以设置开机启动存储器：（一般生产环境需要开机启动一些服务，
+如keepalived、linux、tomcat等等）
+命令：vim /etc/rc.d/rc.local
+加入配置：/etc/init.d/fdfs_storaged start
+````
+
+#### 以上单机版dnfs单机版搭建完成
+
+#### 4）服务上次测试
