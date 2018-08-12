@@ -240,4 +240,112 @@ store_path0 存储数据的位置；tracker_server跟踪服务器的ip地址；h
 
 #### 以上单机版dnfs单机版搭建完成
 
-#### 4）服务上次测试
+#### 4）服务上传测试
+
+````
+我们先使用命令上传一个文件。注意：是在tracker（跟踪器）中上传。
+ 首先我们在跟踪器（192.168.2.50）里copy一份client.conf文件。
+
+命令：cd /etc/fdfs/
+命令：cp client.conf.sample client.conf
+
+client.conf文件
+命令：vim /etc/fdfs/client.conf
+修改内容：
+base_path=/fastdfs/tracker
+tracker_server=192.168.2.50:22122
+
+之前的/usr/software/文件夹下的某一个文件上传到FastDFS系统中去，在跟踪器（192.168.1.172）中上传文件，命令如下：
+
+命令：/usr/bin/fdfs_upload_file /etc/fdfs/client.conf /usr/software/keepalived-2.0.6.tar.gz
+
+返回一个字符：group1/M00/00/00/wKgCM1twIXmAJAp1AA0HY2sWCxI.tar.gz
+
+我们查看存储器（192.168.2.51）中的/fastdfs/storage/data/00/00文件夹位置，发现已经存在了刚才上传的文件
+
+````
+
+#### 5）使用http下载（FastDFS与Nginx整合）
+
+````
+在存储节点上（192.168.2.51）安装fastdfs-nginx-module_v1.16.tar.gz包进行整合
+
+tar -zxvf /usr/software/fastdfs/fastdfs-nginx-module_v1.16.tar.gz -C /usr/wt/fast
+
+cd /usr/wt/fast/fastdfs-nginx-module/src/
+
+vim /usr/local/fast/fastdfs-nginx-module/src/config
+
+去掉下图中的local文件层次:/usr/local/include/fastdfs /usr/local/include/fastcommon/
+
+原先：
+ngx_addon_name=ngx_http_fastdfs_module
+HTTP_MODULES="$HTTP_MODULES ngx_http_fastdfs_module"
+NGX_ADDON_SRCS="$NGX_ADDON_SRCS $ngx_addon_dir/ngx_http_fastdfs_module.c"
+CORE_INCS="$CORE_INCS /usr/local/include/fastdfs /usr/local/include/fastcommon/"
+CORE_LIBS="$CORE_LIBS -L/usr/local/lib -lfastcommon -lfdfsclient"
+CFLAGS="$CFLAGS -D_FILE_OFFSET_BITS=64 -DFDFS_OUTPUT_CHUNK_SIZE='256*1024' -DFDFS_MOD_CONF_FILENAME='\"/etc/fdfs/mod_fastdfs.conf\"'"
+
+现在：
+ngx_addon_name=ngx_http_fastdfs_module
+HTTP_MODULES="$HTTP_MODULES ngx_http_fastdfs_module"
+NGX_ADDON_SRCS="$NGX_ADDON_SRCS $ngx_addon_dir/ngx_http_fastdfs_module.c"
+CORE_INCS="$CORE_INCS /usr/include/fastdfs /usr/include/fastcommon/"
+CORE_LIBS="$CORE_LIBS -L/usr/local/lib -lfastcommon -lfdfsclient"
+CFLAGS="$CFLAGS -D_FILE_OFFSET_BITS=64 -DFDFS_OUTPUT_CHUNK_SIZE='256*1024' -DFDFS_MOD_CONF_FILENAME='\"/etc/fdfs/mod_fastdfs.conf\"'"
+
+安装nginx
+
+./configure --add-module=/usr/wt/fast/fastdfs-nginx-module/src/ --prefix=/usr/wt/nginx
+
+make && make install
+
+解释：
+
+--add-module=/usr/wt/fast/fastdfs-nginx-module/src/  指定安装模块的目录
+
+-- prefix=/usr/wt/nginx  指定nginx的安装位置
+
+修改配置：
+
+复制fastdfs-ngin-module中的配置文件，到/etc/fdfs目录中，如图所示：
+copy命令：cp /usr/wt/fast/fastdfs-nginx-module/src/mod_fastdfs.conf /etc/fdfs/
+
+vim /etc/fdfs/mod_fastdfs.conf
+修改内容：比如连接超时时间、跟踪器路径配置、url的group配置、
+connect_timeout=10
+tracker_server=192.168.2.50:22122
+url_have_group_name = true
+store_path0=/fastdfs/storage
+
+复制FastDFS里的2个文件，到/etc/fdfs目录中：
+
+cd /usr/wt/fast/FastDFS/conf/
+
+cp http.conf mime.types /etc/fdfs/
+
+创建一个软连接，在/fastdfs/storage文件存储目录下创建软连接，将其链接到实际存放数据
+的目录。
+命令：ln -s /fastdfs/storage/data/ /fastdfs/storage/data/M00
+
+配置nginx的配置：
+
+修改内容：
+
+        listen       8888;    #监听端口：8888
+        
+        location ~/group([0-9])/M00 {
+          #alias /fastdfs/storage/data;
+          ngx_fastdfs_module;
+        }
+        # 配置nginx与fastdfs整合
+
+
+启动nginx,注意启动之前，tracker服务和storage服务都已经启动；
+
+访问地址：http://192.168.2.51:8888，出现nginx,说明没有问题；
+
+使用下载：http://192.168.2.51:8888/group1/M00/00/00/wKgCM1twIXmAJAp1AA0HY2sWCxI.tar.gz
+
+下载该文件
+````
