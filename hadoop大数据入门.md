@@ -152,3 +152,7 @@ jps
 
 [参考资料一](https://blog.csdn.net/erygreat/article/details/75947569)
 
+[参考资料二](https://blog.csdn.net/shi1451042748/article/details/52892800)
+
+[下载的文件winutils.exe](https://github.com/srccodes/hadoop-common-2.2.0-bin)
+
