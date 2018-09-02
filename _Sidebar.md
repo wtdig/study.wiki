@@ -190,10 +190,11 @@
 
    > 1) [分布式文件系统FastDfs](https://github.com/wtdig/study/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9FFASTDFS)
 
-   ### 23、分布式部署问题
+   ### 23、分布式部署、高并发问题
 
    > 1) [分布式问题集锦](https://github.com/wtdig/study/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E9%83%A8%E7%BD%B2%E7%9A%84%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88%E6%B1%87%E6%80%BB)
 
+   > 2) [高并发解决思路](https://github.com/wtdig/study/wiki/%E9%AB%98%E5%B9%B6%E5%8F%91%E7%9A%84%E8%A7%A3%E5%86%B3%E6%80%9D%E8%B7%AF)
 
 ## 三、数据库使用
 
