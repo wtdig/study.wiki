@@ -1,3 +1,7 @@
+## 一、varnish的安装
+
+````
+
 1、下载vanish6.0.1版本
 
 cd /usr/software/varnish/
@@ -112,10 +116,11 @@ varnishd -f /usr/local/varnish/default.vcl -s malloc,50M -T 45.78.9.159:2000 -a 
 
 7、访问测试：45.78.9.159:1111 访问到tomcat，说明已经反向代理了tomcat
 
+````
 
 参考资料：
 
-vanish 安装 https://www.cnblogs.com/betajj-blog/p/5549082.html
+[vanish 安装](https://www.cnblogs.com/betajj-blog/p/5549082.html)
 
-python 安装 https://blog.csdn.net/weinichendian/article/details/68482764
+[python 安装](https://blog.csdn.net/weinichendian/article/details/68482764)
 
