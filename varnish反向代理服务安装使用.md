@@ -374,3 +374,73 @@ n 有很多默认子程序和varnish的工作流程相关，这些子程序会�
 ````
 ````
 
+## vcl文件示例
+
+````
+#
+# This is an example VCL file for Varnish.
+#
+# It does not do anything by default, delegating control to the
+# builtin VCL. The builtin VCL is called when there is no explicit
+# return statement.
+#
+# See the VCL chapters in the Users Guide at https://www.varnish-cache.org/docs/
+# and https://www.varnish-cache.org/trac/wiki/VCLExamples for more examples.
+
+# Marker to tell the VCL compiler that this VCL has been adapted to the
+# new 4.0 format.
+vcl 4.0;
+
+# Default backend definition. Set this to point to your content server.
+
+import directors;
+
+backend wtdig1 {
+    .host = "45.78.9.159";
+    .port = "8080";
+    .connect_timeout = 10s;
+    .first_byte_timeout = 10s;
+    .between_bytes_timeout = 10s;
+    .max_connections=1000;
+}
+
+backend wtdig2 {
+    .host = "45.78.9.159";
+    .port = "8094";
+    .connect_timeout = 10s;
+    .first_byte_timeout = 10s;
+    .between_bytes_timeout = 10s;
+    .max_connections=1000;
+}
+
+#  进行分组
+sub vcl_init {
+    new cluster1 = directors.round_robin();
+    cluster1.add_backend(wtdig1);   
+    cluster1.add_backend(wtdig2);    
+}
+
+#  请求进入该子程序
+sub vcl_recv {
+    # Happens before we check if we have this in cache already.
+    #
+    # Typically you clean up the request here, removing cookies you don't need,
+    # rewriting the request, etc.
+    set req.backend_hint = cluster1.backend();
+}
+
+sub vcl_backend_response {
+    # Happens after we have read the response headers from the backend.
+    #
+    # Here you clean the response headers, removing silly Set-Cookie headers
+    # and other mistakes your backend does.
+}
+
+sub vcl_deliver {
+    # Happens when we have all the pieces we need, and are about to send the
+    # response to the client.
+    #
+    # You can do accounting or modifying the final object here.
+}
+
+````
