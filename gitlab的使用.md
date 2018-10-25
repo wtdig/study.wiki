@@ -94,3 +94,24 @@ Administrator@PC-20160818BBXC MINGW64 ~/Desktop/test (wtbranch)
 5》git pull origin dev就可以把gitLab上dev分支上的内容都拉取到本地了
 
 ````
+
+````
+1、clone项目
+git clone https://gitlab.com/wtdig/wtdigstudy.git
+
+2、创建一个本地分支和远程仓库一样
+git checkout -b origin wtbranch
+
+3、同步远程的wtbranch代码到本地的分支
+git pull origin wtbranch
+
+4、将本地修改的代码提交上去
+git add .
+
+git commit -m "test"
+
+5、将修改推送到远程仓库
+
+git push origin wtbranch
+
+````
