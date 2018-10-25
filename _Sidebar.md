@@ -229,6 +229,8 @@
 
    > 1) [git的使用](https://github.com/wtdig/study/wiki/git)
 
+   > 2) [https://github.com/wtdig/study/wiki/gitlab%E7%9A%84%E4%BD%BF%E7%94%A8]
+
    ### 3、maven
    
    > 1) [jar包冲突](https://github.com/wtdig/study/wiki/jar%E5%8C%85%E5%86%B2%E7%AA%81)
