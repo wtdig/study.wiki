@@ -82,3 +82,172 @@ vi /etc/security/limits.d/90-nproc.conf 在root用户下执行
 
 访问网址  http://45.78.9.159:9200/
 
+9、安装中文分词器，要和版本对应上
+https://github.com/medcl/elasticsearch-analysis-ik/releases?after=v5.6.8  中文分词器地址
+
+### 二、常用操作
+
+[参考资料](http://www.ruanyifeng.com/blog/2017/08/elasticsearch.html)
+
+### 三、java客户端使用
+
+#### 1、pom文件
+
+````
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.wt</groupId>
+    <artifactId>elastcsearch</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <!-- https://mvnrepository.com/artifact/org.elasticsearch.client/transport -->
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.9</version>
+        </dependency>
+        <dependency>
+            <groupId>jdk.tools</groupId>
+            <artifactId>jdk.tools</artifactId>
+            <version>1.8</version>
+            <scope>system</scope>
+            <systemPath>C:/Program Files/Java/jdk1.8.0_111/lib/tools.jar</systemPath>
+        </dependency>
+
+        <dependency>
+            <groupId>org.elasticsearch</groupId>
+            <artifactId>elasticsearch</artifactId>
+            <version>5.6.7</version>
+        </dependency>
+        <dependency>
+            <groupId>org.elasticsearch.client</groupId>
+            <artifactId>transport</artifactId>
+            <version>5.6.7</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-api</artifactId>
+            <version>2.7</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <version>2.7</version>
+        </dependency>
+    </dependencies>
+</project>
+````
+
+#### 2、日志
+
+resource下的log4j.properties
+
+````
+appender.console.type = Console
+appender.console.name = console
+appender.console.layout.type = PatternLayout
+
+rootLogger.level = info
+rootLogger.appenderRef.console.ref = console
+
+````
+
+resource下的log4j2.xml
+
+````
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Configuration status="WARN">
+
+    <Appenders>
+
+        <Console name="Console" target="SYSTEM_OUT">
+
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
+
+        </Console>
+
+    </Appenders>
+
+    <Loggers>
+
+        <Root level="error">
+
+            <AppenderRef ref="Console"/>
+
+        </Root>
+
+    </Loggers>
+
+</Configuration>
+
+````
+
+#### 3、测试代码
+
+````
+import org.elasticsearch.action.get.GetResponse;
+import org.elasticsearch.action.index.IndexResponse;
+import org.elasticsearch.client.Client;
+import org.elasticsearch.client.transport.TransportClient;
+import org.elasticsearch.common.settings.Settings;
+import org.elasticsearch.common.transport.InetSocketTransportAddress;
+import org.elasticsearch.transport.client.PreBuiltTransportClient;
+
+import java.net.InetAddress;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+public class testClient {
+    public static void main(String[] args) {
+        try {
+
+            //设置集群名称
+
+            Settings settings = Settings.builder().put("cluster.name", "elasticsearch").build();
+            //创建client
+            @SuppressWarnings("resource")
+            TransportClient client = new PreBuiltTransportClient(settings)
+                    .addTransportAddress(new InetSocketTransportAddress(InetAddress.getByName("45.78.9.159"), 9300));
+            //写入数据
+            // createDate(client);
+            //搜索数据
+            GetResponse response = client.prepareGet("accounts", "person", "1").execute().actionGet();
+            //输出结果
+            System.out.println(response.getSource());
+
+            //关闭client
+            client.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * 插入单条数据
+     *
+     * @param client
+     */
+    public static void createDate(Client client) {
+        Map<String, Object> map = new HashMap<String, Object>();
+        map.put("title", "红楼梦");
+        map.put("content", "重生之我是贾宝玉");
+        map.put("newcontent", new String[]{"first", "我是贾宝玉"});
+        map.put("about", "i'd like to play");
+        try {
+            IndexResponse response = client.prepareIndex("blog", "article", UUID.randomUUID().toString())
+                    .setSource(map).execute().actionGet();
+            System.out.println("写入数据结果=" + response.status().getStatus() + "！id=" + response.getId());
+        } catch (Exception e) {
+            // TODO: handle exception
+            e.printStackTrace();
+        }
+    }
+
+}
+````
