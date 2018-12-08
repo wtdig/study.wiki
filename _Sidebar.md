@@ -129,6 +129,8 @@
    ### 8、大数据
 
    > 1) [hadoop大数据简介](https://github.com/wtdig/study/wiki/hadoop%E5%A4%A7%E6%95%B0%E6%8D%AE%E5%85%A5%E9%97%A8)
+  
+   > 2) [分布式数据库，全文检索](https://github.com/wtdig/study/wiki/elasticsearch)
 
    ### 9、缓存
  
