@@ -85,6 +85,11 @@ vi /etc/security/limits.d/90-nproc.conf 在root用户下执行
 9、安装中文分词器，要和版本对应上
 https://github.com/medcl/elasticsearch-analysis-ik/releases?after=v5.6.8  中文分词器地址
 
+10、平常登陆使用：
+
+登陆系统， su - wtdig  使用wtdig用户
+
+
 ### 二、常用操作
 
 [参考资料](http://www.ruanyifeng.com/blog/2017/08/elasticsearch.html)
