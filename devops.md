@@ -31,3 +31,9 @@ service jenkins start 启动
 ### 二、使用
 
 [参考资料](https://blog.csdn.net/u011781521/article/details/77914344)
+
+### github与jenkins的集成
+
+[参考资料](https://blog.csdn.net/u011904605/article/details/54590383)
+
+webhock在每个仓库中有设置
