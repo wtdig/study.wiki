@@ -169,6 +169,8 @@ javadoc注释。尽量不要在接口里定义变量，如果一定要定义变�
 
 初始化bean的方式，实现InitializingBean接口，实现afterPropertiesSet方法
 
+[参考资料](https://www.cnblogs.com/weiqihome/p/8922937.html)
+
 1、Spring为bean提供了两种初始化bean的方式，实现InitializingBean接口，实现afterPropertiesSet方法，或者在配置文件中通过init-method指定，两种方式可以同时使用。
 
 2、实现InitializingBean接口是直接调用afterPropertiesSet方法，比通过反射调用init-method指定的方法效率要高一点，但是init-method方式消除了对spring的依赖。
