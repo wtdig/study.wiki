@@ -224,3 +224,83 @@ systemctl enable docker # 开机自动启动docker
 systemctl start docker # 启动docker
 
 systemctl restart docker # 重启dokcer
+
+## 二、docker制作镜像，启动一个web应用
+
+1、创建一个文件夹  mkdir dockerDemo 
+
+2、制作镜像文件 vi Dockerfile
+
+````
+from tomcat
+copy jpress.war /usr/local/tomcat/webapps/
+
+````
+解释：
+
+from 指定基础镜像
+
+copy 将web程序复制到tomcat的webapps目录下
+
+
+制作镜像之前，先准备基础镜像，比如tomcat;
+
+https://hub.docker.com/_/tomcat 可以从这个网站查看镜像的相关信息
+
+docker pull tomcat 拉取tomcat镜像文件
+
+还要，准备要运行的web应用程序，本次使用开业的博客（jpress）,可以从https://github.com/JpressProjects/jpress/releases下载相应的war包；
+
+下载jpress的war包
+
+wget  https://github.com/JpressProjects/jpress/releases/download/v1.0.3/jpress-1.0.3.war
+
+修改名称
+
+mv jpress-1.0.3.war jpress.war
+
+3、构建镜像
+
+docker build -t jpress .
+
+-t 指定制作镜像的名称为jpress
+.  使用当前目录下的Dockerfile文件进行构建
+
+4、当构建提示成功后，查看是否有镜像生成
+
+docker images
+
+5、运行镜像
+
+docker run - d -p 8888:8080 jpress
+
+-d 后台运行
+-p 指定端口 8888 当前服务器端口 8080为镜像tomcat中的端口 jpress 启动容器名称
+
+6、访问地址
+
+www.wtdig.top:8888  tomcat页面出现
+
+www.wtdig.top:8888/jpress 博客页面出现
+
+7、如果需要运行mysql数据库，可以拉取mysql的镜像https://hub.docker.com/_/mysql
+
+docker pull mysql
+
+8、运行mysql
+
+docker run -d -p 3306:3306 -e MYSQL_ROOT_PASSWORD=wt843518 -e MYSQL_DATABASE=jpress mysql
+
+-e  MYSQL_ROOT_PASSWORD=wt843518  用户名root 密码wt843518
+
+-e MYSQL_DATABASE=jpress  数据库名称  jpress
+
+注意：查看容器的运行状态  docker ps
+
+查看网络端口占用   netstat -na|grep 3306
+
+停止容器  docker stop 容器的id
+
+
+
+
