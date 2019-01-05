@@ -64,3 +64,7 @@ Server:
  OS/Arch:      linux/amd64
  Experimental: false
 ```
+
+### lunix的版本过低，可以参考如下安装
+
+[docker安装centos6.8](http://www.cnblogs.com/hoojjack/p/8629378.html)
