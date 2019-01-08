@@ -176,3 +176,5 @@ javadoc注释。尽量不要在接口里定义变量，如果一定要定义变�
 2、实现InitializingBean接口是直接调用afterPropertiesSet方法，比通过反射调用init-method指定的方法效率要高一点，但是init-method方式消除了对spring的依赖。
 
 3、如果调用afterPropertiesSet方法时出错，则不调用init-method指定的方法。
+
+[测试图片](images/Image 3.png)
