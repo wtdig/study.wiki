@@ -210,6 +210,32 @@ Bob-->Alice: I am good thanks!
 
 ![file-list](https://www.zybuluo.com/static/img/file-list.png)
 
+线下图片的插入
+
+使用git将图上上传上去
+
+找到wiki的git地址：如图，将地址复制下去；
+
+git clone 
+
+![如图](images/4.png)
+
+在检出的当前目录下，常见一个文件夹 images,在images的目录中添加图片3.png
+
+git add -A
+
+git commit -m "add"
+
+git push
+
+输入账户和密码即可；
+
+在wiki的markdown上插入数据，如下图：
+
+![如图](images/3png.png)
+
+这样即可将图上展示出来
+
 ### 10. 文稿发布和分享
 
 在您使用 Cmd Markdown 记录，创作，整理，阅读文稿的同时，我们不仅希望它是一个有力的工具，更希望您的思想和知识通过这个平台，连同优质的阅读体验，将他们分享给有相同志趣的人，进而鼓励更多的人来到这里记录分享他们的思想和知识，尝试点击 <i class="icon-share"></i> (Ctrl+Alt+P) 发布这份文档给好友吧！
@@ -229,3 +255,4 @@ Bob-->Alice: I am good thanks!
 [2]: https://www.zybuluo.com/mdeditor?url=https://www.zybuluo.com/static/editor/md-help.markdown#cmd-markdown-高阶语法手册
 [3]: http://weibo.com/ghosert
 [4]: http://meta.math.stackexchange.com/questions/5020/mathjax-basic-tutorial-and-quick-reference
+
