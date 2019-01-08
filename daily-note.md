@@ -177,4 +177,8 @@ javadoc注释。尽量不要在接口里定义变量，如果一定要定义变�
 
 3、如果调用afterPropertiesSet方法时出错，则不调用init-method指定的方法。
 
-[测试图片](./images/Image 3.png)
+[测试图片](images/1.png)
+
+[1](images/2.jpg)
+
+[2](./images/2.jpg)
