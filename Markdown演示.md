@@ -216,7 +216,7 @@ Bob-->Alice: I am good thanks!
 
 找到wiki的git地址：如图，将地址复制下去；
 
-git clone 
+git clone https://github.com/wtdig/study.wiki.git
 
 ![如图](images/4.png)
 
