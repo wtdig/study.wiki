@@ -90,6 +90,8 @@
 
    > 7) [web安全问题](https://github.com/wtdig/study/wiki/web%E5%AE%89%E5%85%A8%E9%97%AE%E9%A2%98)
 
+   > 8) [groovy基本语法](https://github.com/wtdig/study/wiki/groovy%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95)
+
    ### 3、日志使用
 
    > 1) [日志的使用](https://github.com/wtdig/study/wiki/daily-2017-7-13-MDC%E6%97%A5%E5%BF%97%E7%9A%84%E4%BD%BF%E7%94%A8)
