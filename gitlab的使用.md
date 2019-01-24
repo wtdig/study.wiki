@@ -115,3 +115,29 @@ git commit -m "test"
 git push origin wtbranch
 
 ````
+
+````
+修改git log的内容：比如姓名和邮箱
+
+git filter-branch -f --commit-filter '
+        if [ "$GIT_AUTHOR_EMAIL" = "老的邮箱" ];
+       then
+                GIT_AUTHOR_NAME="登录名";
+                GIT_AUTHOR_EMAIL="新的邮箱";
+                git commit-tree "$@";
+        else
+                git commit-tree "$@";
+        fi' -- 你需要改变的版本号^..HEAD HEAD
+
+示例：
+
+git filter-branch -f --commit-filter '
+        if [ "$GIT_AUTHOR_EMAIL" = "yuyedewutong@icloud.com" ];
+       then
+                GIT_AUTHOR_NAME="wb-wt261136";
+                GIT_AUTHOR_EMAIL="wb-wt261136@alibaba-inc.com";
+                git commit-tree "$@";
+        else
+                git commit-tree "$@";
+        fi' -- 0e9947413ca04b5090931bcfacc22c8caf0f2f8f^..HEAD HEAD
+````
