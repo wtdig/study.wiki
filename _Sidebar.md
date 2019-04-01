@@ -182,6 +182,10 @@
 
    > 1) [sharding-jdbc](https://github.com/wtdig/study/wiki/sharding-jdbc-%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8)
 
+   ### 18-1、TDDL
+
+   > 1) [TDDL](https://github.com/wtdig/study/wiki/TDDL%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8)
+
    ### 19、文档性数据库
 
    > 1) [mongodb](https://github.com/wtdig/study/wiki/mongodb%E5%AE%89%E8%A3%85)
