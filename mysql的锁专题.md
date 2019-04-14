@@ -2,6 +2,7 @@
 
 [参考资料](https://www.cnblogs.com/chenqionghe/p/4845693.html)
 
+#### 1、大量更新数据
 ````
 大量更新数据的时候，有2点需要注意：
 
@@ -16,4 +17,12 @@ select id where sex = '' and name = '';
 
 update table_name set name = '' where id =''
 
+````
+
+#### 2、注意事项
+
+````
+MySQL查询只使用一个索引，因此如果where子句中已经使用了索引的话，那么order by中的列是不会使用索引的。
+因此数据库默认排序可以符合要求的情况下不要使用排序操作；
+尽量不要包含多个列的排序，如果需要最好给这些列创建复合索引。
 ````
