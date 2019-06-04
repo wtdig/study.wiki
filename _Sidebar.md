@@ -233,6 +233,8 @@
 
    > 2) [idea搭建maven的ssm工程](https://github.com/wtdig/study/wiki/idea%E6%90%AD%E5%BB%BAmaven%E7%9A%84web%E9%A1%B9%E7%9B%AE%EF%BC%8C%E9%85%8D%E7%BD%AEtomcat%E5%90%AF%E5%8A%A8maven%E9%A1%B9%E7%9B%AE)
 
+   > 3) [vscode的使用](https://github.com/wtdig/study/wiki/vscode%E7%9A%84%E4%BD%BF%E7%94%A8)
+
    ### 2、版本控制
 
    > 1) [git的使用](https://github.com/wtdig/study/wiki/git)
