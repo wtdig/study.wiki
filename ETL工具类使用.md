@@ -9,5 +9,4 @@ kettle、sqoop、datax、streamSets
 3)、kettle
 4)、streamSets
 ````
-
-(参考资料)[https://my.oschina.net/peakfang/blog/2056426]
+[参考资料](https://my.oschina.net/peakfang/blog/2056426)
