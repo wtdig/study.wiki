@@ -323,3 +323,7 @@
 
    > 7) [面试总结/2019.4.13](https://github.com/wtdig/study/wiki/%E9%9D%A2%E8%AF%95%E6%80%BB%E7%BB%93%E6%9C%80%E6%96%B0%E7%89%88)
 
+## 十一、大数据
+
+   > 1) [大数据相关知识](https://github.com/wtdig/study/wiki/%E5%A4%A7%E6%95%B0%E6%8D%AE%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86)
+
