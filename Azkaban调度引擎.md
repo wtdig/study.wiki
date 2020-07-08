@@ -97,10 +97,13 @@ azkaban-3.73.0  azkaban-solo-server-0.1.0-SNAPSHOT  dp                          
 
 ##### 5）、初始化数据库
 ````
-````
 azkaban/azkaban-3.73.0/azkaban-db/build/sql/create-all-sql-0.1.0-SNAPSHOT.sql
 创建mysql 的数据库 azkaban，执行sql语句，初始化数据库
-6、配置文件
+````
+
+##### 6)、配置文件
+
+````
 再azkaban目录下
 执行keytool -keystore keystore -alias jetty -genkey -keyalg RSA
 本次设置的密码为：wtdig123
@@ -135,7 +138,9 @@ Enter key password for <jetty>
 You have mail in /var/spool/mail/root
 [root@master azkaban]# ls
 3.73.0.tar.gz  azkaban-3.73.0  dp  executor  gradle  gradle-5.6  gradle-5.6-bin.zip  keystore  solo  web
+````
 
+````
 配置核心文件：
 azkaban-solo-server-0.1.0-SNAPSHOT/conf/azkaban.properties
 
@@ -231,21 +236,25 @@ jetty.trustpassword=wtdig123
 在本机的 /etc/hosts 文件中添加本机IP地址的映射 [root@master azkaban]
 /etc/hosts 
 127.0.0.1 master
+````
 
-7、启动solo
+##### 7)、启动solo
+````
 azkaban-solo-server-0.1.0-SNAPSHOT目录，在这个目录下启动solo：
 注意不要进入bin目录后去运行./azkaban-solo-start.sh，否则会报 Cannot find 'database.properties' file in /mywork/azkaban/azkaban-solo-server-0.1.0-SNAPSHOT/bin/sql/database.properties等一系列错误
 执行jps，查看是否有该进程
 如果没有，去目录下，看日志信息
+````
 
-8、将上面的azkaban.properties和azkaban-users.xml复制到azkaban-web-server-0.1.0-SNAPSHOT和azkaban-exec-server-0.1.0-SNAPSHOT的conf目录下
+
+##### 8)、将上面的azkaban.properties和azkaban-users.xml复制到azkaban-web-server-0.1.0-SNAPSHOT和azkaban-exec-server-0.1.0-SNAPSHOT的conf目录下
 如何安装上面的步骤执行
 
-9、web访问地址：服务器的安装地址：ssl的端口
+##### 9）、web访问地址：服务器的安装地址：ssl的端口
+````
 本次为：192.168.119.81:8666
 登录账号和密码为以上配置的
 lean
 wtdig123
-
-#### 2、使用
+````
 
